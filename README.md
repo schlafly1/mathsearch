@@ -1,5 +1,7 @@
 # mathsearch — prototype search over theorems & proofs
 
+> **Experiment / prototype.** Small sample corpus, hand-written parsers, noisy LLM glosses; expect rough edges. Private repo for now.
+
 Keyword (SQLite FTS5/bm25) + semantic (embeddings) + hybrid (reciprocal-rank fusion) search over a small sample corpus:
 
 | source | what | items |
@@ -24,3 +26,6 @@ Re-ingest caches embeddings by text hash, so only changed items are re-embedded.
 
 ## Files
 `corpus.py` (Lean/markdown/arXiv parsers) · `embed.py` · `ingest.py` · `search.py` · `gloss.py` · `eval.py` · `examples.txt` (real output).
+
+## Embeddings: how they are produced
+`embed.py` calls Ollama `/api/embed` with model `nomic-embed-text` (768-d). `tunnel.sh` forwards `localhost:11435` to port 11434 of Ollama on the host `spark` (an alias in your own `~/.ssh/config`, jumping through `cyber1`). Verify: `curl -s localhost:11435/api/tags | grep nomic-embed-text`.
