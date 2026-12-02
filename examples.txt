@@ -1,0 +1,133 @@
+######## infinitely many primes   [hybrid]
+1. [lean-theorem] Nat.exists_infinite_primes   (mathlib; score 0.033 kw#1 sem#1 cos 0.77)
+   theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p
+   » Euclid's theorem on the **infinitude of primes**.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Data/Nat/Prime/Infinite.lean#L35
+2. [lean-theorem] Nat.not_bddAbove_setOfPred_prime   (mathlib; score 0.031 kw#2 sem#9 cos 0.69)
+   theorem not_bddAbove_setOfPred_prime : ¬BddAbove { p | Prime p }
+   » A version of `Nat.exists_infinite_primes` using the `BddAbove` predicate.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Data/Nat/Prime/Infinite.lean#L47
+3. [lean-theorem] Nat.exists_lt_modEq_of_infinite   (mathlib; score 0.026 kw#5 sem#32 cos 0.67)
+   theorem exists_lt_modEq_of_infinite {s : Set ℕ} (hs : s.Infinite) {k : ℕ} (hk : 0 < k) : ∃ m ∈ s, ∃ n ∈ s, m < n ∧ m ≡ n [MOD k]
+   » If `s` is an infinite set of natural numbers and `k > 0`, then `s` contains two elements `m < n` that are equal mod `k`.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Pigeonhole.lean#L453
+4. [arxiv-abstract] Infinite polynomial patterns in large subsets of the rational numbers   (arxiv; score 0.021 kw#44 sem#29 cos 0.67)
+   » Inspired by a question of Kra, Moreira, Richter, and Robertson, we prove two new results about infinite polynomial configurations in large subsets of the rational numbers.
+   http://arxiv.org/abs/2506.19667
+######## Wilson's theorem factorial modulo prime   [hybrid]
+1. [lean-theorem] Nat.prime_iff_fac_equiv_neg_one   (mathlib; score 0.033 kw#1 sem#1 cos 0.81)
+   theorem prime_iff_fac_equiv_neg_one (h : n ≠ 1) : Prime n ↔ ((n - 1)! : ZMod n) = -1
+   » **Wilson's Theorem**: For `n ≠ 1`, `(n-1)!` is congruent to `-1` modulo `n` iff n is prime.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/NumberTheory/Wilson.lean#L130
+2. [lean-theorem] Nat.prime_of_fac_equiv_neg_one   (mathlib; score 0.031 kw#2 sem#6 cos 0.73)
+   theorem prime_of_fac_equiv_neg_one (h : ((n - 1)! : ZMod n) = -1) (h1 : n ≠ 1) : Prime n
+   » For `n ≠ 1`, `(n-1)!` is congruent to `-1` modulo `n` only if n is prime.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/NumberTheory/Wilson.lean#L119
+3. [lean-theorem] ZMod.factorial_eq_neg_one_pow_mul_half_factorial_sq   (mathlib; score 0.031 kw#6 sem#2 cos 0.76)
+   theorem factorial_eq_neg_one_pow_mul_half_factorial_sq {p : ℕ} (hp : Odd p) : ((p - 1)! : ZMod p) = (-1) ^ ((p - 1) / 2) * (((p - 1) / 2)! : ZMod p) ^ 2
+   » If `p` is odd, pairing each factor above `(p - 1) / 2` with its negative gives `(p - 1)!
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/NumberTheory/Wilson.lean#L55
+4. [lean-theorem] ZMod.prod_Ico_one_prime   (mathlib; score 0.031 kw#3 sem#5 cos 0.74)
+   theorem prod_Ico_one_prime : ∏ x ∈ Ico 1 p, (x : ZMod p) = -1
+   ≈ (LLM gloss) The product of all integers from 1 to a prime number p, taken modulo p, is congruent to -1.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/NumberTheory/Wilson.lean#L105
+######## a graph with no cycles has a unique path between vertices   [hybrid]
+1. [lean-theorem] SimpleGraph.isAcyclic_iff_path_unique   (mathlib; score 0.032 kw#1 sem#3 cos 0.78)
+   theorem isAcyclic_iff_path_unique : G.IsAcyclic ↔ ∀ ⦃v w : V⦄ (p q : G.Path v w), p = q
+   ≈ (LLM gloss) A graph is acyclic if and only if every pair of vertices has a unique shortest path between them.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean#L201
+2. [lean-theorem] SimpleGraph.isAcyclic_of_path_unique   (mathlib; score 0.032 kw#2 sem#2 cos 0.78)
+   theorem isAcyclic_of_path_unique (h : ∀ (v w : V) (p q : G.Path v w), p = q) : G.IsAcyclic
+   ≈ (LLM gloss) If a graph has the property that any two paths between two vertices are equal, then it is acyclic.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean#L197
+3. [lean-theorem] SimpleGraph.IsAcyclic.path_unique   (mathlib; score 0.032 kw#5 sem#1 cos 0.78)
+   theorem IsAcyclic.path_unique {G : SimpleGraph V} (h : G.IsAcyclic) {v w : V} (p q : G.Path v w) : p = q
+   ≈ (LLM gloss) In an acyclic graph, any two paths between the same pair of vertices are identical.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean#L192
+4. [lean-theorem] SimpleGraph.isTree_iff_existsUnique_path   (mathlib; score 0.031 kw#3 sem#4 cos 0.77)
+   theorem isTree_iff_existsUnique_path : G.IsTree ↔ Nonempty V ∧ ∀ v w : V, ∃! p : G.Walk v w, p.IsPath
+   ≈ (LLM gloss) A graph is a tree if and only if it has at least one vertex and for any two vertices there exists exactly one path between them.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean#L236
+######## if a map sends a bigger finite set into a smaller one, two elements collide   [hybrid]
+1. [lean-theorem] Finset.exists_le_card_fiber_of_nsmul_le_card_of_maps_to   (mathlib; score 0.030 kw#8 sem#4 cos 0.68)
+   theorem exists_le_card_fiber_of_nsmul_le_card_of_maps_to (hf : ∀ a ∈ s, f a ∈ t) (ht : t.Nonempty) (hb : #t • b ≤ #s) : ∃ y ∈ t, b ≤ #{x ∈ s | f x = y}
+   » The pigeonhole principle for finitely many pigeons counted by heads: given a function between finite sets `s` and `t` and a number `b` such that `#t • b ≤ #s`, there exists `y ∈ t` such that its preimage in `s` has at least `b` elements.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Pigeonhole.lean#L257
+2. [lean-theorem] Finset.exists_le_card_fiber_of_mul_le_card_of_maps_to   (mathlib; score 0.029 kw#9 sem#7 cos 0.68)
+   theorem exists_le_card_fiber_of_mul_le_card_of_maps_to (hf : ∀ a ∈ s, f a ∈ t) (ht : t.Nonempty) (hn : #t * n ≤ #s) : ∃ y ∈ t, n ≤ #{x ∈ s | f x = y}
+   » The pigeonhole principle for finitely many pigeons counted by heads: given a function between finite sets `s` and `t` and a natural number `b` such that `#t * n ≤ #s`, there exists `y ∈ t` such that its preimage in `s` has at least `n` ele…
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Pigeonhole.lean#L266
+3. [lean-theorem] Ultrafilter.eventually_mul   (mathlib; score 0.027 kw#24 sem#8 cos 0.68)
+   theorem Ultrafilter.eventually_mul {M} [Mul M] (U V : Ultrafilter M) (p : M → Prop) : (∀ᶠ m in ↑(U * V), p m) ↔ ∀ᶠ m in U, ∀ᶠ m' in V, p (m * m')
+   ≈ (LLM gloss) For a finite set with multiplication, two ultrafilters on the set generate the same property for elements if and only if their product generates that property.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Hindman.lean#L61
+4. [lean-theorem] Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to   (mathlib; score 0.026 kw#10 sem#23 cos 0.66)
+   theorem exists_lt_card_fiber_of_mul_lt_card_of_maps_to (hf : ∀ a ∈ s, f a ∈ t) (hn : #t * n < #s) : ∃ y ∈ t, n < #{x ∈ s | f x = y}
+   » ("The maximum is at least the mean" specialized to integers.) More formally, given a function between finite sets `s` and `t` and a natural number `n` such that `#t * n < #s`, there exists `y ∈ t` such that its preimage in `s` has more tha…
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Pigeonhole.lean#L230
+######## Hall's marriage theorem   [hybrid]
+1. [lean-theorem] Finset.all_card_le_biUnion_card_iff_exists_injective   (mathlib; score 0.033 kw#2 sem#1 cos 0.81)
+   theorem Finset.all_card_le_biUnion_card_iff_exists_injective {ι : Type u} {α : Type v} [DecidableEq α] (t : ι → Finset α) : (∀ s : Finset ι, #s ≤ #(s.biUnion t)) ↔ ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x
+   » This is the version of **Hall's Marriage Theorem** in terms of indexed families of finite sets `t : ι → Finset α`.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Hall/Basic.lean#L116
+2. [lean-theorem] Fintype.all_card_le_filter_rel_iff_exists_injective   (mathlib; score 0.032 kw#1 sem#3 cos 0.78)
+   theorem Fintype.all_card_le_filter_rel_iff_exists_injective {α : Type u} {β : Type v} [Fintype β] (r : α → β → Prop) [DecidableRel r] : (∀ A : Finset α, #A ≤ #{b | ∃ a ∈ A, r a b}) ↔ ∃ f : α → β, Injective f ∧ ∀ x, r x (f x)
+   » This is a version of **Hall's Marriage Theorem** in terms of a relation to a finite type.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Hall/Basic.lean#L198
+3. [lean-theorem] Fintype.all_card_le_rel_image_card_iff_exists_injective   (mathlib; score 0.032 kw#3 sem#2 cos 0.79)
+   theorem Fintype.all_card_le_rel_image_card_iff_exists_injective {α : Type u} {β : Type v} [DecidableEq β] (R : SetRel α β) [∀ a : α, Fintype (R.image {a})] : (∀ A : Finset α, #A ≤ Fintype.card (R.image A)) ↔ ∃ f : α → β, …
+   » This is a version of **Hall's Marriage Theorem** in terms of a relation between types `α` and `β` such that `α` is finite and the image of each `x : α` is finite (it suffices for `β` to be finite; see `Fintype.all_card_le_filter_rel_iff_ex…
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Hall/Basic.lean#L176
+4. [lean-def] hallMatchingsOn   (mathlib; score 0.031 kw#4 sem#5 cos 0.74)
+   def hallMatchingsOn {ι : Type u} {α : Type v} (t : ι → Finset α) (ι' : Finset ι)
+   » The set of matchings for `t` when restricted to a `Finset` of `ι`.
+   https://github.com/leanprover-community/mathlib4/blob/7b706cc67efa2d3f32e6a0a8beee5eb81b9ee7bd/Mathlib/Combinatorics/Hall/Basic.lean#L59
+######## optimal packing of five spherical triangles   [hybrid]
+1. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > 1. Introduction > 1.5…   (own-sphere-packing; score 0.031 kw#4 sem#3 cos 0.83)
+   » The third conjunct of `n5_optimal` is part (3): every packing at `-1/8` is `CongruentPacking` to the explicit configuration `optimalK23Packing`.
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L76
+2. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > Abstract (part 2)   (own-sphere-packing; score 0.031 kw#2 sem#6 cos 0.79)
+   » Existence (`n5_existence_at_optimal_angle` in `lean/SphereTriangles/Theorem.lean`) uses only the standard axioms.
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L12
+3. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > 1. Introduction > 1.4…   (own-sphere-packing; score 0.031 kw#7 sem#2 cos 0.83)
+   » Packing equilateral spherical triangles introduces three challenges absent from spherical caps: 1.
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L67
+4. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > 2. The Optimal…   (own-sphere-packing; score 0.031 kw#1 sem#9 cos 0.78)
+   » In addition, an exhaustive constrained search over all **34 non-isomorphic contact graphs on 5 vertices** (`results/n5_graphs.json`) confirmed that the 7 graphs containing $K_{2,3}$ as a subgraph achieve $98.2132107^\circ$, whereas all 27 …
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L123
+######## elliptic curves torsion subgroup over number fields   [hybrid]
+1. [arxiv-abstract] On Some Diophantine Parameters of the Cyclic Torsion Subgroups of Odd Order of Elliptic Curves over $\mathbb{Q}$   (arxiv; score 0.033 kw#1 sem#1 cos 0.81)
+   » Such explicit form of parameters might be useful in calculating torsion subgroups of elliptic curves over higher degree number fields.
+   http://arxiv.org/abs/0803.0058
+2. [arxiv-abstract] Classification of torsion of elliptic curves over quartic fields   (arxiv; score 0.032 kw#2 sem#2 cos 0.81)
+   » We determine all the possibilities for the torsion group $E(K)_{tor}$ where $K$ ranges over all quartic fields $K$ and $E$ ranges over all elliptic curves over $K$.
+   http://arxiv.org/abs/2412.16016
+3. [arxiv-abstract] A Hypergeometric RM Surface: Integral Monodromy and Level-11 Covers   (arxiv; score 0.031 kw#5 sem#3 cos 0.67)
+   » At the primes above $11$, the degree-$12$ torsion-line covers are normalizations of quadratic fibre products of genus-one triangular modular curves.
+   http://arxiv.org/abs/2611.07849
+4. [arxiv-abstract] Iwasawa theory for unitary groups via Eisenstein congruences and its applications   (arxiv; score 0.030 kw#4 sem#10 cos 0.62)
+   » Hsieh's Iwasawa main conjecture for CM elliptic curves over a totally real field $F$ with CM field $M$ and good ordinary reduction at all places above $p$, for all primes $p \geq 5$ unramified in $F$.
+   http://arxiv.org/abs/2410.13132
+######## tight bound for packing equilateral spherical triangles N=3 uniqueness proof   [hybrid]
+1. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > 1. Introduction > 1.5…   (own-sphere-packing; score 0.032 kw#3 sem#1 cos 0.85)
+   » **Theorem 1.1 (Sharp Bound, Existence, and Uniqueness for $N = 5$ Equilateral Spherical Triangles).** *Let $T_0, T_1, T_2, T_3, T_4 \subset S^2$ be five congruent equilateral spherical triangles with interior vertex angle $\theta \in (\pi/…
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L76
+2. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > 1. Introduction > 1.5…   (own-sphere-packing; score 0.031 kw#6 sem#2 cos 0.85)
+   » The companion theorem `n5_unique` says the same uniqueness in the search coordinates: after a `Congr` (an inner-product-preserving map of $\mathbb{R}^3$, possibly improper, together with a relabeling of the vertices of each triangle) and a…
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L76
+3. [writeup] A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere > 1. Introduction > 1.5…   (own-sphere-packing; score 0.030 kw#8 sem#4 cos 0.83)
+   » def CongruentPacking {cos_a : ℝ} (P Q : FiveTrianglePacking cos_a) : Prop := ∃ (R : Vec3 → Vec3) (_hOrth : ∀ u v : Vec3, dot (R u) (R v) = dot u v) (σ : Equiv.Perm (Fin 5)) (τ : Fin 5 → Equiv.Perm (Fin 3)), ∀ (i : Fin 5) (k : Fin 3), (Q.tr…
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/manuscripts/n5-triangles.md#L76
+4. [lean-theorem] SphereTriangles.n5_sharp_upper_bound   (own-sphere-packing; score 0.030 kw#4 sem#12 cos 0.79)
+   theorem n5_sharp_upper_bound (hRed : GlobalToLocalReduction) (cos_a : ℝ) (hlt : cos_a < optimalCosEdge) : IsEmpty (FiveTrianglePacking cos_a)
+   » `cos_a ≥ -1/8`)**: Given the global-to-local collar reduction `hRed`, no packing of 5 congruent equilateral spherical triangles exists for any edge cosine `cos_a < optimalCosEdge = -1/8`.
+   https://github.com/schlafly1/sphere-packing/blob/e97d728e256435d1bfd7cb5c5031e9fb7802e98d/lean/SphereTriangles/Theorem.lean#L159
+######## KEYWORD vs SEMANTIC
+--- keyword
+1. [lean-theorem] Finset.exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum   (mathlib; score 0.000 )
+2. [lean-theorem] Finset.exists_sum_fiber_lt_of_maps_to_of_sum_lt_nsmul   (mathlib; score -1.000 )
+3. [lean-theorem] Finset.exists_le_sum_fiber_of_maps_to_of_nsmul_le_sum   (mathlib; score -2.000 )
+--- semantic
+1. [lean-instance] hallMatchingsOn.finite   (mathlib; score 0.688  cos 0.69)
+2. [lean-theorem] SimpleGraph.cliqueFinset_map   (mathlib; score 0.684  cos 0.68)
+3. [lean-theorem] Finset.card_biUnion_le_of_intersecting   (mathlib; score 0.683  cos 0.68)

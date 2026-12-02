@@ -1,0 +1,8 @@
+mathsearch.db*
+data/raw/
+data/*.db
+data/lsa.npz
+data/mathlib_tree.txt
+data/gloss.json
+*.log
+__pycache__/
