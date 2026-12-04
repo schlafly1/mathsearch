@@ -1,0 +1,28 @@
+name = "leanmatch"
+defaultTargets = ["extract"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Queries"
+
+[[lean_exe]]
+name = "extract"
+root = "Extract"
+supportInterpreter = true
+
+[[lean_lib]]
+name = "LMCommon"
+
+[[lean_exe]]
+name = "extractdefs"
+root = "Defs"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "bridgecheck"
+root = "Bridge"
+supportInterpreter = true

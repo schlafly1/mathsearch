@@ -1,0 +1,86 @@
+[
+ {
+  "id": "E1",
+  "name": "exists_greedy_chain",
+  "pick": "ForMathlib-style order lemma",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E2",
+  "name": "List.decidableChain",
+  "pick": "Mathlib-folder instance",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E3",
+  "name": "FirstOrder.Language.Formula.subst_definitions_eq",
+  "pick": "ForMathlib model theory, local defs",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E4",
+  "name": "Set.Definable.trans",
+  "pick": "ForMathlib model theory, local defs",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E5",
+  "name": "AdjoinFresh.adjoinFresh_fixed'",
+  "pick": "cardinal/countable helper",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E6",
+  "name": "FreshGenerator.freshGeneratorName_not_in_closure_generatorNames",
+  "pick": "free group, local defs",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E7",
+  "name": "FreshGenerator.generatorNames_fresh",
+  "pick": "free group, local defs",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E8",
+  "name": "FreshGenerator.freshGenerator_not_in_span",
+  "pick": "free group, deeper",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E9",
+  "name": "FreeMagma.elementsOfNumNodesEq_card_eq_catalan_mul_pow",
+  "pick": "combinatorics on project FreeMagma",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E10",
+  "name": "MagmaEquiv.comp_assoc",
+  "pick": "project hom/equiv API",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E11",
+  "name": "Law.MagmaLaw.implies_iff_dual",
+  "pick": "project magma laws, deeper",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ },
+ {
+  "id": "E12",
+  "name": "Ne.comm'",
+  "pick": "core-only one-liner",
+  "repo": "/workspace/leanmatch/transplant/phase2/repos/equational_theories",
+  "decls": "/workspace/leanmatch/transplant/phase2/data/equational_theories.deps.jsonl"
+ }
+]

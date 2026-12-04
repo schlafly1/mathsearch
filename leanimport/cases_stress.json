@@ -1,0 +1,26 @@
+[
+ {
+  "id": "S1",
+  "repo": "/workspace/leanmatch/upstream/repos/FLT",
+  "decls": "/workspace/leanmatch/transplant/data/FLT.slim.json",
+  "name": "Rat.AdeleRing.isAddFundamentalDomain",
+  "manual": "/workspace/leanmatch/transplant/manual/S1.json",
+  "analysis": "/workspace/leanmatch/upstream/data/FLT/analysis.jsonl"
+ },
+ {
+  "id": "S2",
+  "repo": "/workspace/leanmatch/upstream/repos/carleson",
+  "decls": "/workspace/leanmatch/transplant/data/carleson.slim.json",
+  "name": "MeasureTheory.MemLp.memWLp",
+  "manual": "/workspace/leanmatch/transplant/manual/S2.json",
+  "analysis": "/workspace/leanmatch/upstream/data/carleson/analysis.jsonl"
+ },
+ {
+  "id": "S3",
+  "repo": "/workspace/leanmatch/upstream/repos/Lean-Atiyah-Singer",
+  "decls": "/workspace/leanmatch/transplant/data/Lean-Atiyah-Singer.slim.json",
+  "name": "AtiyahSinger.ComplexBundle.BundleTriple.relativeClass_eq_of_isIsomorphic",
+  "manual": "/workspace/leanmatch/transplant/manual/S3.json",
+  "analysis": "/workspace/leanmatch/upstream/data/Lean-Atiyah-Singer/analysis.jsonl"
+ }
+]

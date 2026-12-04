@@ -1,0 +1,14 @@
+[
+[
+"*",
+"\\(by fun_prop\\)",
+"(by first | fun_prop | exact (by fun_prop : Measurable _).aestronglyMeasurable)",
+"re"
+],
+[
+"*",
+"^(\\s+)fun_prop\\s*$",
+"\\1first | fun_prop | exact (by fun_prop : Measurable _).aestronglyMeasurable",
+"re"
+]
+]

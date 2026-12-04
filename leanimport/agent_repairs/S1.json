@@ -1,0 +1,15 @@
+[
+ [
+  "FLT.Mathlib.NumberTheory.NumberField.InfiniteAdeleRing:*",
+  "variable [NumberField K] in\ninstance : SecondCountableTopology (InfiniteAdeleRing K)",
+  "/-- repair: target Mathlib's `InfinitePlace.Completion` (now `AbsoluteValue.Completion`) lost this instance -/\ninstance (v : InfinitePlace K) : SecondCountableTopology v.Completion :=\n  (InfinitePlace.Completion.isometry_extensionEmbedding v).isEmbedding.secondCountableTopology\n\nvariable [NumberField K] in\ninstance : SecondCountableTopology (InfiniteAdeleRing K)",
+  "why: failed to synthesize SecondCountableTopology ((x : InfinitePlace K) → x.Completion); probe in target showed v.Completion has no SecondCountable/Proper instance; proved from isometry_extensionEmbedding"
+ ],
+ [
+  "FLT.NumberField.AdeleRing:*",
+  "  simp only \\[InfiniteAdeleRing\\.algebraMap_apply,\\n    NumberField\\.InfinitePlace\\.Completion\\.norm_ofCompletion,(?:.|\\n)*?\\n  omega",
+  "  specialize h1 Rat.infinitePlace\n  have h1' : |x| < 1 := by\n    simp only [InfiniteAdeleRing.algebraMap_apply, AbsoluteValue.Completion.norm_coe] at h1\n    have h3 : (Rat.infinitePlace x : ℝ) < 1 := h1\n    rw [Rat.infinitePlace_apply Rat.infinitePlace x] at h3\n    exact_mod_cast h3\n  have intx: ∃ (y:ℤ), y = x := by\n    obtain ⟨z, hz⟩ := IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one\n        ℚ x <| fun v ↦ by\n      specialize h2 v\n      let : UniformSpace ℚ := v.adicValued.toUniformSpace\n      rw [IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers] at h2\n      rwa [← IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation']\n    use Rat.ringOfIntegersEquiv z\n    rw [← hz]\n    apply Rat.ringOfIntegersEquiv_apply_coe\n  obtain ⟨y, rfl⟩ := intx\n  have hy : |y| < 1 := by exact_mod_cast h1'\n  rw [abs_lt] at hy\n  exact_mod_cast (by omega : y = 0)",
+  "re",
+  "why: Completion norm API changed (InfinitePlace.Completion is AbsoluteValue.Completion; norm_ofCompletion/Complex.norm_ratCast no longer apply). Proof of |x|<1 rebuilt from AbsoluteValue.Completion.norm_coe + Rat.infinitePlace_apply; tested in scratch/S1test3.lean"
+ ]
+]
