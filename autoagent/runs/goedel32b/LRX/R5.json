@@ -1,0 +1,46 @@
+{
+ "id": "R5",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 6000
+ },
+ "imports_info": {
+  "notes": [],
+  "check_compiles": 4,
+  "imported_lines": 0
+ },
+ "turns": [
+  {
+   "t": 1599.3,
+   "tokens": 0,
+   "done": "timeout-partial",
+   "forced_answer": true,
+   "content_chars": 1712,
+   "thinking_chars": 10758,
+   "content_tail": "```lean4\ntheorem AdjoinRoot.isFractionRing_map {P : R[X]} (hP0 : P.degree \u2260 0)\n    [IsDomain (AdjoinRoot P)] [IsDiscreteValuationRing (AdjoinRoot P)]\n    [Fact (Irreducible (P.map (algebraMap R K)))]\n    [Algebra (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K)))]\n    [IsScalarTower R (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K)))]\n    (hmaxS : maximalIdeal (AdjoinRoot P) = (maximalIdeal R).map (algebraMap R (AdjoinRoot P)))\n    (hmap : (algebraMap (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K)))).comp (mk P)\n      = (mk (P.map (algebraMap R K))).comp (Polynomial.mapRingHom (algebraMap R K))) :\n    IsFractionRing (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K))) := by\n  have h\u2081 : IsField (AdjoinRoot (P.map (algebraMap R K))) := by\n    haveI : Fact (Irreducible (P.map (algebraMap R K))) := \u2039_\u203a\n    have h\u2082 : IsDomain (Polynomial K) := by infer_instance\n    have h\u2083 : IsPrime (Ideal.span ({P.map (algebraMap R K)} : Set (Polynomial K))) := by\n      apply Ideal.isPrime_iff.mp\n      have h\u2084 : Ideal.IsPrime (Ideal.span ({P.map (algebraMap R K)} : Set (Polynomial K))) := by\n        apply Ideal.span_singleton_isPrime\n        <;> simp_all [Fact.out]\n        <;> aesop\n      exact h\u2084\n    have h\u2084 : IsField (AdjoinRoot (P.map (algebraMap R K))) := by\n      have h\u2085 : AdjoinRoot (P.map (algebraMap R K)) = Polynomial.K[X] / Ideal.span ({P.map (algebraMap R K)} : Set (Polynomial K)) := by\n        rfl\n      rw [h\u2085]\n      apply Ideal.quotient_isField_iff_isMaximal.mpr\n      have h\u2086 : Ideal.IsMaximal (Ideal.span ({P.map (algebraMap R K)} : Set (Polynomial K))) := by\n        have h\u2087 : Ideal.IsPrime (Ideal.span ({P.map (algebraMap R K)} : Set (Polynomial K))) := h\u2083\n        have h\u2088 : Ideal\n```",
+   "compile": 1,
+   "compile_secs": 7.9,
+   "verdict": {
+    "errors": 4,
+    "sorry": false,
+    "axioms_ok": false,
+    "timeout": false,
+    "self_ref": false,
+    "solved": false
+   },
+   "file": "R5_GLRX_0.lean",
+   "lean_out": "Bench/Auto/R5_GLRX_0.lean:24:4: warning: Try this: \n  haveI\u0335\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nBench/Auto/R5_GLRX_0.lean:26:14: error(lean.unknownIdentifier): Unknown identifier `IsPrime`\nBench/Auto/R5_GLRX_0.lean:34:54: error(lean.unknownIdentifier): Unknown constant `Polynomial.K`\nBench/Auto/R5_GLRX_0.lean:23:61: error: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nthis : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\nh\u2082 : IsDomain K[X]\nh\u2083 : sorry\nh\u2084 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nBench/Auto/R5_GLRX_0.lean:22:75: error: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nh\u2081 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsFractionRing (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n'AdjoinRoot.isFractionRing_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+   "feedback": "proof line 4, col 14: Unknown identifier `IsPrime`\n\nproof line 12, col 54: Unknown constant `Polynomial.K`\n\nproof line 1, col 61: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nthis : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\nh\u2082 : IsDomain K[X]\nh\u2083 : sorry\nh\u2084 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\nstmt line 9, col 75: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nh\u2081 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsFractionRing (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n'AdjoinRoot.isFractionRing_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n\n-- Lemmas resembling `IsPrime` that do exist:\n-- - Ideal.isPrime_of_isPrime_prod_top {I : Ideal R} (h : (Ideal.prod I (\u22a4 : Ideal S)).IsPrime) : I.IsPrime\n-- - IsCoprime.isRelPrime {a b : R} (h : IsCoprime a b) : IsRelPrime a b\n-- - Ideal.isPrime_of_isPrime_prod_top' {I : Ideal S} (h : (Ideal.prod (\u22a4 : Ideal R) I).IsPrime) : I.IsPrime\n-- - IsRelPrime.of_prod_left (H1 : IsRelPrime (\u220f i \u2208 t, s i) x) (i : I) (hit : i \u2208 t) : IsRelPrime (s i) x\n-- - IsLocalization.isPrime_iff_isPrime_disjoint (J : Ideal S) : J.IsPrime \u2194 (J.under R).IsPrime \u2227 Disjoint (M : Set R) (J.under R)\n\n-- Lemmas resembling `Polynomial.K` that do exist:\n-- - Polynomial.Nontrivial.of_polynomial_ne (h : p \u2260 q) : Nontrivial R\n-- - Polynomial.X_pow_comp {k : \u2115} : (X ^ k).comp p = p ^ k\n-- - Polynomial.isJacobsonRing_polynomial_iff_isJacobsonRing : IsJacobsonRing R[X] \u2194 IsJacobsonRing R\n-- - Polynomial.degree_X_pow : degree ((X : R[X]) ^ n) = n\n-- - Polynomial.isJacobsonRing_polynomial_of_isJacobsonRing (hR : IsJacobsonRing R) : IsJacobsonRing R[X]"
+  }
+ ],
+ "solved": false,
+ "compiles": 1,
+ "secs": 1608.4,
+ "llm_secs": 1492.8,
+ "tokens": 0,
+ "n_turns": 1
+}

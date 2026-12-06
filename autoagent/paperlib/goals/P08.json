@@ -1,0 +1,21 @@
+{
+ "id": "P08",
+ "kind": "paper",
+ "file": "fp-2025/arxiv/2512.21436/Papers/arxiv_2512_21436/PauliWord.lean",
+ "name": "pauliXOp_commute",
+ "prefix": "\n/- Source paper attribution (adapted work):\n   Adapted (AI-generated Lean 4 formalization) from: Chinmay Giridhar, Philipp Vojta, Zohar\n   Nussinov, Gerardo Ortiz, Andriy H. Nevidomskyy, \"Algebraic Fusion in a (2+1)-dimensional\n   Lattice Model with Generalized Symmetries\", arXiv:2512.21436 (v1),\n   https://arxiv.org/abs/2512.21436. Original paper copyright (c) 2025 the author(s), licensed\n   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties\n   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical\n   statements and proofs translated and formalized in Lean 4; no endorsement by the original\n   authors is implied. See README.md.\n-/\n\nimport PaperLib.LinearAlgebra.QuantumInformation.CliffordGates\n\n/-!\n# Multi-Qubit Pauli-Word Conjugation Calculus\n\nThis module develops multi-qubit Pauli-$X$ and Pauli-$Z$ string products (`pauliXProd` and\n`pauliZProd`) on `QuantumInformation.QubitSpace n` and proves exact `Unitary.conjStarAlgAut`\nrules under Hadamard (`hadamardUnitary`), controlled-$Z$ (`czUnitary`), and controlled-$X$\n(`cxUnitary`) gates, together with normal-form uniqueness (`pauliWord_inj`).\n-/\n\n\nopen QuantumInformation\n\nnamespace Papers.arxiv_2512_21436\n\nsection PauliWordCalculus\n\nvariable {n : \u2115}\n\nlemma symmDiff_empty_right {\u03b1 : Type*} [DecidableEq \u03b1] (s : Finset \u03b1) :\n    symmDiff s \u2205 = s := by\n  rw [\u2190 Finset.bot_eq_empty, symmDiff_bot]\n",
+ "header": "lemma pauliXOp_commute (i j : Fin n) : Commute (pauliXOp i) (pauliXOp j) := by",
+ "orig_proof": "  change pauliXOp i * pauliXOp j = pauliXOp j * pauliXOp i\n  simp only [Module.End.mul_eq_comp]\n  exact pauliXOp_comp_pauliXOp_comm i j",
+ "orig_lines": 3,
+ "reopen": "open QuantumInformation\nnamespace Papers.arxiv_2512_21436\nsection PauliWordCalculus\nvariable {n : \u2115}",
+ "pre_module": "AutoPre.P08",
+ "imports": [
+  "import PaperLib.LinearAlgebra.QuantumInformation.CliffordGates"
+ ],
+ "pl_used": [
+  "QuantumInformation.pauliXOp_comp_pauliXOp_comm"
+ ],
+ "paper": "2025/arxiv/2512.21436",
+ "pre_ok": true,
+ "pre_secs": 3.2
+}

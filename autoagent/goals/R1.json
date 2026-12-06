@@ -1,0 +1,14 @@
+{
+ "id": "R1",
+ "kind": "repo-whole",
+ "file": "agentcmp/cases/C2.lean (carleson)",
+ "name": "Real.enorm_le_enorm",
+ "source_repo": "carleson",
+ "prefix": "import Mathlib.Analysis.Normed.Group.Bounded\nimport Mathlib.Analysis.Normed.Group.Uniform\nimport Mathlib.Analysis.Normed.Ring.Basic\n\n/-- Transfer an inequality over `\u211d` to one of `ENorm`s over `\u211d\u22650\u221e`. -/\n",
+ "header": "lemma Real.enorm_le_enorm {x y : \u211d} (hx : 0 \u2264 x) (hy : x \u2264 y) : \u2016x\u2016\u2091 \u2264 \u2016y\u2016\u2091 := by",
+ "orig_proof": "  rw [Real.enorm_of_nonneg hx, Real.enorm_of_nonneg (hx.trans hy)]\n  exact ENNReal.ofReal_le_ofReal hy",
+ "orig_lines": 2,
+ "orig_chars": 98,
+ "reopen": "",
+ "pre_module": "Bench.Pre.R1"
+}

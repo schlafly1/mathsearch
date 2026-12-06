@@ -1,0 +1,57 @@
+{
+ "id": "M14",
+ "arm": "LR",
+ "model": "qwen3.6:35b",
+ "turns": [
+  {
+   "t": 204.8,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<proof>\n  ext f\n  simp only [quasiIso, MorphismProperty.map_def]\n  constructor\n  \u00b7 rintro \u27e8g, hg, hg'\u27e9\n    rw [\u2190 hg] at hg'\n    simpa using hg'\n  \u00b7 intro h\n    obtain \u27e8L, rfl\u27e9 := (quotient A).obj_surjective _\n    refine \u27e8_, _, ?_\u27e9 <;> simp_all\n</proof>",
+   "thinking_chars": 20699,
+   "compile": 1,
+   "compile_secs": 20.7,
+   "verdict": {
+    "errors": 4,
+    "sorry": false,
+    "axioms_ok": false,
+    "timeout": false,
+    "self_ref": false,
+    "solved": false
+   },
+   "file": "M14_LR_qwen3635b_0.lean",
+   "lean_out": "Bench/Auto/M14_LR_qwen3635b_0.lean:17:23: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.MorphismProperty.map_def`\nBench/Auto/M14_LR_qwen3635b_0.lean:20:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hg` is a value of type\n  CochainComplex.Plus A\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    CochainComplex.Plus.quasiIso A\nBench/Auto/M14_LR_qwen3635b_0.lean:23:36: error(lean.invalidField): Invalid field `obj_surjective`: The environment does not contain `CategoryTheory.Functor.obj_surjective`, so it is not possible to project the field `obj_surjective` from an expression\n  quotient A\nof type `CochainComplex.Plus A \u2964 Plus A`\nBench/Auto/M14_LR_qwen3635b_0.lean:23:11: error: Tactic `rcases` failed: `x\u271d : ?m.51` is not an inductive datatype\n'HomotopyCategory.Plus.quasiIso_map_quotient_eq_quasiIso' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+   "feedback": "Compile 1/10 failed.\nerror at proof line 2, col 23:\nUnknown constant `CategoryTheory.MorphismProperty.map_def`\n\nerror at proof line 5, col 8:\nInvalid rewrite argument: Expected an equality or iff proof or definition name, but `hg` is a value of type\n  CochainComplex.Plus A\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  function expected\n    CochainComplex.Plus.quasiIso A\n\nerror at proof line 8, col 36:\nInvalid field `obj_surjective`: The environment does not contain `CategoryTheory.Functor.obj_surjective`, so it is not possible to project the field `obj_surjective` from an expression\n  quotient A\nof type `CochainComplex.Plus A \u2964 Plus A`\n\nerror at proof line 8, col 11:\nTactic `rcases` failed: `x\u271d : ?m.51` is not an inductive datatype\n\nLemmas whose names/statements resemble `CategoryTheory.MorphismProperty.map_def`:\n- CategoryTheory.MorphismProperty.le_def {P Q : MorphismProperty C} : P \u2264 Q \u2194 \u2200 {X Y : C} (f : X \u27f6 Y), P f \u2192 Q f\n- CategoryTheory.MorphismProperty.map_map (P : MorphismProperty C) (F : C \u2964 D) {E : Type*} [Category* E] (G : D \u2964 E) : (P.map F).map G = P.map (F \u22d9 G)\n- CategoryTheory.MorphismProperty.monotone_map (F : C \u2964 D) : Monotone (map \u00b7 F)\n- CategoryTheory.MorphismProperty.map_mem_map (P : MorphismProperty C) (F : C \u2964 D) {X Y : C} (f : X \u27f6 Y) (hf : P f) : (P.map F) (F.map f)\n- CategoryTheory.MorphismProperty.map_id (P : MorphismProperty C) [RespectsIso P] : P.map (\ud835\udfed _) = P\n\nFix the proof and give your next action."
+  },
+  {
+   "t": 322.6,
+   "tokens": 5228,
+   "done": "stop",
+   "content": "<proof>\n  ext f\n  simp [quasiIso]\n</proof>",
+   "thinking_chars": 16468,
+   "compile": 2,
+   "compile_secs": 4.1,
+   "verdict": {
+    "errors": 1,
+    "sorry": false,
+    "axioms_ok": false,
+    "timeout": false,
+    "self_ref": false,
+    "solved": false
+   },
+   "file": "M14_LR_qwen3635b_1.lean",
+   "lean_out": "Bench/Auto/M14_LR_qwen3635b_1.lean:15:70: error: unsolved goals\nA : Type u_3\ninst\u271d\u00b9 : Category.{v_3, u_3} A\ninst\u271d : Abelian A\nf Y\u271d : Plus A\nf\u271d : f \u27f6 Y\u271d\n\u22a2 (CochainComplex.Plus.quasiIso A).map (quotient A) f\u271d \u2194 HomotopyCategory.quasiIso A (ComplexShape.up \u2124) f\u271d.hom\n'HomotopyCategory.Plus.quasiIso_map_quotient_eq_quasiIso' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+   "feedback": "Compile 2/10 failed.\nerror at stmt line 2, col 70:\nunsolved goals\nA : Type u_3\ninst\u271d\u00b9 : Category.{v_3, u_3} A\ninst\u271d : Abelian A\nf Y\u271d : Plus A\nf\u271d : f \u27f6 Y\u271d\n\u22a2 (CochainComplex.Plus.quasiIso A).map (quotient A) f\u271d \u2194 HomotopyCategory.quasiIso A (ComplexShape.up \u2124) f\u271d.hom\n\nFix the proof and give your next action."
+  },
+  {
+   "t": 808.8,
+   "llm_error": "chat failed/stalled: timed out"
+  }
+ ],
+ "solved": false,
+ "compiles": 2,
+ "secs": 808.8,
+ "llm_secs": 299.2,
+ "tokens": 11469,
+ "n_turns": 3
+}

@@ -1,0 +1,7 @@
+hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M L     2/11  M 2/18 R 0/5 X 0/3  avg wall 1123s model 1110s
+hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M LRX   6/26  M 5/18 R 1/5 X 0/3  avg wall 1234s model 1191s
+nemotron3:33b                L     2/10  M 2/18 R 0/5 X 0/3  avg wall 543s model 354s
+qwen3.6:35b                  L     3/26  M 3/18 R 0/5 X 0/3  avg wall 573s model 482s
+qwen3.6:35b                  LR    5/26  M 5/18 R 0/5 X 0/3  avg wall 736s model 341s
+qwen3.6:35b                  LRX   5/26  M 4/18 R 1/5 X 0/3  avg wall 561s model 333s
+GOEDEL_DONE

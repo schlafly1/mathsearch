@@ -1,0 +1,28 @@
+{
+ "id": "M01",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 16384
+ },
+ "imports_info": {
+  "notes": [],
+  "check_compiles": 4,
+  "imported_lines": 0
+ },
+ "turns": [
+  {
+   "t": 968.0,
+   "llm_error": "chat failed/stalled: total timeout"
+  }
+ ],
+ "solved": false,
+ "compiles": 0,
+ "secs": 968.0,
+ "llm_secs": 905.2,
+ "tokens": 0,
+ "n_turns": 1
+}

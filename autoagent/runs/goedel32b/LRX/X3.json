@@ -1,0 +1,50 @@
+{
+ "id": "X3",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 6000
+ },
+ "imports_info": {
+  "notes": [
+   "imported 1 lemma(s) from FLT: AdjoinRoot.isMaximal_map_maximalIdeal",
+   "imported 1 lemma(s) from FLT: AdjoinRoot.exists_nonZeroDivisor_mul_eq_algebraMap",
+   "imported 2 lemma(s) from FLT: AdjoinRoot.natDegree_minpoly_root, AdjoinRoot.root_notMem_range_algebraMap"
+  ],
+  "check_compiles": 4,
+  "imported_lines": 63
+ },
+ "turns": [
+  {
+   "t": 2401.6,
+   "tokens": 0,
+   "done": "timeout-partial",
+   "forced_answer": true,
+   "content_chars": 1543,
+   "thinking_chars": 457,
+   "content_tail": "```lean4\ntheorem AdjoinRoot.isFractionRing_map {P : R[X]} (hP0 : P.degree \u2260 0)\n    [IsDomain (AdjoinRoot P)] [IsDiscreteValuationRing (AdjoinRoot P)]\n    [Fact (Irreducible (P.map (algebraMap R K)))]\n    [Algebra (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K)))]\n    [IsScalarTower R (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K)))]\n    (hmaxS : maximalIdeal (AdjoinRoot P) = (maximalIdeal R).map (algebraMap R (AdjoinRoot P)))\n    (hmap : (algebraMap (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K)))).comp (mk P)\n      = (mk (P.map (algebraMap R K))).comp (Polynomial.mapRingHom (algebraMap R K))) :\n    IsFractionRing (AdjoinRoot P) (AdjoinRoot (P.map (algebraMap R K))) := by\n  haveI : IsDomain (AdjoinRoot P) := by infer_instance\n  haveI : IsDomain (AdjoinRoot (P.map (algebraMap R K))) := by\n    have h : Irreducible (P.map (algebraMap R K)) := Fact.out\n    have h\u2081 : IsDomain (AdjoinRoot (P.map (algebraMap R K))) := by\n      apply AdjoinRoot.isDomain\n      <;>\n      (try simp_all [h]) <;>\n      (try exact h) <;>\n      (try exact inferInstance) <;>\n      (try exact inferInstance)\n    exact h\u2081\n  -- Use the fact that AdjoinRoot (P.map (algebraMap R K)) is a field to conclude that it is the fraction field of AdjoinRoot P\n  have h\u2081 : IsField (AdjoinRoot (P.map (algebraMap R K))) := by\n    have h\u2082 : Irreducible (P.map (algebraMap R K)) := Fact.out\n    have h\u2083 : IsField (AdjoinRoot (P.map (algebraMap R K))) := by\n      apply AdjoinRoot.isField\n      <;>\n      (try simp_all [h\u2082]) <;>\n      (try exact h\u2082) <;>\n      (\n```",
+   "compile": 1,
+   "compile_secs": 54.2,
+   "verdict": {
+    "errors": 5,
+    "sorry": false,
+    "axioms_ok": false,
+    "timeout": false,
+    "self_ref": false,
+    "solved": false
+   },
+   "file": "X3_GLRX_0.lean",
+   "lean_out": "Bench/Auto/X3_GLRX_0.lean:105:7: error: unexpected token '#print'; expected '{' or tactic\nBench/Auto/X3_GLRX_0.lean:90:12: error(lean.unknownIdentifier): Unknown constant `AdjoinRoot.isDomain`\nBench/Auto/X3_GLRX_0.lean:101:12: error(lean.unknownIdentifier): Unknown constant `AdjoinRoot.isField`\nBench/Auto/X3_GLRX_0.lean:98:61: error: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nthis\u271d : IsDomain (AdjoinRoot P)\nthis : IsDomain (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nh\u2082 : Irreducible (Polynomial.map (algebraMap R K) P)\nh\u2083 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nBench/Auto/X3_GLRX_0.lean:85:75: error: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nthis\u271d : IsDomain (AdjoinRoot P)\nthis : IsDomain (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nh\u2081 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsFractionRing (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n'AdjoinRoot.isFractionRing_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+   "feedback": "proof line 20, col 7: unexpected token '#print'; expected '{' or tactic\n\nproof line 5, col 12: Unknown constant `AdjoinRoot.isDomain`\n\nproof line 16, col 12: Unknown constant `AdjoinRoot.isField`\n\nproof line 13, col 61: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nthis\u271d : IsDomain (AdjoinRoot P)\nthis : IsDomain (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nh\u2082 : Irreducible (Polynomial.map (algebraMap R K) P)\nh\u2083 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\nstmt line 9, col 75: unsolved goals\nR : Type u\ninst\u271d\u00b9\u2070 : CommRing R\ninst\u271d\u2079 : IsDomain R\ninst\u271d\u2078 : IsDiscreteValuationRing R\nK : Type u\ninst\u271d\u2077 : Field K\ninst\u271d\u2076 : Algebra R K\ninst\u271d\u2075 : IsFractionRing R K\nP : R[X]\nhP0 : P.degree \u2260 0\ninst\u271d\u2074 : IsDomain (AdjoinRoot P)\ninst\u271d\u00b3 : IsDiscreteValuationRing (AdjoinRoot P)\ninst\u271d\u00b2 : Fact (Irreducible (Polynomial.map (algebraMap R K) P))\ninst\u271d\u00b9 : Algebra (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\ninst\u271d : IsScalarTower R (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nhmaxS : maximalIdeal (AdjoinRoot P) = Ideal.map (algebraMap R (AdjoinRoot P)) (maximalIdeal R)\nhmap :\n  (algebraMap (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))).comp (mk P) =\n    (mk (Polynomial.map (algebraMap R K) P)).comp (mapRingHom (algebraMap R K))\nthis\u271d : IsDomain (AdjoinRoot P)\nthis : IsDomain (AdjoinRoot (Polynomial.map (algebraMap R K) P))\nh\u2081 : IsField (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n\u22a2 IsFractionRing (AdjoinRoot P) (AdjoinRoot (Polynomial.map (algebraMap R K) P))\n'AdjoinRoot.isFractionRing_map' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n\n-- Lemmas resembling `AdjoinRoot.isDomain` that do exist:\n-- - AdjoinRoot.isDomain_of_prime (hf : Prime f) : IsDomain (AdjoinRoot f)\n-- - AdjoinRoot.nontrivial [IsDomain R] (h : degree f \u2260 0) : Nontrivial (AdjoinRoot f)\n-- - AdjoinRoot.of.injective_of_degree_ne_zero [IsDomain R] (hf : f.degree \u2260 0) : Function.Injective (AdjoinRoot.of f)\n-- - AdjoinRoot.isRoot_root (f : R[X]) : IsRoot (f.map (of f)) (root f)\n-- - AdjoinRoot.isTorsionFree_of_prime_of_degree_ne_zero [IsDomain R] (hf : Prime f) (hf' : f.degree \u2260 0) : IsTorsionFree R (AdjoinRoot f)\n\n-- Lemmas resembling `AdjoinRoot.isField` that do exist:\n-- - AdjoinRoot.isField_iff_irreducible : IsField (AdjoinRoot f) \u2194 Irreducible f\n-- - isField_of_isIntegral_of_isField (hRS : Function.Injective (algebraMap R S)) (hS : IsField S) : IsField R\n-- - AdjoinRoot.isRoot_root (f : R[X]) : IsRoot (f.map (of f)) (root f)\n-- - Algebra.IsIntegral.isField_iff_isField [IsDomain S] (hRS : Function.Injective (algebraMap R S)) : IsField R \u2194 IsField S\n-- - isSplittingField_AdjoinRoot_X_pow_sub_C : haveI"
+  }
+ ],
+ "solved": false,
+ "compiles": 1,
+ "secs": 2457.7,
+ "llm_secs": 2322.0,
+ "tokens": 0,
+ "n_turns": 1
+}

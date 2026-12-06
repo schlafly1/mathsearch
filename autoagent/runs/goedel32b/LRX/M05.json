@@ -1,0 +1,50 @@
+{
+ "id": "M05",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 16384
+ },
+ "imports_info": {
+  "notes": [
+   "imported 1 lemma(s) from math2001: Set.mt_ext_iff"
+  ],
+  "check_compiles": 4,
+  "imported_lines": 7
+ },
+ "turns": [
+  {
+   "t": 222.0,
+   "tokens": 1102,
+   "done": "stop",
+   "content_chars": 3675,
+   "thinking_chars": 3674,
+   "content_tail": "### Detailed Proof and Analysis\n\n**Problem Analysis:**\nWe need to prove that if two sets `s : Set \u03b1` and `t : Set \u03b2` are in bijection (i.e., there exists an equivalence `hst : s \u2243 t`), then `s` is finite if and only if `t` is finite. \n\n**Key Observations:**\n1. The equivalence `hst : s \u2243 t` between sets `s` and `t` induces an equivalence between their underlying types (`s : Set \u03b1` and `t : Set \u03b2`). \n2. The finiteness of a set is determined by the finiteness of its underlying type (as a subtype of `\u03b1` or `\u03b2`). \n3. The equivalence `hst` can be lifted to an equivalence between the subtypes corresponding to `s` and `t`.\n4. The property of being finite is preserved under equivalences (i.e., if two types are equivalent, then one is finite iff the other is).\n\n**Approach:**\n1. Use the fact that `s.Finite` is equivalent to `Finite s` (by definition of `Set.Finite`).\n2. Similarly, `t.Finite` is equivalent to `Finite t`.\n3. The equivalence `hst : s \u2243 t` between sets can be converted to an equivalence between the subtypes `s` and `t`.\n4. Use the fact that `Finite` is preserved under equivalences (`Equiv.finite_iff`) to deduce that `Finite s \u2194 Finite t`.\n5. Combine these observations to get `s.Finite \u2194 t.Finite`.\n\n**Detailed Steps:**\n1. Recall that `s.Finite` is defined as `Finite s`, where `s` is viewed as a subtype of `\u03b1`.\n2. Similarly, `t.Finite` is `Finite t`.\n3. The equivalence `hst : s \u2243 t` between sets is actually an equivalence between the subtypes `s` and `t` (because `s \u2243 t` in Lean is defined as `s \u2243 t` as subtypes).\n4. Therefore, we can directly apply the lemma `Equiv.finite_iff` to `hst` to get `Finite s \u2194 Finite t`.\n5. But `Finite s` is `s.Finite` and `Finite t` is `t.Finite`, so this gives `s.Finite \u2194 t.Finite`.\n\n**Intermediate Lemmas:**\n- `Equiv.finite_iff`: If `e : \u03b1 \u2243 \u03b2`, then `Finite \u03b1 \u2194 Finite \u03b2`.\n  - This is directly applicable because `hst : s \u2243 t` is an equivalence between the subtypes `s` and `t`.\n\n**Formal Proof Sketch:**\n1. Note that `s.Finite` is `Finite s` and `t.Finite` is `Finite t`.\n2. The equivalence `hst : s \u2243 t` is between the subtypes `s` and `t`.\n3. By `Equiv.finite_iff`, `Finite s \u2194 Finite t`.\n4. Therefore, `s.Finite \u2194 t.Finite`.\n\n### Step-by-Step Abstract Plan\n\n1. **Understand the Definitions**:\n   - `s.Finite` is by definition `Finite s`, where `s` is a subtype of `\u03b1`.\n   - Similarly for `t.Finite`.\n\n2. **Use the Given Equivalence**:\n   - The equivalence `hst : s \u2243 t` is between the subtypes `s` and `t`.\n\n3. **Apply Finiteness Preservation**:\n   - Use the fact that `Finite` is preserved under equivalences (`Equiv.finite_iff`) to deduce `Finite s \u2194 Finite t`.\n\n4. **Conclude the Proof**:\n   - Since `Finite s` is `s.Finite` and `Finite t` is `t.Finite`, we directly get `s.Finite \u2194 t.Finite`.\n\n### Lean 4 Proof with `have` Statements\n\n```lean4\ntheorem Equiv.set_finite_iff {s : Set \u03b1} {t : Set \u03b2} (hst : s \u2243 t) : s.Finite \u2194 t.Finite := by\n  have h_main : s.Finite \u2194 t.Finite := by sorry\n  sorry\n```\n\n### Complete Lean 4 Proof\n\n```lean4\ntheorem Equiv.set_finite_iff {s : Set \u03b1} {t : Set \u03b2} (hst : s \u2243 t) : s.Finite \u2194 t.Finite := by\n  have h_main : s.Finite \u2194 t.Finite := by\n    -- Use the fact that the equivalence between s and t as sets is an equivalence between their subtypes\n    -- and that finiteness is preserved under equivalences.\n    have h\u2081 : Finite s \u2194 Finite t := by\n      -- Apply the lemma that finiteness is preserved under equivalences\n      apply Equiv.finite_iff\n      -- Use the given equivalence between the sets s and t\n      exact hst\n    -- Since s.Finite is defined as Finite s and t.Finite as Finite t, we can directly use h\u2081\n    simpa [Set.Finite] using h\u2081\n  \n  exact h_main\n```\n",
+   "compile": 1,
+   "compile_secs": 1.9,
+   "verdict": {
+    "errors": 0,
+    "sorry": false,
+    "axioms_ok": true,
+    "timeout": false,
+    "self_ref": false,
+    "solved": true
+   },
+   "file": "M05_GLRX_0.lean",
+   "lean_out": "'Equiv.set_finite_iff' depends on axioms: [Quot.sound]\n"
+  }
+ ],
+ "solved": true,
+ "proof": "  have h_main : s.Finite \u2194 t.Finite := by\n    -- Use the fact that the equivalence between s and t as sets is an equivalence between their subtypes\n    -- and that finiteness is preserved under equivalences.\n    have h\u2081 : Finite s \u2194 Finite t := by\n      -- Apply the lemma that finiteness is preserved under equivalences\n      apply Equiv.finite_iff\n      -- Use the given equivalence between the sets s and t\n      exact hst\n    -- Since s.Finite is defined as Finite s and t.Finite as Finite t, we can directly use h\u2081\n    simpa [Set.Finite] using h\u2081\n\n  exact h_main",
+ "helpers": "",
+ "imports": "\n-- imported from math2001: Library/Config/Set.lean:27\nsection\nopen Set\ntheorem Set.mt_ext_iff {s t : Set \u03b1} : s \u2260 t \u2194 \u00ac(\u2200 (x : \u03b1), x \u2208 s \u2194 x \u2208 t) := by\n  rw [not_iff_not, Set.ext_iff]\nend\n",
+ "self_ref": false,
+ "compiles": 1,
+ "secs": 223.8,
+ "llm_secs": 201.5,
+ "tokens": 1102,
+ "n_turns": 1
+}

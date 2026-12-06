@@ -1,0 +1,38 @@
+{
+ "id": "R3",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 6000
+ },
+ "imports_info": {
+  "notes": [
+   "imported 1 lemma(s) from carleson: ENNReal.le_of_rpow_le; MeasureTheory.lintegral_lintegral_pow_swap_rpow itself uses the goal and was NOT imported; imported only its other helpers (excluded 2 lemma(s) that use the goal itself: MeasureTheory.lintegral_lintegral_pow_swap, MeasureTheory.lintegral_lintegral_pow_swap_rpow)",
+   "imported 1 lemma(s) from carleson: ENNReal.lintegral_prod_norm_pow_le'"
+  ],
+  "check_compiles": 4,
+  "imported_lines": 53
+ },
+ "turns": [
+  {
+   "t": 1760.8,
+   "tokens": 0,
+   "done": "timeout-partial",
+   "forced_answer": true,
+   "content_chars": 546,
+   "thinking_chars": 2608,
+   "content_tail": "```lean4\nlemma lintegral_lintegral_pow_swap {\u03b1 : Type u_1} {\u03b2 : Type u_3} {p : \u211d} (hp : 1 \u2264 p)\n    [MeasurableSpace \u03b1] [MeasurableSpace \u03b2]\n    {\u03bc : Measure \u03b1} {\u03bd : Measure \u03b2} [SFinite \u03bd]\n    [SigmaFinite \u03bc] \u2983f : \u03b1 \u2192 \u03b2 \u2192 ENNReal\u2984\n    (hf : AEMeasurable (Function.uncurry f) (\u03bc.prod \u03bd)) :\n    (\u222b\u207b (x : \u03b1), (\u222b\u207b (y : \u03b2), f x y \u2202\u03bd) ^ p \u2202\u03bc) ^ p\u207b\u00b9 \u2264\n    \u222b\u207b (y : \u03b2), (\u222b\u207b (x : \u03b1), (f x y) ^ p \u2202\u03bc) ^ p\u207b\u00b9 \u2202\u03bd := by\n  have h\u2081 : (\u222b\u207b (x : \u03b1), (\u222b\u207b (y : \u03b2), f x y \u2202\u03bd) ^ p \u2202\u03bc) ^ p\u207b\u00b9 \u2264 \u222b\u207b (y : \u03b2), (\u222b\u207b (x : \u03b1), (f x y) ^ p \u2202\u03bc) ^ p\u207b\u00b9 \u2202\u03bd := by\n    sorry\n  sorry\n```\n\n",
+   "rejected": true,
+   "feedback": "error: the proof uses sorry/admit/axiom/native_decide, which is not allowed."
+  }
+ ],
+ "solved": false,
+ "compiles": 0,
+ "secs": 1760.8,
+ "llm_secs": 1732.3,
+ "tokens": 0,
+ "n_turns": 1
+}

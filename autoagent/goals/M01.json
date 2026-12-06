@@ -1,0 +1,15 @@
+{
+ "id": "M01",
+ "kind": "mathlib-whole",
+ "file": "Mathlib/RepresentationTheory/AlgebraRepresentation/Basic.lean",
+ "name": "IsSimpleModule.finrank_eq_one_of_isMulCommutative",
+ "line": 38,
+ "prefix": "/-\nCopyright (c) 2025 Stepan Nesterov. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Stepan Nesterov\n-/\n\nimport Mathlib.FieldTheory.IsAlgClosed.Basic\nimport Mathlib.RingTheory.SimpleModule.Basic\n\n/-!\n# Basic facts about algebra representations\n\nThis file collects basic general facts about algebra representations. The purpose of this file is\nto have general results so that when we prove a corresponding fact about group representations\n(or Lie algebra representations etc), we can deduce them as special cases of facts from this file.\n-/\n\n\nvariable {A V : Type*} (k : Type*) [Field k] [Ring A] [Algebra k A] [AddCommGroup V] [Module k V]\n  [Module A V] [IsScalarTower k A V]\n  [IsSimpleModule A V] [FiniteDimensional k V] [IsAlgClosed k]\n\n/-- Schur's Lemma: If `V` is a simple module of a `k`-algebra `A` where `k` is an algebraically\nclosed field, then any endomorphism of `V` is a scalar. -/\ntheorem IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed :\n    Function.Bijective (algebraMap k (Module.End A V)) := by\n  have : Module.Finite k (Module.End A V) := .of_injective (LinearMap.restrictScalars\u2097 k A V V k) <|\n    LinearMap.restrictScalars_injective _\n  classical exact IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k)\n\nvariable (A V)\n\nopen scoped IsMulCommutative in\n/-- Any finite-dimensional irreducible representation of a commutative algebra over an algebraically\nclosed field is one-dimensional. -/\n",
+ "header": "open scoped IsMulCommutative in\ntheorem IsSimpleModule.finrank_eq_one_of_isMulCommutative [IsMulCommutative A] :\n    Module.finrank k V = 1 := by",
+ "orig_proof": "  have : Nontrivial V := IsSimpleModule.nontrivial A V\n  obtain \u27e8v, v_nz\u27e9 := exists_ne (0 : V)\n  set U : Submodule A V := { Submodule.span k {v} with\n    smul_mem' a w hw := by\n      have \u27e8t, ht\u27e9 := (IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed k).2\n        (Module.toModuleEnd A V a)\n      simpa only [\u2190 show _ = a \u2022 w from congr($ht w)] using! (k \u2219 v).smul_mem t hw }\n  obtain hU | hU := eq_bot_or_eq_top U\n  \u00b7 exact (v_nz <| hU.le <| Submodule.mem_span_singleton_self v).elim\n  \u00b7 rw [finrank_eq_one_iff_of_ne_zero v v_nz]\n    rw [\u2190 top_le_iff] at hU \u22a2\n    assumption",
+ "orig_lines": 12,
+ "orig_chars": 535,
+ "mods_done": true,
+ "reopen": "variable {A V : Type*} (k : Type*) [Field k] [Ring A] [Algebra k A] [AddCommGroup V] [Module k V]\n  [Module A V] [IsScalarTower k A V]\n  [IsSimpleModule A V] [FiniteDimensional k V] [IsAlgClosed k]\nvariable (A V)",
+ "pre_module": "Bench.Pre.M01"
+}

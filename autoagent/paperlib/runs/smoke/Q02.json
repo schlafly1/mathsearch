@@ -1,0 +1,46 @@
+{
+ "id": "Q02",
+ "arm": "LRP",
+ "model": "smoke",
+ "turns": [
+  {
+   "t": 0.0,
+   "tokens": 10,
+   "done": "stop",
+   "content": "<proof>\n  obtain \u27e8hS, hae\u27e9 := liTitiXin_global_weak_uniqueness hsol\u2081 hsol\u2082\n  refine \u27e8hS, fun t ht \u21a6 ?_\u27e9\n  obtain \u27e8hu, hd\u27e9 := hae t ht\n  refine \u27e8hu, hd, fun i \u21a6 weakSphereGrad_ae_eq_of_ae_eq hd i, ?_\u27e9\n  rw [elTotalEnergy_apply, elTotalEnergy_apply, sphereL2NormSq_congr_ae hu,\n    sphereDirichletEnergy_congr_ae hd]\n</proof>",
+   "thinking_chars": 0,
+   "compile": 1,
+   "compile_secs": 5.8,
+   "verdict": {
+    "errors": 0,
+    "sorry": false,
+    "timeout": false,
+    "self_ref": false,
+    "mega_axioms": [
+     "PaperLib.EricksenLeslie.liTitiXin_global_weak_uniqueness.megatheoremAx"
+    ],
+    "other_axioms": [],
+    "solved": false,
+    "solved_with_axioms": true
+   },
+   "file": "Q02_LRP_smoke_0.lean",
+   "lean_out": "'PaperLib.EricksenLeslie.globalWeakELSolution_unique_ae_and_energy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.EricksenLeslie.liTitiXin_global_weak_uniqueness.megatheoremAx\u271d]\n"
+  }
+ ],
+ "solved": false,
+ "solved_with_axioms": true,
+ "compiles": 1,
+ "pl_imports": [],
+ "mega_axioms": [
+  "PaperLib.EricksenLeslie.liTitiXin_global_weak_uniqueness.megatheoremAx"
+ ],
+ "proof": "  obtain \u27e8hS, hae\u27e9 := liTitiXin_global_weak_uniqueness hsol\u2081 hsol\u2082\n  refine \u27e8hS, fun t ht \u21a6 ?_\u27e9\n  obtain \u27e8hu, hd\u27e9 := hae t ht\n  refine \u27e8hu, hd, fun i \u21a6 weakSphereGrad_ae_eq_of_ae_eq hd i, ?_\u27e9\n  rw [elTotalEnergy_apply, elTotalEnergy_apply, sphereL2NormSq_congr_ae hu,\n    sphereDirichletEnergy_congr_ae hd]",
+ "helpers": "",
+ "imports": "",
+ "pl_import_lines": [],
+ "self_ref": false,
+ "secs": 5.8,
+ "llm_secs": 0.0,
+ "tokens": 10,
+ "n_turns": 1
+}

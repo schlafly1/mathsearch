@@ -1,0 +1,2 @@
+{"wall": 388.4, "load_s": 4.1, "tok": 2273, "tok_s": 5.9, "out_tail": ""}
+{"wall": 218.3, "load_s": 0.0, "tok": 1131, "tok_s": 5.3, "out_tail": ""}

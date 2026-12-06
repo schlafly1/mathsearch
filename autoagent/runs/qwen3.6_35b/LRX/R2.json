@@ -1,0 +1,17 @@
+{
+ "id": "R2",
+ "arm": "LRX",
+ "model": "qwen3.6:35b",
+ "turns": [
+  {
+   "t": 422.3,
+   "llm_error": "chat failed/stalled: timed out"
+  }
+ ],
+ "solved": false,
+ "compiles": 0,
+ "secs": 422.3,
+ "llm_secs": 0.0,
+ "tokens": 0,
+ "n_turns": 1
+}

@@ -1,0 +1,42 @@
+{
+ "id": "P08",
+ "arm": "LRP",
+ "model": "qwen3.6:35b",
+ "turns": [
+  {
+   "t": 111.3,
+   "tokens": 2372,
+   "done": "stop",
+   "content": "<proof>\n  exact pauliXOp_comp_pauliXOp_comm i j\n</proof>",
+   "thinking_chars": 7016,
+   "compile": 1,
+   "compile_secs": 4.1,
+   "verdict": {
+    "errors": 0,
+    "sorry": false,
+    "timeout": false,
+    "self_ref": false,
+    "mega_axioms": [],
+    "other_axioms": [],
+    "solved": true,
+    "solved_with_axioms": false
+   },
+   "file": "P08_LRP_qwen3635b_0.lean",
+   "lean_out": "'Papers.arxiv_2512_21436.pauliXOp_commute' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+ ],
+ "solved": true,
+ "solved_with_axioms": false,
+ "compiles": 1,
+ "pl_imports": [],
+ "mega_axioms": [],
+ "proof": "  exact pauliXOp_comp_pauliXOp_comm i j",
+ "helpers": "",
+ "imports": "",
+ "pl_import_lines": [],
+ "self_ref": false,
+ "secs": 115.5,
+ "llm_secs": 111.3,
+ "tokens": 2372,
+ "n_turns": 1
+}

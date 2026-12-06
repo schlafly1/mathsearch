@@ -1,0 +1,44 @@
+{
+ "id": "M11",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 10000
+ },
+ "imports_info": {
+  "notes": [
+   "imported 1 lemma(s) from alphaproof-nexus-results: isPrime_of_power"
+  ],
+  "check_compiles": 4,
+  "imported_lines": 22
+ },
+ "turns": [
+  {
+   "t": 1150.1,
+   "tokens": 10000,
+   "done": "length",
+   "content_chars": 31563,
+   "thinking_chars": 31562,
+   "content_tail": "eld`. \n\nAlternatively, perhaps we can use that since `S` is finite as an `R`-module, then `S / q` is finite as an `R / (q.under R)`-module because `(q.under R)` annihilates `S / q`. \n\nBut perhaps we can proceed as follows:\n\n1. Since `q` is prime, `q.under R` is prime.\n2. Since `S` is finite as an `R`-module, `S / q` is finite as an `R`-module.\n3. Since `(q.under R)` annihilates `S / q`, `S / q` is finite as an `R / (q.under R)`-module.\n4. The field of fractions of `S / q` (i.e., `q.ResidueField`) is finite as a vector space over the field of fractions of `R / (q.under R)` (i.e., `(q.under R).ResidueField`).\n5. Hence, the dimension is positive because `S / q` is non-zero (as `q` is proper).\n\nBut perhaps we can skip step 4 and directly use that `S / q` is finite as an `R / (q.under R)`-module to deduce that `q.ResidueField` is finite as a `(q.under R).ResidueField`-vector space. \n\nBut perhaps we can instead use that `S / q` is finite as an `R`-module and deduce that it is finite as an `R / (q.under R)`-module because the action of `R` on `S / q` factors through `R / (q.under R)`. \n\nAlternatively, perhaps we can use that since `S` is finite as an `R`-module, then `S / q` is finite as an `R`-module, and then deduce that it is finite as an `R / (q.under R)`-module because we can take the same generating set. \n\nBut perhaps we can instead use that since `S` is finite as an `R`-module, then `S / q` is finite as an `R`-module, and hence its field of fractions is finite as a vector space over the field of fractions of `R`. \n\nBut perhaps we need to relate this to `(q.under R).ResidueField`. \n\nAlternatively, perhaps we can use that since `S` is finite as an `R`-module, then `S / q` is finite as an `R / (q.under R)`-module because `(q.under R)` annihilates `S / q`. \n\nBut perhaps we can proceed as follows:\n\n**Step 1**: Prove that if `q` is prime, then `q.under R` is prime. \n\n   - As above, if `ab \u2208 q.under R`, then `algebraMap R S (ab) \u2208 q`, so either `algebraMap R S a \u2208 q` or `algebraMap R S b \u2208 q`, hence either `a \u2208 q.under R` or `b \u2208 q.under R`.\n\n**Step 2**: Since `S` is finite as an `R`-module, `S / q` is finite as an `R`-module (as it is a quotient).\n\n**Step 3**: Since `(q.under R)` annihilates `S / q`, the `R`-module structure on `S / q` factors through `R / (q.under R)`, so `S / q` is finite as an `R / (q.under R)`-module. \n\n   - Indeed, if `r \u2208 (q.under R)`, then `algebraMap R S r \u2208 q`, so `r \u22c5 (s + q) = 0` for all `s \u2208 S`.\n\n**Step 4**: The field of fractions of `S / q` (i.e., `q.ResidueField`) is finite as a vector space over the field of fractions of `R / (q.under R)` (i.e., `(q.under R).ResidueField`).\n\n   - This follows because `S / q` is finite as an `R / (q.under R)`-module, and taking field of fractions preserves finiteness of the extension.\n\n**Step 5**: The dimension is positive because `S / q` is non-zero (as `q` is proper).\n\nBut perhaps we don't need step 4, because in Lean's definition, the `finrank` is already the dimension of `q.ResidueField` as a `(q.under R).ResidueField`-vector space, and we can directly use that `S / q` is finite as an `R / (q.under R)`-module to deduce that this dimension is finite and positive. \n\nBut perhaps we can instead use that since `S / q` is finite as an `R / (q.under R)`-module, then `q.ResidueField` is finite as a `(q.under R).ResidueField`-vector space because the field of fractions of a finite module is a finite extension of the field of fractions of the base ring. \n\nBut perhaps it's better to use that since `S / q` is finite as an `R / (q.under R)`-module, then its field of fractions is finite as a vector space over the field of fractions of `R / (q.under R)`. \n\nBut perhaps we can instead use that since `S / q` is non-zero and finite as an `R / (q.under R)`-module, then its field of fractions is a finite extension of the field of fractions of `R / (q.under R)`, hence the dimension is positive. \n\nBut perhaps we can proceed as follows:\n\nSince `S` is finite as an `R`-module, then `S / q`\n",
+   "parse_fail": true
+  },
+  {
+   "t": 1222.8,
+   "tokens": 0,
+   "done": "timeout-partial",
+   "content_chars": 1884,
+   "thinking_chars": 0,
+   "content_tail": "```lean4\ntheorem inertiaDeg_pos [hq : q.IsPrime] [Module.Finite R S] : 0 < q.inertiaDeg R := by\n  have h\u2081 : q.inertiaDeg R = Module.finrank (q.under R).ResidueField q.ResidueField := by\n    apply inertiaDeg_def\n    <;>\n    (try infer_instance) <;>\n    (try\n      {\n        haveI := Localization.AtPrime.algebraOfLiesOver (q.under R) q\n        infer_instance\n      }) <;>\n    (try\n      {\n        haveI := IsScalarTower.mk (inferInstance : IsScalarTower R (Localization.AtPrime (q.under R)) (Localization.AtPrime q))\n        infer_instance\n      })\n  \n  rw [h\u2081]\n  have h\u2082 : 0 < Module.finrank (q.under R).ResidueField q.ResidueField := by\n    have h\u2083 : Module.Finite (q.under R).ResidueField q.ResidueField := by\n      have h\u2084 : Module.Finite R S := by infer_instance\n      have h\u2085 : Module.Finite (q.under R) (S / q) := by\n        have h\u2086 : Module.Finite R (S / q) := by\n          apply Module.Finite.of_surjective (by infer_instance) (Ideal.Quotient.surjective q)\n        have h\u2087 : Module.Finite (q.under R) (S / q) := by\n          -- Since (q.under R) annihilates S / q, S / q is finite as an (R / (q.under R))-module\n          have h\u2088 : (q.under R) \u2286 {x : R | \u2200 (y : S / q), (algebraMap R (S / q) x) y = 0} := by\n            intro x hx y\n            simp [Ideal.Quotient.algebraMap_apply, Ideal.mem_map] at hx \u22a2\n            rcases y with \u27e8s, _\u27e9\n            have h\u2089 : (algebraMap R S x) \u2208 q := by\n              simpa [Ideal.mem_map] using hx\n            have h\u2081\u2080 : (algebraMap R S x) * s \u2208 q := by\n              exact Ideal.mul_mem_right q _ h\u2089\n            simp [Ideal.Quotient.algebraMap_apply, Ideal.mem_map] at h\u2089 h\u2081\u2080 \u22a2\n            <;>\n            (try simp_all [Ideal.Quotient.eq_zero_iff_mem]) <;>\n            (try ring_nf at * <;> simp_all [Ideal.Quotient.eq_zero_iff_mem]) <;>\n            (try simp_all [Ideal.Quotient.eq_zero_iff_mem]) <;>\n            (try ring_nf at * <;>\n",
+   "parse_fail": true
+  }
+ ],
+ "solved": false,
+ "compiles": 0,
+ "secs": 1222.8,
+ "llm_secs": 1277.8,
+ "tokens": 10000,
+ "n_turns": 2
+}

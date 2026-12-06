@@ -1,0 +1,36 @@
+{
+ "id": "M06",
+ "arm": "L",
+ "model": "qwen3.6:35b",
+ "turns": [
+  {
+   "t": 147.1,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<proof>\n  rw [\u2190 coe_nnNorm]\n  rw [\u2190 toNat_add_toNat_neg_eq_nnNorm]\n  simp only [NNReal.coe_natCast, NNReal.coe_add]\n</proof>",
+   "thinking_chars": 16111,
+   "compile": 1,
+   "compile_secs": 2.6,
+   "verdict": {
+    "errors": 0,
+    "sorry": false,
+    "axioms_ok": true,
+    "timeout": false,
+    "self_ref": false,
+    "solved": true
+   },
+   "file": "M06_L_qwen3635b_0.lean",
+   "lean_out": "'Int.toNat_add_toNat_neg_eq_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+ ],
+ "solved": true,
+ "compiles": 1,
+ "proof": "  rw [\u2190 coe_nnNorm]\n  rw [\u2190 toNat_add_toNat_neg_eq_nnNorm]\n  simp only [NNReal.coe_natCast, NNReal.coe_add]",
+ "helpers": "",
+ "imports": "",
+ "self_ref": false,
+ "secs": 149.7,
+ "llm_secs": 147.1,
+ "tokens": 6195,
+ "n_turns": 1
+}

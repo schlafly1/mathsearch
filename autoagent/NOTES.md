@@ -1,0 +1,76 @@
+# autoagent running notes (2026-12-05 PT)
+- spark-2251 Ollama 0.40.21 (user upgraded). Reach via $OLLAMA_HOST (on the experiment machine this was spark-2251's tailnet address; server bind was OLLAMA_HOST=0.0.0.0, NUM_PARALLEL=2). Also SSH tunnel localhost:11435.
+- CAUTION: new Ollama defaults num_ctx to model max (262k) -> mistral-medium-3.5 (80GB) OOM-killed ollama.service at 03:47 (auto-restarted, Restart=always). ALWAYS pass num_ctx (32768).
+- Probe (logs/probe*.jsonl): all 17 installed models load and answer with num_ctx 32768. Gen speed tok/s: qwen3.6:35b 76, nemotron3:33b 75, nemotron-3.5-lightning 63, laguna-xs.2 47, llama3.1 44, qwen3.8 30, gemma4:12b 29, laguna-s-2.1 26, nemotron-3-super:120b 22, muse-glimmer 12, granite4.x 11, gemma4:31b 9, qwen3.6:27b 5, mistral-medium-3.5 3.
+- Built: leanrun.py (compile), prep.py (goal state + imported-module list per goal -> cache/), retrieval.py (BM25 + nomic emb, filtered to imported modules so the target can't leak), importer.py (cross-repo lemma copy from shallow clones at indexed SHA, dep closure, refuses target name), agent.py (loop), oracle.py (all 23 orig proofs pass the checker; X1-3 fail as designed).
+- emb_build.py running in background (logs/emb_build.log) — 292k decls, ~143 chunks; resumable.
+- Budget: <=10 compiles, <=10 min MODEL time (Lean compile time excluded: R/X compiles take 60-120 s with full Mathlib import on this 15 GB box), <=24 turns. think=True, num_predict 6144, num_ctx 32768, temp 0.6. On thinking cut-off -> one no-think retry.
+- Pilot qwen3.6:35b L: M03 ok(1), M05 ok(2), M13 fail (guessing ZFSet card lemma names).
+- 04:15 PT started qwen3.6:35b arm L on all 26 (logs/run_qwen35_L.log).
+- 04:20 added LLM retry (5x, 30s) after 'Remote end closed connection' errors on M01/M02 at 04:13; runner reruns goals that died on a non-timeout llm_error.
+- 04:25 PT status: qwen3.6:35b arm L running (pid 928635; done M03 M05 M06 ✓, M04 in progress; M01/M02 died on connection error -> rerun later). emb_build at chunk ~38/143 (resumable; rerun `python3 emb_build.py` skips finished chunks).
+- RESUME: `python3 agent.py --model M --arm A` skips finished goals (reruns only missing ones and those that died on a non-timeout LLM error). Arms: L, LR, LRX. `python3 summarize.py` -> results.csv.
+- importer fix: drops `open` of namespaces that don't exist in Mathlib (carleson opened its own namespaces). Tested: X1 import of aemeasurable_integral_component compiles; importing ..._pow_swap_rpow is refused (depends on the goal lemma itself).
+- Plan: qwen3.6:35b L -> LR -> LRX (LR/LRX after embeddings finish); then a second model (nemotron3:33b) if time.
+- 05:15 PT: alive: agent.py L (pid 928635) + pipeline.sh (pid 938095, nohup; chain = finish L -> rerun L errors -> LR -> LRX -> summarize -> nemotron3:33b L/LRX/LR). Embeddings DONE (292k decls, 72 min).
+  qwen L so far: M03 M05 M06 solved; M04 M07 M10-M18 failed (budget exhausted). Failure modes: hallucinated/old names, rewriting with lemmas that don't match, repeating the same failing proof, long thinking (6k-token cap hit, 1-3 min per turn).
+- If pipeline dies: `nohup ./pipeline.sh > logs/pipeline.log 2>&1 &` (resumable; finished goals are skipped).
+- 05:42 PT: qwen L at R3 (M19 solved? see log), R1/R2/R3 failed. Pipeline alive.
+- 06:20 PT: qwen3.6:35b L main pass finished 3/26 (M03 M05 M06). Pipeline now reruns M01/M02 (died on conn error), then LR, LRX.
+- 06:48 PT: LR running (M03.. so far see logs/run_qwen35_LR.log). M01/M02 first turn timed out (400s) in L-rerun and LR: investigate/rerun at end.
+- 06:58 PT: M01/M02/M04 first-turn "timeouts" are NOT prompt size (M01 prompt ~1.5k chars): Ollama non-stream calls stall w/o data. Fixed agent.py chat() = streaming + 90 s inactivity abort + 3 retries. Live LR process still has old code. bad() now reruns any goal with llm_error and 0 compiles. followup.sh (nohup, waits for qwen LRX to end) reruns such goals for L/LR/LRX then summarize.
+- pipeline: L done 3/26 (M03 M05 M06), LR in progress.
+- 07:12 PT: LR with old non-stream code was stalling (M07 1183 s, 0 compiles). Killed pipeline.sh/followup.sh/old LR (finished LR goals kept: M01-M07 minus reruns), started pipeline2.sh (nohup): LR -> LRX -> L(reruns of stalled goals) -> summary_qwen.txt (QWEN_DONE) -> nemotron3:33b L/LRX/LR.
+- 07:38 PT: pipeline2 alive; LR rerun of M01 M02 M04 M07 still unsolved. Observed failure mode: model loops on <search> without compiling (M04, M07: 5 searches, 0 compiles), plus slow tail latency from Ollama with 2 parallel streams (some calls >300 s).
+- 07:50 PT: agent.py change (affects only processes started after this time, i.e. LRX and later reruns; qwen LR main pass used the old code): after 2 consecutive search/import turns the next lookup is refused and the model is told to submit a <proof> (search-loop fix). Comparability caveat: LR = no cap on searches; LRX/LR-reruns = cap 2 consecutive.
+- 08:00 PT: pipeline2 alive, LR progressing
+- 08:26 PT: pipeline2 alive, LR progressing
+- 08:37 PT: alive; LR 15/26 json
+- 09:04 PT: alive; LR 20/26 json
+- 09:27 PT: alive; LR near done
+- 09:53 PT: LR done; LRX running (new code with search cap)
+- 10:18 PT: LRX running
+- 10:44 PT: LRX running
+- 11:08 PT: LRX running
+- 11:44 PT: LRX at X*
+- 12:05 PT: qwen L/LR/LRX main passes done: L 3/26, LR 5/26, LRX 5/26 (see summary_qwen.txt). LRX never successfully imported (model mangled import spec, e.g. 'Carleson.ToMathlib....name'). Added importer.resolve_import (lenient: 'REPO NAME', 'NAME', or path-like) and reran LRX X1-X3 (--redo; old results kept in runs/qwen3.6_35b/LRX_v1_strictimport/). Log: logs/run_qwen35_LRX_Xrerun.log. Pipeline2 continues with nemotron3:33b (L, LRX, LR) afterwards.
+- Failure tally (222 failed compiles): unknown identifier/constant 111, unsolved goals 35, rewrite failed 25, type mismatch 19, instance synth 6, other 26. 57 of 60 unsolved runs ended by the 10-min model-time budget (not the 10-compile cap). 115 of 417 model turns hit the 6144-token cap while thinking.
+- 11:59 PT: wrote README.md + results.csv + results_wide.csv for qwen L/LR/LRX (X1-X3 LRX rerun still pending).
+- 12:33 PT: X1-X3 LRX rerun finished, still 0/3 (X1: import refused because dep has the goal's name; X2/X3: no successful import, 0 compiles). README + results.csv updated. Report ready. nemotron3:33b L still running.
+- 12:45 PT: user approved pulling Goedel-Prover-V2-32B Q4_K_M. Stopped pipeline2/nemotron3:33b (partial nemotron L results kept in runs/nemotron3_33b/L). spark disk: 2.3 TB free. Pulling hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M.
+- 12:55 PT: ollama pull of hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M running on spark (nohup, log /tmp/goedel_pull.log on spark), ~4 MB/s, ETA ~14:10 PT.
+- importer.py fix (old copy importer_v1.py): goal-named lemmas and anything transitively using them are excluded ("poison"); other helpers are still imported. X1: requesting ..._pow_swap_rpow now imports its non-goal helper ENNReal.le_of_rpow_le instead of refusing.
+- agent_goedel.py: Goedel mode (whole-proof "Complete the following Lean 4 code" prompt + self-correction rounds with compiler errors; LR = useful-lemma comment block; LRX = harness picks top-8 other-repo hits, imports those whose import compiles with a sorry proof (<=4 check compiles, not counted)). Budget <=10 compiles, <=20 min model time (qwen: 10 min), num_predict 16384, think=False. Runs -> runs/goedel32b/<arm>/.
+- 13:04 PT: pull in progress; pipeline3.sh (nohup) waiting for it, then Goedel L/LR/LRX.
+- 13:30 PT: pull in progress
+- 13:35 PT status: Goedel pull ~40-45% (2-4 MB/s; spark nohup `ollama pull hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M`, log /tmp/goedel_pull.log). pipeline3.sh (nohup) polls /api/tags, then smoke test (logs/goedel_smoke.txt) and agent_goedel.py L -> LR -> LRX (logs/run_goedel_<arm>.log, runs/goedel32b/<arm>/). Prompt mode + importer fix: see 12:55 entry. Harness import test: X1 imports 4 carleson helpers (81 lines) incl. ENNReal.le_of_rpow_le; X3 imports 4 FLT lemmas incl. exists_nonZeroDivisor_mul_eq_algebraMap.
+- If pipeline3 dies: `nohup ./pipeline3.sh > logs/pipeline3.log 2>&1 &` (resumable).
+- 14:00 PT: pull in progress
+- 14:25 PT: first pull died at 81% (max retries exceeded: EOF); restarted pull (resumes; log /tmp/goedel_pull2.log on spark). nemotron already stopped. PaperLib worker running 3 agent_pl.py on qwen (not touched).
+- 15:05 PT: pull done 14:44 PT (resumed after EOF at 81%): hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M, 19 GB on disk, 37 GB loaded with num_ctx 32768. Smoke: solves trivial a*a<=b*b; speed 5.3-5.9 tok/s (dense 32B on GB10, while PaperLib worker runs qwen concurrently); load 4 s.
+- Found: Goedel's template always opens <think>; Ollama returns the whole answer incl. code in `thinking`, content empty. agent_goedel.py now uses think=True and parses code from thinking+content. Killed the first (think=False) L start (no goals finished) and restarted pipeline3 with order LRX -> L -> LR (most informative first). At ~5 tok/s each goal gets ~1-3 generations in 20 min; full 3 arms ~10-13 h.
+- 15:25 PT: plan change (user): Goedel LRX on all 26, then L only on LRX-solved + 5 others (pick_L.py), LR skipped unless time. pipeline3 replaced by pipeline4.sh. Fixes: embed_query retries (M01-M04 LRX crashed on 'Remote end closed' when Ollama swapped models), ensure_clone lock + broken-clone repair (repos/analysis race). Goedel LRX M05 solved (1 compile, 224 s) kept; crashed goals (no json) rerun by the second LRX pass.
+- 15:41 PT: Goedel LRX running
+- 16:10 PT: Goedel at ~5 tok/s (GPU shared with PaperLib's qwen jobs): 5 of 7 LRX goals timed out in the FIRST generation (900 s cap, 0 compiles). Changed agent_goedel.py: per-call timeout = remaining model budget (1200 s), num_predict 10000, partial output salvaged if it already has a ```lean block; chat() has sink for partials. Unsolved v1 records moved to runs/goedel32b/LRX_v1_900s_cap/ (solved M03, M05 kept). pipeline4 restarted (LRX -> retry -> L subset).
+- 16:32 PT: Goedel LRX running (4 json)
+- 16:55 PT: Goedel LRX running (6 json)
+- 17:21 PT: Goedel LRX running (8 json). Note: llm_secs double-counted when partial output salvaged; use wall secs.
+- 17:45 PT: Goedel LRX 10 json (M03,M05 solved); M11/M12 2 turns no compile; rate ~2 goals/20 min
+- 18:00 PT: Goedel LRX v2 problem: 8 of 10 goals never produced code (first generation hit the 10k-token thinking cap or 1200 s with no answer; round 2 restarted from scratch and also timed out). Fix v3 in agent_goedel.py: NPRED 6000, chat timeout = budget-300 s, and when thinking ends without a code block, force_code() closes </think> in a raw /api/generate continuation (<=2500 tokens) so a proof is always produced and compiled. Old unsolved records -> runs/goedel32b/LRX_v2_10k_noforce/ (and earlier LRX_v1_900s_cap/). Kept solved: M03, M05. pipeline4 restarted 18:00 PT (Spark less contended now: PaperLib done).
+- 18:25 PT: Goedel LRX v3 running (5 json), ~8 tok/s now, forced-answer path produces compiles
+- 18:35 PT: Goedel LRX v3 6 json
+- 19:02 PT: Goedel LRX v3 8 json
+- 19:26 PT: Goedel LRX v3 10 json
+- 19:52 PT: Goedel LRX v3 13 json
+- 20:05 PT: INTERIM REPORT sent: Goedel LRX v3 14/26 done, 3 solved (M03 M05 M06) vs qwen LRX 5/26 overall. Jobs continue under pipeline4 (rest of LRX, retry pass, then L subset via pick_L.py).
+- 20:33 PT: Goedel LRX 19 json
+- 20:56 PT: Goedel LRX 19 json
+- 21:22 PT: Goedel LRX 21 json (solved so far: M03 M05 M06 M19 M20 R1)
+- 21:46 PT: Goedel LRX 23 json
+- 22:25 PT: Goedel LRX 25 json
+- 22:37 PT: Goedel LRX complete (26; solved M03 M05 M06 M19 M20 R1); L subset running: M03 M05 M06 M19 M20 R1 M17 M01 M10 M12 R2
+- 23:04 PT: Goedel L subset: 4/11 json
+- 23:27 PT: Goedel L subset 6/11 done (M03 solved; M05 solved; M19 M06 M20 R1 failed); remaining M17 M01 M10 M12 R2
+- 23:54 PT: Goedel L 8/11
+- 00:19 PT: drafted Goedel section in README.md + combined results.csv (L R2 still running; will fill in).
+- 00:33 PT: Goedel L subset finished 2/11 (M03 M05; R2 failed, 2 compiles, 1367 s). README + results.csv updated. Final report.

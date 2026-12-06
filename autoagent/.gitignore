@@ -1,0 +1,23 @@
+# Rebuildable / bulky experiment data (not shipped)
+__pycache__/
+*.pyc
+emb/
+repos/
+cache/
+*.sqlite
+*.sqlite-*
+*.npy
+*.npz
+*.pkl
+.lake/
+lake-packages/
+*.olean
+*.ilean
+*.cbor
+logs/*.log
+logs/*.jsonl
+paperlib/cache/
+paperlib/logs/*.log
+paperlib/goals/cands.json
+paperlib/goals/cands_good.json
+paperlib/goals/cands_sel.json

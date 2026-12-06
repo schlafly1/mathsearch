@@ -1,0 +1,30 @@
+{
+ "id": "M06",
+ "arm": "LRX",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 16384
+ },
+ "imports_info": {
+  "notes": [
+   "imported 1 lemma(s) from analysis: Chapter7.Series.sum_eq_sum"
+  ],
+  "check_compiles": 4,
+  "imported_lines": 11
+ },
+ "turns": [
+  {
+   "t": 916.6,
+   "llm_error": "chat failed/stalled: total timeout"
+  }
+ ],
+ "solved": false,
+ "compiles": 0,
+ "secs": 916.6,
+ "llm_secs": 905.1,
+ "tokens": 0,
+ "n_turns": 1
+}

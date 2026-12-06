@@ -1,0 +1,430 @@
+[
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.17565",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.17565/Papers/arxiv_2610_17565/ApolarReduction.lean",
+  "line": 248,
+  "name": "diffOp_dualZVar_pow_mul_dualZBarVar_pow_zVar_pow_mul_zBarVar_pow",
+  "proof_lines": 3,
+  "n_local_imports": 2,
+  "n_imports": 5,
+  "used": [
+   "MvPolynomial.diffOp_mul"
+  ],
+  "mega": [],
+  "header": "theorem diffOp_dualZVar_pow_mul_dualZBarVar_pow_zVar_pow_mul_zBarVar_pow (a b j k : \u2115) :\n    diffOp (dualZVar ^ a * dualZBarVar ^ b) (zVar ^ j * zBarVar ^ k) =\n      C (((j.descFactorial a : \u2115) : \u2102) * ((k.descFactorial b : \u2115) : \u2102)) *\n        zVar ^ (j - a) * zBarVar ^ (k - b) := by",
+  "sub": [
+   [
+    "MvPolynomial.diffOp_mul",
+    0
+   ]
+  ],
+  "subst": [
+   "MvPolynomial.diffOp_mul"
+  ],
+  "area": "Analysis",
+  "gid": "P01"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.26596",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.26596/Papers/arxiv_2610_26596/FussCatalan.lean",
+  "line": 199,
+  "name": "coeff_succ_fussCatalanSeriesPow",
+  "proof_lines": 7,
+  "n_local_imports": 0,
+  "n_imports": 6,
+  "used": [
+   "PowerSeries.coeff_succ_subst_lagrangeSeries",
+   "PowerSeries.derivative_binomialSeries"
+  ],
+  "mega": [],
+  "header": "theorem coeff_succ_fussCatalanSeriesPow (\u03b1 \u03b2 : \u211a) (n : \u2115) :\n    PowerSeries.coeff (n + 1) (fussCatalanSeriesPow \u03b1 \u03b2) =\n      \u03b2 / ((n + 1 : \u2115) : \u211a) * Ring.choose (\u03b1 * ((n + 1 : \u2115) : \u211a) + \u03b2 - 1) n := by",
+  "sub": [
+   [
+    "PowerSeries.coeff_succ_subst_lagrangeSeries",
+    0
+   ],
+   [
+    "PowerSeries.derivative_binomialSeries",
+    0
+   ]
+  ],
+  "subst": [
+   "PowerSeries.coeff_succ_subst_lagrangeSeries",
+   "PowerSeries.derivative_binomialSeries"
+  ],
+  "area": "Combinatorics",
+  "gid": "P02"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2611.23180",
+  "file": "/srv/paperlib/fp-2026/arxiv/2611.23180/Papers/arxiv_2611_23180/UniversalIDI.lean",
+  "line": 130,
+  "name": "muStar_le",
+  "proof_lines": 4,
+  "n_local_imports": 1,
+  "n_imports": 2,
+  "used": [
+   "ProbabilityTheory.measureSupport_nonempty"
+  ],
+  "mega": [],
+  "header": "lemma muStar_le [MeasurableSingletonClass G] {\u03bc : Measure G} [IsProbabilityMeasure \u03bc] {s : G}\n    (hs : 0 < \u03bc.real {s}) : muStar \u03bc \u2264 \u03bc.real {s} := by",
+  "sub": [
+   [
+    "ProbabilityTheory.measureSupport_nonempty",
+    0
+   ]
+  ],
+  "subst": [
+   "ProbabilityTheory.measureSupport_nonempty"
+  ],
+  "area": "Probability",
+  "gid": "P03"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.23478",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.23478/Papers/arxiv_2610_23478/SyntacticQuotients.lean",
+  "line": 1091,
+  "name": "graphWordSucc_vars_card",
+  "proof_lines": 3,
+  "n_local_imports": 1,
+  "n_imports": 2,
+  "used": [
+   "FreeSemigroup.toList_ofList",
+   "FreeSemigroup.vars_def"
+  ],
+  "mega": [],
+  "header": "private lemma graphWordSucc_vars_card {V : Type} [DecidableEq V] (k : \u2115) (s : Fin k \u2192 Bool)\n    {u v : V} (huv : u \u2260 v) :\n    (graphWordSucc k s u v).vars.card = 2 * (k + 2) := by",
+  "sub": [
+   [
+    "FreeSemigroup.toList_ofList",
+    0
+   ]
+  ],
+  "subst": [
+   "FreeSemigroup.toList_ofList"
+  ],
+  "area": "Algebra",
+  "gid": "P04"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.15674",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.15674/Papers/arxiv_2610_15674/Defs.lean",
+  "line": 455,
+  "name": "real_rpow_lt_equalSigmaCoprimeCountReal_of_nat",
+  "proof_lines": 6,
+  "n_local_imports": 0,
+  "n_imports": 1,
+  "used": [
+   "Nat.equalSigmaCoprimeCountReal_eq_ceil",
+   "trans"
+  ],
+  "mega": [],
+  "header": "theorem real_rpow_lt_equalSigmaCoprimeCountReal_of_nat {\u03b5 X x : \u211d} (h\u03b5 : \u03b5 < 1)\n    (hnat : \u2200 n : \u2115, X \u2264 (n : \u211d) \u2192 (n : \u211d) ^ (2 - \u03b5) < (Nat.equalSigmaCoprimeCount n : \u211d))\n    (hx : max X 1 \u2264 x) :\n    x ^ (2 - \u03b5) < (Nat.equalSigmaCoprimeCountReal x : \u211d) := by",
+  "sub": [
+   [
+    "Nat.equalSigmaCoprimeCountReal_eq_ceil",
+    0
+   ]
+  ],
+  "subst": [
+   "Nat.equalSigmaCoprimeCountReal_eq_ceil"
+  ],
+  "area": "NumberTheory",
+  "gid": "P05"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.24218",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.24218/Papers/arxiv_2512_24218/SubmanifoldDefs.lean",
+  "line": 527,
+  "name": "deriv_mem_euclideanTangentSpace",
+  "proof_lines": 7,
+  "n_local_imports": 1,
+  "n_imports": 18,
+  "used": [
+   "Manifold.submanifoldTangentSubspace_eq_span_mtangentConeAt"
+  ],
+  "mega": [],
+  "header": "theorem deriv_mem_euclideanTangentSpace {n : \u2115} {X : Set (EuclideanSpace \u211d (Fin n))}\n    {c : \u211d \u2192 EuclideanSpace \u211d (Fin n)} {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5)\n    (hc_mem : MapsTo c (Ioo (-\u03b5) \u03b5) X) (hc_diff : DifferentiableAt \u211d c 0) :\n    deriv c 0 \u2208 euclideanTangentSpace X (c 0) := by",
+  "sub": [
+   [
+    "Manifold.submanifoldTangentSubspace_eq_span_mtangentConeAt",
+    0
+   ]
+  ],
+  "subst": [
+   "Manifold.submanifoldTangentSubspace_eq_span_mtangentConeAt"
+  ],
+  "area": "Geometry",
+  "gid": "P06"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.33506",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.33506/Papers/arxiv_2610_33506/QuasicontinuousExamples.lean",
+  "line": 264,
+  "name": "not_continuous_sinInvExt",
+  "proof_lines": 8,
+  "n_local_imports": 0,
+  "n_imports": 2,
+  "used": [
+   "isQuasicontinuous_of_forall_mem_closure_open_const"
+  ],
+  "mega": [],
+  "header": "theorem not_continuous_sinInvExt : \u00ac Continuous sinInvExt :=\n  fun hc \u21a6 not_continuousAt_sinInvExt_zero hc.continuousAt\n\n/-- The real floor function $x \\mapsto (\\lfloor x \\rfloor : \\mathbb{R})$. -/\n@[expose] noncomputable def realFloorMap (x : \u211d) : \u211d := (\u230ax\u230b : \u211d)\n\n/-- Definitional formula for `realFloorMap`. -/\ntheorem realFloorMap_def : realFloorMap = fun x : \u211d \u21a6 (\u230ax\u230b : \u211d) := rfl\n\n@[simp, grind =] theorem realFloorMap_apply (x : \u211d) : realFloorMap x = (\u230ax\u230b : \u211d) := rfl\n\n/-- The floor function $x \\mapsto (\\lfloor x \\rfloor : \\mathbb{R})$ is quasicontinuous on\n$\\mathbb{R}$. -/\ntheorem isQuasicont",
+  "sub": [
+   [
+    "isQuasicontinuous_of_forall_mem_closure_open_const",
+    0
+   ]
+  ],
+  "subst": [
+   "isQuasicontinuous_of_forall_mem_closure_open_const"
+  ],
+  "area": "Topology",
+  "gid": "P07"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.21436",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.21436/Papers/arxiv_2512_21436/PauliWord.lean",
+  "line": 39,
+  "name": "pauliXOp_commute",
+  "proof_lines": 3,
+  "n_local_imports": 0,
+  "n_imports": 1,
+  "used": [
+   "QuantumInformation.pauliXOp",
+   "QuantumInformation.pauliXOp_comp_pauliXOp_comm"
+  ],
+  "mega": [],
+  "header": "lemma pauliXOp_commute (i j : Fin n) : Commute (pauliXOp i) (pauliXOp j) := by",
+  "sub": [
+   [
+    "QuantumInformation.pauliXOp_comp_pauliXOp_comm",
+    0
+   ]
+  ],
+  "subst": [
+   "QuantumInformation.pauliXOp_comp_pauliXOp_comm"
+  ],
+  "area": "LinearAlgebra",
+  "gid": "P08"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.23100",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.23100/Papers/arxiv_2512_23100/LaurentIntertwiners.lean",
+  "line": 614,
+  "name": "opAdDiv_apply_quantize",
+  "proof_lines": 6,
+  "n_local_imports": 1,
+  "n_imports": 3,
+  "used": [
+   "FormalStarSeries.formalParam",
+   "FormalStarSeries.formalParam_mul_deformedPoissonBracket"
+  ],
+  "mega": [],
+  "header": "theorem opAdDiv_apply_quantize {Ops : Type*} [Ring Ops] [Algebra R Ops]\n    (Q : FormalStarSeries c \u2243\u2090[R] Ops) (\u03ba : R) (f g : FormalStarSeries c) :\n    (opAdDiv Q \u03ba (Q f) : Module.End R Ops) (Q g) =\n      Q ((deformedHamVecField c \u03ba f : Module.End R (FormalStarSeries c)) g) := by",
+  "sub": [
+   [
+    "FormalStarSeries.formalParam_mul_deformedPoissonBracket",
+    0
+   ]
+  ],
+  "subst": [
+   "FormalStarSeries.formalParam_mul_deformedPoissonBracket"
+  ],
+  "area": "RingTheory",
+  "gid": "P09"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.12382",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.12382/Papers/arxiv_2512_12382/AssiamouaSpace.lean",
+  "line": 597,
+  "name": "summable_norm_vecFourierSynthesis_singleton",
+  "proof_lines": 3,
+  "n_local_imports": 0,
+  "n_imports": 1,
+  "used": [
+   "CompactGroupHarmonic.memSchattenSeq_one_iff",
+   "CompactGroupHarmonic.norm_vecFourierSynthesis_le"
+  ],
+  "mega": [],
+  "header": "private theorem summable_norm_vecFourierSynthesis_singleton [CompactSpace G]\n    (\u03c6 : AssiamouaSpace models 1 A) :\n    Summable fun \u03c3 : \u03b9 \u21a6 \u2016CompactGroupHarmonic.vecFourierSynthesis models {\u03c3} \u03c6.toSesq\u2016 := by",
+  "sub": [
+   [
+    "CompactGroupHarmonic.memSchattenSeq_one_iff",
+    0
+   ],
+   [
+    "CompactGroupHarmonic.norm_vecFourierSynthesis_le",
+    0
+   ]
+  ],
+  "subst": [
+   "CompactGroupHarmonic.memSchattenSeq_one_iff",
+   "CompactGroupHarmonic.norm_vecFourierSynthesis_le"
+  ],
+  "area": "Analysis",
+  "gid": "P10"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.29151",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.29151/Papers/arxiv_2610_29151/Equilibrium.lean",
+  "line": 846,
+  "name": "isPath_of_coe_walkCost_eq_shortestPathCompletion",
+  "proof_lines": 3,
+  "n_local_imports": 2,
+  "n_imports": 2,
+  "used": [
+   "TauCeti.coe_shortestPathCost_of_nonempty"
+  ],
+  "mega": [],
+  "header": "theorem isPath_of_coe_walkCost_eq_shortestPathCompletion {t : TauCeti.Assignment Q \u211d}\n    (ht : \u2200 u v (e : Q u v), 0 < t e) {i j : V} {p : TauCeti.ArrowWalk Q i j}\n    (hp : ((TauCeti.walkCost t p : \u211d) : WithTop \u211d) = TauCeti.shortestPathCompletion t i j) :\n    p.IsPath := by",
+  "sub": [
+   [
+    "TauCeti.coe_shortestPathCost_of_nonempty",
+    0
+   ]
+  ],
+  "subst": [
+   "TauCeti.coe_shortestPathCost_of_nonempty"
+  ],
+  "area": "Combinatorics",
+  "gid": "P11"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.16634",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.16634/Papers/arxiv_2512_16634/TranslationInvariant.lean",
+  "line": 563,
+  "name": "isMarkovGenerator_truncatedTransInvGenerator",
+  "proof_lines": 3,
+  "n_local_imports": 1,
+  "n_imports": 2,
+  "used": [
+   "ProbabilityTheory.isMarkovGenerator_stdRateMatrix"
+  ],
+  "mega": [],
+  "header": "theorem isMarkovGenerator_truncatedTransInvGenerator {G : Type*} [Add G] {S : Finset G}\n    [DecidableEq \u21a5S] {lam : \u211d} (hlam : 0 \u2264 lam) (\u03c1 : G \u2192 \u21a5S) (\u03bcJ : PMF G) :\n    (truncatedTransInvGenerator lam \u03c1 \u03bcJ).IsMarkovGenerator := by",
+  "sub": [
+   [
+    "ProbabilityTheory.isMarkovGenerator_stdRateMatrix",
+    0
+   ]
+  ],
+  "subst": [
+   "ProbabilityTheory.isMarkovGenerator_stdRateMatrix"
+  ],
+  "area": "Probability",
+  "gid": "P12"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2026/arxiv/2610.28991",
+  "file": "/srv/paperlib/fp-2026/arxiv/2610.28991/Papers/arxiv_2610_28991/GaussianCalibration.lean",
+  "line": 510,
+  "name": "map_llr_multivariateGaussian_right",
+  "proof_lines": 7,
+  "n_local_imports": 1,
+  "n_imports": 6,
+  "used": [
+   "InformationTheory.multivariateGaussian_absolutelyContinuous_volume"
+  ],
+  "mega": [],
+  "header": "theorem map_llr_multivariateGaussian_right {S : Matrix (Fin d) (Fin d) \u211d} (hS : S.PosDef)\n    (s : EuclideanSpace \u211d (Fin d)) :\n    let P := multivariateGaussian s S\n    let Q := multivariateGaussian 0 S\n    let q := \u27eas, S\u207b\u00b9.toEuclideanLin s\u27eb\n    Q.map (llr P Q) = gaussianReal (-q / 2) (Real.toNNReal q) := by",
+  "sub": [
+   [
+    "InformationTheory.multivariateGaussian_absolutelyContinuous_volume",
+    0
+   ]
+  ],
+  "subst": [
+   "InformationTheory.multivariateGaussian_absolutelyContinuous_volume"
+  ],
+  "area": "InformationTheory",
+  "gid": "P13"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.19843",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.19843/Papers/arxiv_2512_19843/Algorithms.lean",
+  "line": 186,
+  "name": "metricProj_properCone_nonnegOrthant_eq_proj",
+  "proof_lines": 6,
+  "n_local_imports": 1,
+  "n_imports": 5,
+  "used": [
+   "Optimization.eq_metricProj_iff",
+   "ProperCone.inner_sub_proj_le_zero",
+   "ProperCone.nonnegOrthant",
+   "symm"
+  ],
+  "mega": [],
+  "header": "private lemma metricProj_properCone_nonnegOrthant_eq_proj {M : \u2115}\n    (x : EuclideanSpace \u211d (Fin M)) :\n    Optimization.metricProj (ProperCone.nonnegOrthant (Fin M) : Set (EuclideanSpace \u211d (Fin M)))\n      x = (ProperCone.nonnegOrthant (Fin M)).proj x := by",
+  "sub": [
+   [
+    "Optimization.eq_metricProj_iff",
+    0
+   ],
+   [
+    "ProperCone.inner_sub_proj_le_zero",
+    0
+   ]
+  ],
+  "subst": [
+   "Optimization.eq_metricProj_iff"
+  ],
+  "area": "Optimization",
+  "gid": "P14"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.20078",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.20078/Papers/arxiv_2512_20078/LowDegreeNumbers.lean",
+  "line": 354,
+  "name": "degenerateEulerNumber_three",
+  "proof_lines": 4,
+  "n_local_imports": 1,
+  "n_imports": 1,
+  "used": [
+   "Bernoulli.map_degenerateEulerNumber"
+  ],
+  "mega": [],
+  "header": "theorem degenerateEulerNumber_three (lam : R) :\n    Bernoulli.degenerateEulerNumber lam 3 = algebraMap \u211a R (1 / 4) - lam ^ 2 := by",
+  "sub": [
+   [
+    "Bernoulli.map_degenerateEulerNumber",
+    0
+   ]
+  ],
+  "subst": [
+   "Bernoulli.map_degenerateEulerNumber"
+  ],
+  "area": "NumberTheory",
+  "gid": "P15"
+ },
+ {
+  "paper": "/srv/paperlib/fp-2025/arxiv/2512.12418",
+  "file": "/srv/paperlib/fp-2025/arxiv/2512.12418/Papers/arxiv_2512_12418/QuadraticSystem.lean",
+  "line": 425,
+  "name": "remark_2_2_only_real_solutions",
+  "proof_lines": 3,
+  "n_local_imports": 0,
+  "n_imports": 8,
+  "used": [
+   "EvolutionAlgebra.realCounterexampleMatrix_apply",
+   "EvolutionAlgebra.realCounterexampleMatrix_solutions"
+  ],
+  "mega": [],
+  "header": "theorem remark_2_2_only_real_solutions (x : Fin 3 \u2192 \u211d) :\n    SatisfiesSist1 remark_2_2_real_counterexample_matrix x \u2194\n      x = 0 \u2228 x = ![1, 0, 0] := by",
+  "sub": [
+   [
+    "EvolutionAlgebra.realCounterexampleMatrix_apply",
+    0
+   ],
+   [
+    "EvolutionAlgebra.realCounterexampleMatrix_solutions",
+    0
+   ]
+  ],
+  "subst": [
+   "EvolutionAlgebra.realCounterexampleMatrix_solutions"
+  ],
+  "area": "Algebra",
+  "gid": "P16"
+ }
+]

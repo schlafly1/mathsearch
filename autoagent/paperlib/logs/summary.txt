@@ -1,0 +1,47 @@
+LR    paper          solved 0/14  +with-axioms 0  runs-with-PaperLib-import 0
+LR    paperlib-mega  solved 0/4  +with-axioms 0  runs-with-PaperLib-import 0
+LRP   paper          solved 2/14  +with-axioms 0  runs-with-PaperLib-import 0
+LRP   paperlib-mega  solved 0/4  +with-axioms 1  runs-with-PaperLib-import 0
+LRXP  bake-off       solved 2/21  +with-axioms 0  runs-with-PaperLib-import 0
+
+per goal (Y solved, A solved with megatheorem axioms):
+id   LR      LRP     LRXP    old_L   old_LR  old_LRX
+M01                  -       -       -       -      
+M02                  -       -       -       -      
+M04                  -       -       -       -      
+M06                  -       Y       -       -      
+M07                  -       -       -       -      
+M10                  -       -       -       -      
+M11                  Y       -       -       -      
+M12                  -       -       -       -      
+M13                  -       -       -       -      
+M14                  -       -       -       -      
+M15                  Y       -       -       -      
+M16                  -       -       -       -      
+M18                  -       -       -       -      
+M20                  -       -       Y       -      
+P01  -       -                                      
+P02  -       -                                      
+P03  -       -                                      
+P04  -       -                                      
+P05  -       -                                      
+P06  -       -                                      
+P08  -       Y                                      
+P09  -       -                                      
+P10  -       -                                      
+P12  -       -                                      
+P13  -       -                                      
+P14  -       Y                                      
+P15  -       -                                      
+P16  -       -                                      
+Q01  -       A                                      
+Q02  -       -                                      
+Q03  -       -                                      
+Q04  -       -                                      
+R2                   -       -       -       -      
+R3                   -       -       -       -      
+R4                   -       -       -       -      
+R5                   -       -       -       -      
+X1                   -       -       -       -      
+X2                   -       -       -       -      
+X3                   -       -       -       -      

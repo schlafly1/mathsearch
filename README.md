@@ -29,3 +29,12 @@ Re-ingest caches embeddings by text hash, so only changed items are re-embedded.
 
 ## Embeddings: how they are produced
 `embed.py` calls Ollama `/api/embed` with model `nomic-embed-text` (768-d). `tunnel.sh` forwards `localhost:11435` to port 11434 of Ollama on the host `spark` (an alias in your own `~/.ssh/config`, jumping through `cyber1`). Verify: `curl -s localhost:11435/api/tags | grep nomic-embed-text`.
+
+## autoagent
+
+Compile-loop Lean proof agent (arms L / LR / LRX) with keyword and embedding lemma search and cross-repo import. Results for qwen3.6:35b and Goedel-Prover-V2 32B on 26 bake-off goals are in [`autoagent/`](autoagent/).
+
+## autoagent/paperlib
+
+The same agent with retrieval and import from DeepMind's PaperLib (`formal-papers`): 4.75M declarations, unproved megatheorems flagged. Index-building scripts, eval goals, and results are in [`autoagent/paperlib/`](autoagent/paperlib/).
+

@@ -1,0 +1,14 @@
+{
+ "id": "R2",
+ "kind": "repo-whole",
+ "file": "agentcmp/cases/F5.lean (FLT)",
+ "name": "QuotientGroup.mk_image_finite_of_compact_of_open",
+ "source_repo": "FLT",
+ "prefix": "import Mathlib\nsection finiteness\nopen Topology Set\nvariable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    {g : G} {U V : Subgroup G}\n\n",
+ "header": "open scoped Pointwise in\nlemma QuotientGroup.mk_image_finite_of_compact_of_open\n    (hU : IsCompact (U : Set G)) (hVopen : IsOpen (V : Set G)) :\n    (QuotientGroup.mk '' (U * {g}) : Set (G \u29f8 V)).Finite := by",
+ "orig_proof": "  have : DiscreteTopology (G \u29f8 V) := by\n    rw [discreteTopology_iff_forall_isOpen]\n    intro s\n    rw [\u2190 (isQuotientMap_mk V).isOpen_preimage, \u2190 (QuotientGroup.mk_surjective).image_preimage s,\n      preimage_image_mk_eq_iUnion_image, iUnion_subtype]\n    conv in \u22c3 x \u2208 _, _ => change \u22c3 x \u2208 (V : Set G), _\n    rw [iUnion_mul_right_image]\n    exact IsOpen.mul_left hVopen\n  exact ((hU.mul <| isCompact_singleton).image continuous_mk).finite_of_discrete",
+ "orig_lines": 9,
+ "orig_chars": 416,
+ "reopen": "section finiteness\nopen Topology Set\nvariable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    {g : G} {U V : Subgroup G}",
+ "pre_module": "Bench.Pre.R2"
+}

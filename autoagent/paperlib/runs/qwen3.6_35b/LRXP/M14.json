@@ -1,0 +1,91 @@
+{
+ "id": "M14",
+ "arm": "LRXP",
+ "model": "qwen3.6:35b",
+ "turns": [
+  {
+   "t": 162.9,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<search>quasiIso_map_quotient_eq_quasiIso</search>",
+   "thinking_chars": 21162,
+   "feedback": "Search results for 'quasiIso_map_quotient_eq_quasiIso':\n- HomotopyCategory.quasiIso_eq_quasiIso_map_quotient : quasiIso C c = (HomologicalComplex.quasiIso C c).map (quotient C c)\n- HomotopyCategory.quotient_map_mem_quasiIso_iff {K L : HomologicalComplex C c} (f : K \u27f6 L) : quasiIso C c ((quotient C c).map f) \u2194 HomologicalComplex.quasiIso C c f\n- CochainComplex.quasiIso_truncGEMap_iff : QuasiIso (truncGEMap \u03c6 n) \u2194 \u2200 (i : \u2124) (_ : n \u2264 i), QuasiIsoAt \u03c6 i\n- HomologicalComplex.quasiIso_truncGEMap_iff : QuasiIso (truncGEMap \u03c6 e) \u2194 \u2200 (i : \u03b9) (i' : \u03b9') (_ : e.f i = i'), QuasiIsoAt \u03c6 i'\n- quasiIso_of_comp_right (\u03c6 : K \u27f6 L) (\u03c6' : L \u27f6 M) [\u2200 i, K.HasHomology i] [\u2200 i, L.HasHomology i] [\u2200 i, M.HasHomology i] [h\u03c6 : QuasiIso \u03c6'] [h\u03c6\u03c6' : QuasiIso (\u03c6 \u226b \u03c6')] : QuasiIso \u03c6\n- HomologicalComplex.quasiIso_truncLEMap_iff : QuasiIso (truncLEMap \u03c6 e) \u2194 \u2200 (i : \u03b9) (i' : \u03b9') (_ : e.f i = i'), QuasiIsoAt \u03c6 i'\n- quasiIso_of_retractArrow {f : K \u27f6 L} {f' : K' \u27f6 L'} (h : RetractArrow f f') [\u2200 i, K.HasHomology i] [\u2200 i, L.HasHomology i] [\u2200 i, K'.HasHomology i] [\u2200 i, L'.HasHomology i] [QuasiIso f'] : QuasiIso f where quasiIsoAt i\n- CochainComplex.quasiIso_truncLEMap_iff : QuasiIso (truncLEMap \u03c6 n) \u2194 \u2200 (i : \u2124) (_ : i \u2264 n), QuasiIsoAt \u03c6 i\n- quasiIso_of_comp_left (\u03c6 : K \u27f6 L) (\u03c6' : L \u27f6 M) [\u2200 i, K.HasHomology i] [\u2200 i, L.HasHomology i] [\u2200 i, M.HasHomology i] [h\u03c6 : QuasiIso \u03c6] [h\u03c6\u03c6' : QuasiIso (\u03c6 \u226b \u03c6')] : QuasiIso \u03c6'\n- quasiIsoAt_iff (f : K \u27f6 L) (i : \u03b9) [K.HasHomology i] [L.HasHomology i] : QuasiIsoAt f i \u2194 ShortComplex.QuasiIso ((shortComplexFunctor C c i).map f)\nOther projects:\n- CondensedMatter.QuasiLocal.quantumIso_one (X : Finset S) (M : Alg (fun _ : S => \u03a9\u2080) X) : regionIso (one_smul \u0393 X) (quantumIso (1 : \u0393) X M) = M   [repo physlib: PhyslibAlpha/CondensedMatter/QuasiLocal/Symmetry.lean:187]\n- CondensedMatter.QuasiLocal.grandCanonicalOp_quantumIso (\u03b3 : \u0393) (\u039b : Finset S) (\u03b2 \u03bc : \u211d) (H N : Alg (fun _ : S => \u03a9\u2080) \u039b) : quantumIso \u03b3 \u039b (grandCanonicalOp \u03b2 \u03bc H N) = grandCanonicalOp \u03b2 \u03bc (quantumIso \u03b3 \u039b H) (quantumIso \u03b3 \u039b N)   [repo physlib: PhyslibAlpha/CondensedMatter/QuasiLocal/GibbsSymmetry.lean:157]\n- CondensedMatter.QuasiLocal.quantumIso_mul (\u03b3\u2081 \u03b3\u2082 : \u0393) (X : Finset S) (M : Alg (fun _ : S => \u03a9\u2080) X) : regionIso (mul_smul \u03b3\u2081 \u03b3\u2082 X) (quantumIso (\u03b3\u2081 * \u03b3\u2082) X M) = quantumIso \u03b3\u2081 (\u03b3\u2082 \u2022 X) (quantumIso \u03b3\u2082 X M)   [repo physlib: PhyslibAlpha/CondensedMatter/QuasiLocal/Symmetry.lean:174]\n- CondensedMatter.QuasiLocal.of_regionIso {X Y : Finset S} (e : X = Y) (M : Alg (fun _ : S => \u03a9\u2080) X) : (uniformNet \u03a9\u2080).of Y (regionIso e M) = (uniformNet \u03a9\u2080).of X M   [repo physlib: PhyslibAlpha/CondensedMatter/QuasiLocal/Symmetry.lean:159]\nPaperLib:\n- PaperLib.Computability.babai_graphIso_quasiPolyTime (megatheorem) : \u2203 (c : \u2115) (C : \u211d) (_ : 1 \u2264 c) (_ : 0 < C) (d : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u2192 Bool), (\u2200 I : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)), I \u2208 graphIsoLanguage \u2194 d I = true) \u2227 _root_.Computability.ComputableInTime encodeGraphPair _root_.Computability.encodeBool (fun L \u21a6 Nat.ceil (Real.rpow 2 (C   [PaperLib: PaperLib.Computability.Complexity.GraphIsomorphismPillar] [UNPROVED megatheorem: depends on an axiom]\n- PaperLib.SimpleGraph.wellQuasiOrderedLE_finGraphIso (theorem) : WellQuasiOrderedLE FinGraphIso   [PaperLib: PaperLib.Combinatorics.GraphMinor.RobertsonSeymour] [megatheorem_corollary: depends on an axiom]\n\nGive your next action."
+  },
+  {
+   "t": 174.3,
+   "tokens": 471,
+   "done": "stop",
+   "content": "<search>quasiIso_eq_quasiIso_map_quotient cochain</search>",
+   "thinking_chars": 1582,
+   "feedback": "Search results for 'quasiIso_eq_quasiIso_map_quotient cochain':\n- HomotopyCategory.quasiIso_eq_quasiIso_map_quotient : quasiIso C c = (HomologicalComplex.quasiIso C c).map (quotient C c)\n- CochainComplex.quasiIsoAt\u2080_iff {K L : CochainComplex C \u2115} (f : K \u27f6 L) [K.HasHomology 0] [L.HasHomology 0] [(K.sc' 0 0 1).HasHomology] [(L.sc' 0 0 1).HasHomology] : QuasiIsoAt f 0 \u2194 ShortComplex.QuasiIso ((HomologicalComplex.shortComplexFunctor' C _ 0 0 1).map f)\n- CochainComplex.HomComplex.Cochain.ofHom_neg (\u03c6 : F \u27f6 G) : Cochain.ofHom (-\u03c6) = -Cochain.ofHom \u03c6\n- CochainComplex.quasiIso_truncLEMap_iff : QuasiIso (truncLEMap \u03c6 n) \u2194 \u2200 (i : \u2124) (_ : i \u2264 n), QuasiIsoAt \u03c6 i\n- CochainComplex.HomComplex.Cochain.ofHom_add (\u03c6\u2081 \u03c6\u2082 : F \u27f6 G) : Cochain.ofHom (\u03c6\u2081 + \u03c6\u2082) = Cochain.ofHom \u03c6\u2081 + Cochain.ofHom \u03c6\u2082\n- CochainComplex.HomComplex.Cochain.ofHom_sub (\u03c6\u2081 \u03c6\u2082 : F \u27f6 G) : Cochain.ofHom (\u03c6\u2081 - \u03c6\u2082) = Cochain.ofHom \u03c6\u2081 - Cochain.ofHom \u03c6\u2082\n- CochainComplex.quasiIso_truncGEMap_iff : QuasiIso (truncGEMap \u03c6 n) \u2194 \u2200 (i : \u2124) (_ : n \u2264 i), QuasiIsoAt \u03c6 i\n- CochainComplex.HomComplex.Cochain.map_ofHom : (Cochain.ofHom f).map \u03a6 = Cochain.ofHom ((\u03a6.mapHomologicalComplex _).map f)\n- CochainComplex.quasiIsoAt_\u03b9TruncLE (n q : \u2124) (hq : q \u2264 n) : QuasiIsoAt (K.\u03b9TruncLE n) q\n- CochainComplex.HomComplex.Cochain.map_zero : (0 : Cochain K L n).map \u03a6 = 0\nOther projects:\n- CondensedMatter.QuasiLocal.grandCanonicalOp_quantumIso (\u03b3 : \u0393) (\u039b : Finset S) (\u03b2 \u03bc : \u211d) (H N : Alg (fun _ : S => \u03a9\u2080) \u039b) : quantumIso \u03b3 \u039b (grandCanonicalOp \u03b2 \u03bc H N) = grandCanonicalOp \u03b2 \u03bc (quantumIso \u03b3 \u039b H) (quantumIso \u03b3 \u039b N)   [repo physlib: PhyslibAlpha/CondensedMatter/QuasiLocal/GibbsSymmetry.lean:157]\n- AtiyahSinger.quotientCochainCup_to_ordinary (p q : \u2115) (a : C.X p) (b : D.X q) : (((singularCochainDualFunctor R).map (cokernel.\u03c0 f).op).f (p + q)) (quotientCochainCup R f P Q hvanish p q a b) = singularCochainCup R X p q (P.f p a) (Q.f q b)   [repo Lean-Atiyah-Singer: AtiyahSinger/Topology/RelativeCohomologyUnionCupAssociativity.lean:133]\n- TateCohomology.cochainsMap_comp {Q : Type u} [Group Q] [Fintype Q] {M : Rep R G} {N : Rep R H} {P : Rep R Q} (e1 : G \u2243* H) (e2 : H \u2243* Q) (\u03c6 : M \u27f6 N \u2193 e1) (\u03c8 : N \u27f6 P \u2193 e2) : cochainsMap (e1.trans e2) (\u03c6 \u226b (resFunctor e1.toMonoidHom|>.map \u03c8)) = cochainsMap e1 \u03c6 \u226b cochainsMap e2 \u03c8   [repo ClassFieldTheory: ClassFieldTheory/Cohomology/TateCohomology.lean:46]\n- groupCohomology.cochainsMap_d {k G : Type u} [CommRing k] [Group G] {M N : Rep k G} {f : M \u27f6 N} {q : \u2115} : (cochainsMap (.id G) f).f q \u226b (inhomogeneousCochains N).d q (q + 1) = (inhomogeneousCochains M).d q (q + 1) \u226b (cochainsMap (.id G) f).f (q + 1)   [repo ClassFieldTheory: ClassFieldTheory/Cohomology/SerreApproximation.lean:198]\nPaperLib:\n- LieAlgebra.RestrictedCohomology.TwoCochain.add_cochain (theorem) (x y : TwoCochain p R L) : (x + y).cochain = x.cochain + y.cochain   [PaperLib: PaperLib.RepresentationTheory.Lie.RestrictedCochain]\n- PaperLib.Computability.babai_graphIso_quasiPolyTime (megatheorem) : \u2203 (c : \u2115) (C : \u211d) (_ : 1 \u2264 c) (_ : 0 < C) (d : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u2192 Bool), (\u2200 I : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)), I \u2208 graphIsoLanguage \u2194 d I = true) \u2227 _root_.Computability.ComputableInTime encodeGraphPair _root_.Computability.encodeBool (fun L \u21a6 Nat.ceil (Real.rpow 2 (C   [PaperLib: PaperLib.Computability.Complexity.GraphIsomorphismPillar] [UNPROVED megatheorem: depends on an axiom]\n- LieAlgebra.RestrictedCohomology.TwoCochain.sub_cochain (theorem) (x y : TwoCochain p R L) : (x - y).cochain = x.cochain - y.cochain   [PaperLib: PaperLib.RepresentationTheory.Lie.RestrictedCochain]\n- PaperLib.SimpleGraph.wellQuasiOrderedLE_finGraphIso (theorem) : WellQuasiOrderedLE FinGraphIso   [PaperLib: PaperLib.Combinatorics.GraphMinor.RobertsonSeymour] [megatheorem_corollary: depends on an axiom]\n- LieAlgebra.RestrictedCohomology.ThreeCochain.add_cochain (theorem) (x y : ThreeCochain p R L) : (x + y).cochain = x.cochain + y.cochain   [PaperLib: PaperLib.RepresentationTheory.Lie.RestrictedDifferential]\n- AlgebraicGeometry.NoriConnectivityLefschetz.CochainComplex0 (structure)    [PaperLib: PaperLib.AlgebraicGeometry.NoriConnectivityLefschetz.DoubleComplex]\n\nGive your next action."
+  },
+  {
+   "t": 293.1,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<proof>\n  ext f; simp [quasiIso_iff]\n</proof>",
+   "thinking_chars": 18554,
+   "compile": 1,
+   "compile_secs": 4.1,
+   "verdict": {
+    "errors": 1,
+    "sorry": false,
+    "timeout": false,
+    "self_ref": false,
+    "mega_axioms": [],
+    "other_axioms": [
+     "sorryAx"
+    ],
+    "solved": false,
+    "solved_with_axioms": false
+   },
+   "file": "M14_LRXP_qwen3635b_0.lean",
+   "lean_out": "AutoP/M14_LRXP_qwen3635b_0.lean:15:70: error: unsolved goals\nA : Type u_3\ninst\u271d\u00b9 : Category.{v_3, u_3} A\ninst\u271d : Abelian A\nf Y\u271d : Plus A\nf\u271d : f \u27f6 Y\u271d\n\u22a2 (CochainComplex.Plus.quasiIso A).map (quotient A) f\u271d \u2194 HomotopyCategory.quasiIso A (ComplexShape.up \u2124) f\u271d.hom\n'HomotopyCategory.Plus.quasiIso_map_quotient_eq_quasiIso' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+   "feedback": "Compile 1/10 failed.\nerror at stmt line 2, col 70:\nunsolved goals\nA : Type u_3\ninst\u271d\u00b9 : Category.{v_3, u_3} A\ninst\u271d : Abelian A\nf Y\u271d : Plus A\nf\u271d : f \u27f6 Y\u271d\n\u22a2 (CochainComplex.Plus.quasiIso A).map (quotient A) f\u271d \u2194 HomotopyCategory.quasiIso A (ComplexShape.up \u2124) f\u271d.hom\nNon-standard axioms used: sorryAx\n\nFix the proof and give your next action."
+  },
+  {
+   "t": 414.1,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<search>QuasiIso.map_quotient</search>",
+   "thinking_chars": 19780,
+   "feedback": "Search results for 'QuasiIso.map_quotient':\n- HomotopyCategory.quasiIso_eq_quasiIso_map_quotient : quasiIso C c = (HomologicalComplex.quasiIso C c).map (quotient C c)\n- CategoryTheory.ShortComplex.quasiIso_opMap (\u03c6 : S\u2081 \u27f6 S\u2082) [QuasiIso \u03c6] : QuasiIso (opMap \u03c6)\n- HomotopyCategory.quotient_map_mem_quasiIso_iff {K L : HomologicalComplex C c} (f : K \u27f6 L) : quasiIso C c ((quotient C c).map f) \u2194 HomologicalComplex.quasiIso C c f\n- HomologicalComplex.mem_quasiIso_iff (f : K \u27f6 L) : quasiIso C c f \u2194 QuasiIso f\n- CochainComplex.quasiIso_truncGEMap_iff : QuasiIso (truncGEMap \u03c6 n) \u2194 \u2200 (i : \u2124) (_ : n \u2264 i), QuasiIsoAt \u03c6 i\n- HomologicalComplexUpToQuasiIso.Qh_inverts_quasiIso : (HomotopyCategory.quasiIso C c).IsInvertedBy Qh\n- HomologicalComplex.quasiIso_truncGEMap_iff : QuasiIso (truncGEMap \u03c6 e) \u2194 \u2200 (i : \u03b9) (i' : \u03b9') (_ : e.f i = i'), QuasiIsoAt \u03c6 i'\n- CategoryTheory.ShortComplex.quasiIso_opMap_iff (\u03c6 : S\u2081 \u27f6 S\u2082) : QuasiIso (opMap \u03c6) \u2194 QuasiIso \u03c6\n- CochainComplex.quasiIso_truncLEMap_iff : QuasiIso (truncLEMap \u03c6 n) \u2194 \u2200 (i : \u2124) (_ : i \u2264 n), QuasiIsoAt \u03c6 i\n- CategoryTheory.ShortComplex.quasiIso_of_retract (h : RetractArrow f\u2081 f\u2082) [hf\u2082 : QuasiIso f\u2082] : QuasiIso f\u2081\nOther projects:\n- Ideal.map_quotient_ne_bot_of_lt {P J : Ideal R} (hPJ : P < J) : J.map (Ideal.Quotient.mk P) \u2260 \u22a5   [repo ArkLib: ArkLib/ToMathlib/RingTheory/Ideal/PrincipalCut.lean:96]\n- AtiyahSinger.ReducedSuspension.map_quotientMap (f : C(X, Y)) (x\u2080 : X) (y\u2080 : Y) (hf\u2080 : f x\u2080 = y\u2080) : (map f x\u2080 y\u2080 hf\u2080).comp (quotientMap x\u2080) = (quotientMap y\u2080).comp (UnreducedSuspension.map f)   [repo Lean-Atiyah-Singer: AtiyahSinger/Topology/Suspension.lean:283]\n- DimensionTheorem.length_quotient_map_quotient (I J : Ideal R) : Module.length (R \u29f8 I) ((R \u29f8 I) \u29f8 J.map (Ideal.Quotient.mk I)) = Module.length R (R \u29f8 (I \u2294 J))   [repo FLT: FLT/Slop/DimensionTheorem/DimLeGrowth.lean:103]\n- StandardModel.GaugeGroupQuot.quotientMap_\u2124\u2083_gaugeGroup\u2124\u2083OfRoot (\u03b1 : rootsOfUnity 3 \u2102) : quotientMap .\u2124\u2083 (gaugeGroup\u2124\u2083OfRoot \u03b1) = 1   [repo physlib: Physlib/Particles/StandardModel/GaugeGroup/Basic.lean:689]\nPaperLib:\n- RationalHomotopy.QuasiIso.trans (def) {A B C : CochainCDGA K} (f : QuasiIso A B) (g : QuasiIso B C) : QuasiIso A C   [PaperLib: PaperLib.AlgebraicTopology.RationalHomotopy.CochainCdga]\n- PaperLib.SimpleGraph.wellQuasiOrderedLE_finGraphIso (theorem) : WellQuasiOrderedLE FinGraphIso   [PaperLib: PaperLib.Combinatorics.GraphMinor.RobertsonSeymour] [megatheorem_corollary: depends on an axiom]\n- RationalHomotopy.QuasiIso.refl (def) (A : CochainCDGA K) : QuasiIso A A   [PaperLib: PaperLib.AlgebraicTopology.RationalHomotopy.CochainCdga]\n- PaperLib.Graph.wellQuasiOrderedLE_finLooplessGraphIso (theorem) : WellQuasiOrderedLE FinLooplessGraphIso   [PaperLib: PaperLib.Combinatorics.GraphMinor.GraphImmersion.NashWilliams] [megatheorem_corollary: depends on an axiom]\n- RationalHomotopy.QuasiIso.cohomologyCdgaSymm (def) {A B : CochainCDGA K} (e : QuasiIso A B) : QuasiIso (cohomologyCdga B) (cohomologyCdga A)   [PaperLib: PaperLib.AlgebraicTopology.RationalHomotopy.CochainCdga]\n- ChainComplex.not_quasiIso_zero_single_int (theorem) : let K   [PaperLib: PaperLib.AlgebraicTopology.DGNerve.HomotopyInvariance]\n\nGive your next action."
+  },
+  {
+   "t": 537.1,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<proof>\n  ext f; simp [quasiIso_iff, MorphismProperty.map]\n</proof>",
+   "thinking_chars": 18894,
+   "compile": 2,
+   "compile_secs": 5.5,
+   "verdict": {
+    "errors": 1,
+    "sorry": false,
+    "timeout": false,
+    "self_ref": false,
+    "mega_axioms": [],
+    "other_axioms": [
+     "sorryAx"
+    ],
+    "solved": false,
+    "solved_with_axioms": false
+   },
+   "file": "M14_LRXP_qwen3635b_1.lean",
+   "lean_out": "AutoP/M14_LRXP_qwen3635b_1.lean:15:70: error: unsolved goals\nA : Type u_3\ninst\u271d\u00b9 : Category.{v_3, u_3} A\ninst\u271d : Abelian A\nf Y\u271d : Plus A\nf\u271d : f \u27f6 Y\u271d\n\u22a2 (\u2203 X' Y' f', CochainComplex.Plus.quasiIso A f' \u2227 Nonempty (Arrow.mk ((quotient A).map f') \u2245 Arrow.mk f\u271d)) \u2194\n    HomotopyCategory.quasiIso A (ComplexShape.up \u2124) f\u271d.hom\n'HomotopyCategory.Plus.quasiIso_map_quotient_eq_quasiIso' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+   "feedback": "Compile 2/10 failed.\nerror at stmt line 2, col 70:\nunsolved goals\nA : Type u_3\ninst\u271d\u00b9 : Category.{v_3, u_3} A\ninst\u271d : Abelian A\nf Y\u271d : Plus A\nf\u271d : f \u27f6 Y\u271d\n\u22a2 (\u2203 X' Y' f', CochainComplex.Plus.quasiIso A f' \u2227 Nonempty (Arrow.mk ((quotient A).map f') \u2245 Arrow.mk f\u271d)) \u2194\n    HomotopyCategory.quasiIso A (ComplexShape.up \u2124) f\u271d.hom\nNon-standard axioms used: sorryAx\n\nFix the proof and give your next action."
+  },
+  {
+   "t": 622.7,
+   "llm_error": "chat failed/stalled: total timeout"
+  }
+ ],
+ "solved": false,
+ "solved_with_axioms": false,
+ "compiles": 2,
+ "pl_imports": [],
+ "secs": 622.7,
+ "llm_secs": 525.0,
+ "tokens": 25124,
+ "n_turns": 6
+}

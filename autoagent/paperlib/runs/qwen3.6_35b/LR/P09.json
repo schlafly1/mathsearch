@@ -1,0 +1,44 @@
+{
+ "id": "P09",
+ "arm": "LR",
+ "model": "qwen3.6:35b",
+ "turns": [
+  {
+   "t": 27.0,
+   "tokens": 959,
+   "done": "stop",
+   "content": "<search>deformedHamVecField</search>\n<search>commutatorDiv</search>\n<search>IsCentralRegularQuantization</search>",
+   "thinking_chars": 3002,
+   "feedback": "Search results for 'deformedHamVecField':\n- Polynomial.X_sub_C_dvd_derivative_of_X_sub_C_dvd_divByMonic {K : Type*} [Field K] (f : K[X]) {a : K} (hf : (X - C a) \u2223 f /\u2098 (X - C a)) : X - C a \u2223 derivative f\n- IsFractionRing.fieldEquivOfAlgEquiv_trans (f : B \u2243\u2090[A] C) (g : C \u2243\u2090[A] D) : fieldEquivOfAlgEquiv FA FB FD (f.trans g) = (fieldEquivOfAlgEquiv FA FB FC f).trans (fieldEquivOfAlgEquiv FA FC FD g)\n- MulDistribMulActionHom.toFun_eq_coe (f : A \u2192\u2091*[\u03c6] B) : f.toFun = f\n- CategoryTheory.CostructuredArrow.homMk'_id (f : CostructuredArrow S T) : homMk' f (\ud835\udfd9 f.left) = eqToHom (by cat_disch)\n- PartialHomeomorph.invFun_eq_coe (e : PartialHomeomorph X Y) : e.invFun = e.symm\n- ContinuousMulEquiv.toHomeomorph_eq_coe (f : M \u2243\u209c* N) : f.toHomeomorph = f\n- Matrix.transpose_vecMulVec [CommMagma \u03b1] (w : m \u2192 \u03b1) (v : n \u2192 \u03b1) : (vecMulVec w v)\u1d40 = vecMulVec v w\n- OpenPartialHomeomorph.invFun_eq_coe (e : OpenPartialHomeomorph X Y) : e.invFun = e.symm\n- FinVec.forall_iff : \u2200 {m} (P : (Fin m \u2192 \u03b1) \u2192 Prop), Forall P \u2194 \u2200 x, P x\n- Matrix.vecMulVec_cons (v : m' \u2192 \u03b1) (x : \u03b1) (w : Fin n \u2192 \u03b1) : vecMulVec v (vecCons x w) = of fun i => v i \u2022 vecCons x w\nSearch results for 'commutatorDiv':\n- commutatorElement_inv_right (a b : G) : \u2045a, b\u207b\u00b9\u2046 = b\u207b\u00b9 * \u2045b, a\u2046 * b\n- commutatorElement_inv_left (a b : G) : \u2045a\u207b\u00b9, b\u2046 = a\u207b\u00b9 * \u2045b, a\u2046 * a\n- commutatorElement_inv : \u2045g\u2081, g\u2082\u2046\u207b\u00b9 = \u2045g\u2082, g\u2081\u2046\n- commutatorElement_conj_commutatorElement_mul (a b c : G) : \u2045a * b * a\u207b\u00b9, \u2045c, a\u2046\u2046 * \u2045c * a * c\u207b\u00b9, \u2045b, c\u2046\u2046 * \u2045b * c * b\u207b\u00b9, \u2045a, b\u2046\u2046 = 1\n- Commute.inv_mul_eq_inv_mul_iff (hbd : Commute b d) (hb : b \u2260 0) (hd : d \u2260 0) : b\u207b\u00b9 * a = d\u207b\u00b9 * c \u2194 d * a = b * c\n- commutatorElement_mul_right_mul (a b c : G) : \u2045a, b * c\u2046 * \u2045b, c * a\u2046 * \u2045c, a * b\u2046 = 1\n- commutatorElement_mul_left_mul (a b c : G) : \u2045a * b, c\u2046 * \u2045c * a, b\u2046 * \u2045b * c, a\u2046 = 1\n- Derivation.commutator_apply : \u2045D1, D2\u2046 a = D1 (D2 a) - D2 (D1 a)\n- commutatorElement_mul_right_eq_mul_conj (a b c : G) : \u2045a, b * c\u2046 = \u2045a, b\u2046 * b * \u2045a, c\u2046 * b\u207b\u00b9\n- commutatorElement_commutatorElement_conj_mul (a b c : G) : \u2045\u2045a, b\u2046, b * c * b\u207b\u00b9\u2046 * \u2045\u2045b, c\u2046, c * a * c\u207b\u00b9\u2046 * \u2045\u2045c, a\u2046, a * b * a\u207b\u00b9\u2046 = 1\nSearch results for 'IsCentralRegularQuantization':\n- IsCentralScalar.isLinearTopology_iff [Module R\u1d50\u1d52\u1d56 M] [IsCentralScalar R M] : IsLinearTopology R\u1d50\u1d52\u1d56 M \u2194 IsLinearTopology R M\n- IsRegular.of_ne_zero' [NonUnitalNonAssocRing \u03b1] [NoZeroDivisors \u03b1] {k : \u03b1} (hk : k \u2260 0) : IsRegular k\n- IsLocalization.injective_iff_isRegular : Injective (algebraMap R S) \u2194 \u2200 c : M, IsRegular (c : R)\n- IsRightRegular.mul_right_eq_zero_iff (hb : IsRightRegular b) : a * b = 0 \u2194 a = 0\n- IsLocalization.isRegular_mk' (hM : \u2200 m \u2208 M, IsRegular m) {r : R} {m : M} : IsRegular (IsLocalization.mk' S r m) \u2194 IsRegular r\n- IsLocalRing.isRegular_of_perm [IsLocalRing R] [IsNoetherian R M] {rs rs' : List R} (h1 : IsRegular M rs) (h2 : List.Perm rs rs') : IsRegular M rs'\n- IsRegular.smul_eq_zero_iff_right (hr : IsRegular r) : r \u2022 m = 0 \u2194 m = 0\n- Equiv.isCentralScalar (e : \u03b1 \u2243 \u03b2) [IsCentralScalar M \u03b2] : letI\n- NonUnitalStarSubalgebra.center_prod [IsScalarTower R B B] [SMulCommClass R B B] : center R (A \u00d7 B) = prod (center R A) (center R B)\n- AddSubmonoid.pointwise_isCentralScalar [DistribMulAction M\u1d50\u1d52\u1d56 A] [IsCentralScalar M A] : IsCentralScalar M (AddSubmonoid A)\n\nGive your next action."
+  },
+  {
+   "t": 72.0,
+   "tokens": 648,
+   "done": "stop",
+   "content": "<search>deformedHamVecField_def</search>\n<search>deformedHamiltonianVectorField</search>",
+   "thinking_chars": 2075,
+   "feedback": "Search results for 'deformedHamVecField_def':\n- Polynomial.X_sub_C_dvd_derivative_of_X_sub_C_dvd_divByMonic {K : Type*} [Field K] (f : K[X]) {a : K} (hf : (X - C a) \u2223 f /\u2098 (X - C a)) : X - C a \u2223 derivative f\n- IsFractionRing.fieldEquivOfAlgEquiv_trans (f : B \u2243\u2090[A] C) (g : C \u2243\u2090[A] D) : fieldEquivOfAlgEquiv FA FB FD (f.trans g) = (fieldEquivOfAlgEquiv FA FB FC f).trans (fieldEquivOfAlgEquiv FA FC FD g)\n- IsDedekindDomain.flat_iff_torsion_eq_bot [IsDedekindDomain R] : Flat R M \u2194 torsion R M = \u22a5\n- Finsupp.equivMapDomain_eq_mapDomain {M} [AddCommMonoid M] (f : \u03b1 \u2243 \u03b2) (l : \u03b1 \u2192\u2080 M) : equivMapDomain f l = mapDomain f l\n- Finsupp.comapSMul_def (g : G) (f : \u03b1 \u2192\u2080 M) : g \u2022 f = mapDomain (g \u2022 \u00b7) f\n- Finsupp.support_embDomain (f : \u03b1 \u21aa \u03b2) (v : \u03b1 \u2192\u2080 M) : (embDomain f v).support = v.support.map f\n- MulDistribMulActionHom.toFun_eq_coe (f : A \u2192\u2091*[\u03c6] B) : f.toFun = f\n- EuclideanDomain.dvd_mod_iff {a b c : R} (h : c \u2223 b) : c \u2223 a % b \u2194 c \u2223 a\n- Finsupp.equivFunOnFinite_symm_coe {\u03b1} [Finite \u03b1] (f : \u03b1 \u2192\u2080 M) : equivFunOnFinite.symm f = f\n- PartialHomeomorph.invFun_eq_coe (e : PartialHomeomorph X Y) : e.invFun = e.symm\nSearch results for 'deformedHamiltonianVectorField':\n- Submodule.IsArtinian.of_isArtinian_tensorProduct_of_faithfullyFlat (h : IsArtinian A (A \u2297[R] M)) : IsArtinian R M\n- Polynomial.X_sub_C_dvd_derivative_of_X_sub_C_dvd_divByMonic {K : Type*} [Field K] (f : K[X]) {a : K} (hf : (X - C a) \u2223 f /\u2098 (X - C a)) : X - C a \u2223 derivative f\n- affineHomeomorph_image_Icc {\ud835\udd5c : Type*} [Field \ud835\udd5c] [LinearOrder \ud835\udd5c] [IsStrictOrderedRing \ud835\udd5c] [TopologicalSpace \ud835\udd5c] [IsTopologicalRing \ud835\udd5c] (a b c d : \ud835\udd5c) (h : 0 < a) : affineHomeomorph a b h.ne'_'' Set.Icc c d = Set.Icc (a * c + b) (a * d + b)\n- AlgEquiv.restrictNormalHom_apply (L : IntermediateField F K\u2081) [Normal F L] (\u03c3 : Gal(K\u2081/F)) (x : L) : restrictNormalHom L \u03c3 x = \u03c3 x\n- rel_iff_cov' (hcov : Covariant M N \u03bc r) (hcontra : Contravariant M N \u03bc r) {m : M} {a b : N} : r (\u03bc m a) (\u03bc m b) \u2194 r a b\n- MvPowerSeries.LinearTopology.isTopologicallyNilpotent_iff_constantCoeff {R : Type*} [CommRing R] [TopologicalSpace R] [IsLinearTopology R R] (f : MvPowerSeries \u03c3 R) : Tendsto (fun n : \u2115 => f ^ n) atTop (nhds 0) \u2194 IsTopologicallyNilpotent (constantCoeff f)\n- LinearEquiv.isArtinian_iff (f : M \u2243\u2097[R] P) : IsArtinian R M \u2194 IsArtinian R P\n- Equiv.toHomeomorph_refl : (Equiv.refl X).toHomeomorph (fun _s \u21a6 Iff.rfl) = Homeomorph.refl _\n- MvPowerSeries.LinearTopology.mem_basis_iff {f : MvPowerSeries \u03c3 R} {Jd : TwoSidedIdeal R \u00d7 (\u03c3 \u2192\u2080 \u2115)} : f \u2208 basis \u03c3 R Jd \u2194 \u2200 e \u2264 Jd.2, coeff e f \u2208 Jd.1\n- posMulReflectLT_iff_contravariant_pos : PosMulReflectLT \u03b1 \u2194 ContravariantClass \u03b1>0 \u03b1 (fun x y => x * y) (\u00b7 < \u00b7)\n\nGive your next action."
+  },
+  {
+   "t": 357.9,
+   "tokens": 6144,
+   "done": "length->nothink",
+   "content": "<search>deformedHamVecField</search>",
+   "thinking_chars": 19397,
+   "forced_proof": true,
+   "feedback": "Search/import limit reached: you have used 2 consecutive turns on lookups. You must now submit a <proof> (your best attempt using what you have found); its compile errors will guide you."
+  },
+  {
+   "t": 614.9,
+   "llm_error": "chat failed/stalled: total timeout"
+  }
+ ],
+ "solved": false,
+ "solved_with_axioms": false,
+ "compiles": 0,
+ "pl_imports": [],
+ "secs": 614.9,
+ "llm_secs": 348.1,
+ "tokens": 7763,
+ "n_turns": 4
+}

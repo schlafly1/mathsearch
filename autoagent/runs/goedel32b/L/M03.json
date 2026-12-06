@@ -1,0 +1,45 @@
+{
+ "id": "M03",
+ "arm": "L",
+ "model": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M",
+ "mode": "goedel-wholeproof",
+ "budget": {
+  "compiles": 10,
+  "model_secs": 1200,
+  "num_predict": 6000
+ },
+ "imports_info": {},
+ "turns": [
+  {
+   "t": 209.7,
+   "tokens": 2057,
+   "done": "stop",
+   "forced_answer": false,
+   "content_chars": 5645,
+   "thinking_chars": 5644,
+   "content_tail": " for all `i : \u03b9`.\n\nA natural choice for `d'` is `d' k = d (f k)`. Then:\n`d' k * M (f k) (f l) = d (f k) * M (f k) (f l) = d (f l) * M (f l) (f k) = d' l * M (f l) (f k)`.\n\nMoreover, since `d (f k) > 0` (because `d i > 0` for all `i : \u03b9`), we have `d' k > 0`.\n\nThus, we can take `d' = fun k \u21a6 d (f k)` and the proof works regardless of whether `f` is injective or not. \n\nBut wait, this seems too easy. Did we miss something? \n\nNo, because the condition for `M` being positively symmetrizable is very strong: it directly gives us the relation `d i * M i j = d j * M j i` for all `i j`, and we can simply restrict `d` to the image of `f` to get `d'`. \n\nBut in Lean, the statement is correct as written, because we don't need `f` to be injective. \n\n**Proof Sketch:**\n1. Since `M` is positively symmetrizable, there exists `d : \u03b9 \u2192 R` such that `\u2200 i, 0 < d i` and `\u2200 i j, d i * M i j = d j * M j i`.\n2. Define `d' : \u03ba \u2192 R` by `d' k = d (f k)`.\n3. Then `\u2200 k : \u03ba, 0 < d' k` because `d (f k) > 0`.\n4. For any `k l : \u03ba`, we have:\n   `d' k * (M.submatrix f f) k l = d (f k) * M (f k) (f l) = d (f l) * M (f l) (f k) = d' l * (M.submatrix f f) l k`.\n   The middle equality follows from the positive symmetrization condition of `M`.\n5. Therefore, `M.submatrix f f` is positively symmetrizable with `d'`.\n\n**Conclusion:**\nThe proof works by directly restricting the diagonal matrix `D` used to symmetrize `M` to the indices of the submatrix. No injectivity of `f` is required because the condition is pointwise.\n\n### Step-by-Step Abstract Plan\n\n1. **Extract the diagonal matrix `d` from `M.IsPosSymmetrizable`:**\n   - Obtain `d : \u03b9 \u2192 R` such that `\u2200 i, 0 < d i` and `\u2200 i j, d i * M i j = d j * M j i`.\n\n2. **Define `d' : \u03ba \u2192 R` as `d' k = d (f k)`:**\n   - This restricts `d` to the indices of the submatrix.\n\n3. **Prove `\u2200 k : \u03ba, 0 < d' k`:**\n   - Since `d (f k) > 0`, `d' k > 0`.\n\n4. **Prove the symmetrization condition for the submatrix:**\n   - For any `k l : \u03ba`, show that `d' k * (M.submatrix f f) k l = d' l * (M.submatrix f f) l k`.\n   - Use the fact that `d (f k) * M (f k) (f l) = d (f l) * M (f l) (f k)` from the original symmetrization.\n\n5. **Conclude that `M.submatrix f f` is positively symmetrizable with `d'`.**\n\n### Lean 4 Proof with `have` Statements\n\n```lean4\nlemma IsPosSymmetrizable.submatrix [Semiring R] [Preorder R] (f : \u03ba \u2192 \u03b9)\n    (h : M.IsPosSymmetrizable) : (M.submatrix f f).IsPosSymmetrizable := by\n  have h_main : \u2203 (d' : \u03ba \u2192 R), (\u2200 (k : \u03ba), 0 < d' k) \u2227 \u2200 (k l : \u03ba), d' k * (M.submatrix f f) k l = d' l * (M.submatrix f f) l k := by sorry\n  sorry\n```\n\n### Complete Lean 4 Proof\n\n```lean4\nlemma IsPosSymmetrizable.submatrix [Semiring R] [Preorder R] (f : \u03ba \u2192 \u03b9)\n    (h : M.IsPosSymmetrizable) : (M.submatrix f f).IsPosSymmetrizable := by\n  have h_main : \u2203 (d' : \u03ba \u2192 R), (\u2200 (k : \u03ba), 0 < d' k) \u2227 \u2200 (k l : \u03ba), d' k * (M.submatrix f f) k l = d' l * (M.submatrix f f) l k := by\n    obtain \u27e8d, hd_pos, hd_symm\u27e9 := h\n    use fun k => d (f k)\n    constructor\n    \u00b7 -- Prove that d' k > 0 for all k\n      intro k\n      exact hd_pos (f k)\n    \u00b7 -- Prove the symmetrization condition for the submatrix\n      intro k l\n      have h1 : (d (f k)) * (M.submatrix f f) k l = (d (f k)) * M (f k) (f l) := by\n        simp [Matrix.submatrix]\n      have h2 : (d (f l)) * (M.submatrix f f) l k = (d (f l)) * M (f l) (f k) := by\n        simp [Matrix.submatrix]\n      have h3 : (d (f k)) * M (f k) (f l) = (d (f l)) * M (f l) (f k) := by\n        have h4 := hd_symm (f k) (f l)\n        exact h4\n      calc\n        (d (f k)) * (M.submatrix f f) k l = (d (f k)) * M (f k) (f l) := by rw [h1]\n        _ = (d (f l)) * M (f l) (f k) := by rw [h3]\n        _ = (d (f l)) * (M.submatrix f f) l k := by\n          simp [Matrix.submatrix] at h2 \u22a2\n          <;> simp_all [Matrix.submatrix]\n          <;> ring_nf at *\n          <;> simp_all\n          <;> linarith\n  \n  -- Use the main result to conclude the proof\n  obtain \u27e8d', hd'_pos, hd'_symm\u27e9 := h_main\n  refine' \u27e8d', hd'_pos, _\u27e9\n  intro k l\n  exact hd'_symm k l\n```\n",
+   "compile": 1,
+   "compile_secs": 2.3,
+   "verdict": {
+    "errors": 0,
+    "sorry": false,
+    "axioms_ok": true,
+    "timeout": false,
+    "self_ref": true,
+    "solved": true
+   },
+   "file": "M03_GL_0.lean",
+   "lean_out": "Bench/Auto/M03_GL_0.lean:35:10: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:35:14: warning: Unused tactic linter: `simp_all [Matrix.submatrix]` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:36:10: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:36:14: warning: Unused tactic linter: `ring_nf at *` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:37:10: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:37:14: warning: Unused tactic linter: `simp_all` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:38:10: warning: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:38:14: warning: Unused tactic linter: `linarith` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nBench/Auto/M03_GL_0.lean:35:14: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nBench/Auto/M03_GL_0.lean:36:14: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nBench/Auto/M03_GL_0.lean:37:14: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nBench/Auto/M03_GL_0.lean:38:14: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n'Matrix.IsPosSymmetrizable.submatrix' depends on axioms: [propext, Quot.sound]\n"
+  }
+ ],
+ "solved": true,
+ "proof": "  have h_main : \u2203 (d' : \u03ba \u2192 R), (\u2200 (k : \u03ba), 0 < d' k) \u2227 \u2200 (k l : \u03ba), d' k * (M.submatrix f f) k l = d' l * (M.submatrix f f) l k := by\n    obtain \u27e8d, hd_pos, hd_symm\u27e9 := h\n    use fun k => d (f k)\n    constructor\n    \u00b7 -- Prove that d' k > 0 for all k\n      intro k\n      exact hd_pos (f k)\n    \u00b7 -- Prove the symmetrization condition for the submatrix\n      intro k l\n      have h1 : (d (f k)) * (M.submatrix f f) k l = (d (f k)) * M (f k) (f l) := by\n        simp [Matrix.submatrix]\n      have h2 : (d (f l)) * (M.submatrix f f) l k = (d (f l)) * M (f l) (f k) := by\n        simp [Matrix.submatrix]\n      have h3 : (d (f k)) * M (f k) (f l) = (d (f l)) * M (f l) (f k) := by\n        have h4 := hd_symm (f k) (f l)\n        exact h4\n      calc\n        (d (f k)) * (M.submatrix f f) k l = (d (f k)) * M (f k) (f l) := by rw [h1]\n        _ = (d (f l)) * M (f l) (f k) := by rw [h3]\n        _ = (d (f l)) * (M.submatrix f f) l k := by\n          simp [Matrix.submatrix] at h2 \u22a2\n          <;> simp_all [Matrix.submatrix]\n          <;> ring_nf at *\n          <;> simp_all\n          <;> linarith\n\n  -- Use the main result to conclude the proof\n  obtain \u27e8d', hd'_pos, hd'_symm\u27e9 := h_main\n  refine' \u27e8d', hd'_pos, _\u27e9\n  intro k l\n  exact hd'_symm k l",
+ "helpers": "",
+ "imports": "",
+ "self_ref": true,
+ "compiles": 1,
+ "secs": 211.9,
+ "llm_secs": 209.7,
+ "tokens": 2057,
+ "n_turns": 1
+}
