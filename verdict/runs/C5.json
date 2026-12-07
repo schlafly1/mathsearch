@@ -1,0 +1,231 @@
+{
+ "claim": "The unordered configuration space of n distinct points in the plane is homotopy equivalent to the classifying space of the braid group on n strands.",
+ "verdict": "CONDITIONAL",
+ "why": "matched by PaperLib.Topology.UnorderedConfigurationSpace.fox_neuwirth_plane_unordered_homotopyEquiv, which depends on unproved megatheorem(s): PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.fox_neuwirth_plane_unordered_homotopyEquiv",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:614",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L614",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fox_neuwirth_plane_unordered_homotopyEquiv (n : ℕ) : Nonempty (ContinuousMap.HomotopyEquiv (PaperLib.Topology.UnorderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) (classifyingSpace (TauCeti.BraidGroup n)))",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean theorem asserts homotopy equivalence for all natural numbers n, which directly implies the claim for n ≥ 1 and shares the same mathematical content without extra constraints or altered meaning.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv"
+    ],
+    "other": [],
+    "secs": 14.7,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.fadell_neuwirth_plane_aspherical_braid",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:673",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L673",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fadell_neuwirth_plane_aspherical_braid (n : ℕ) : (∀ p₀ : PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n), IsAspherical (PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) p₀ ∧ Nonempty (FundamentalGroup (PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) p₀ ≃* TauCeti.BraidGroup.pureSubgroup n)) ∧ Nonempty (ContinuousMap.HomotopyEquiv (PaperLib.Topology.UnorderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) (classifyingSpace (TauCeti.BraidGroup n)))",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement directly asserts the homotopy equivalence between the unordered configuration space and the classifying space of the braid group, exactly matching the claim's mathematical content.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv"
+    ],
+    "other": [],
+    "secs": 253.7,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.SurfaceBraid.SubsurfaceInjection",
+   "file": "PaperLib/GroupTheory/Braid/SurfaceBraid/SubsurfaceInjection.lean:363",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/SurfaceBraid/SubsurfaceInjection.lean#L363",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem fox_neuwirth_disk_classifying_homotopyEquiv (n : ℕ) (p₀ : PaperLib.Topology.OrderedConfigurationSpace _root_.Topology.CompactClosedDisk2 (Fin n)) : ∃ (e : ContinuousMap.HomotopyEquiv (PaperLib.Topology.UnorderedConfigurationSpace _root_.Topology.CompactClosedDisk2 (Fin n)) (TauCeti.classifyingSpace (TauCeti.BraidGroup n))) (γ : Path (e.toFun (PaperLib.Topology.UnorderedConfigurationSpace.mk p₀)) (TauCeti.classifyingSpaceBasepoint (TauCeti.BraidGroup n))), (TauCeti.BraidGroup.permHom n).comp ((e.fundamentalGroupMulEquiv (PaperLib.Topology.UnorderedConfigurationSpace.mk p₀)).trans ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).trans (TauCeti.classifyingSpaceFundamentalGroupMulEquiv (TauCeti.BraidGroup n)))).toMonoidHom = _root_.Topology.SurfaceBraidGroup.permHom p₀",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement asserts the same homotopy equivalence between configuration spaces and braid group classifying spaces, using the closed disk (homotopy equivalent to the plane) and a universally quantified basepoint parameter that does not restrict the result's generality.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.Topology.SurfaceBraidGroup.fox_neuwirth_disk_classifying_homotopyEquiv"
+    ],
+    "other": [],
+    "secs": 37.8,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.fadell_neuwirth_plane_ordered_fundamentalGroup",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:662",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L662",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fadell_neuwirth_plane_ordered_fundamentalGroup (n : ℕ) (p₀ : PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) : Nonempty (FundamentalGroup (PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) p₀ ≃* TauCeti.BraidGroup.pureSubgroup n)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem concerns the fundamental group of the *ordered* configuration space (isomorphic to the pure braid group), not the homotopy type of the *unordered* configuration space relative to the classifying space of the full braid group. While related, it is a different statement.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.planeSingularCohomologyRingEquivBraid",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:695",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L695",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem planeSingularCohomologyRingEquivBraid (K : Type) [CommRing K] (n : ℕ) : Nonempty ((TopCat.of (classifyingSpace (TauCeti.BraidGroup n))).SingularCohomologyRing K ≃ₐ[K] (TopCat.of (PaperLib.Topology.UnorderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n))).SingularCohomologyRing K)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem asserts an isomorphism of cohomology rings, which is a consequence of homotopy equivalence but is not the same statement as homotopy equivalence itself. Homotopy equivalence implies cohomology isomorphism, but not conversely.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.fuks_veroneseClassifying_modTwo_surjective",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:930",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L930",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fuks_veroneseClassifying_modTwo_surjective {n : ℕ} (hn : 1 ≤ n) : Function.Surjective (TopCat.modTwoCohomologyRingMap (TopCat.ofHom (AlgebraicTopology.veroneseClassifying 2 n)))",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem concerns the surjectivity of a specific map in mod-2 cohomology (Fuks's Veronese classifying map), which is a much more specific and technical result than the general homotopy equivalence claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.fadell_neuwirth_plane_ordered_aspherical",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:630",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L630",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fadell_neuwirth_plane_ordered_aspherical (n : ℕ) (p₀ : PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) : IsAspherical (PaperLib.Topology.OrderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n)) p₀",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem states that the *ordered* configuration space is aspherical. While this is a key ingredient in proving the claim (as it helps identify the homotopy type), it is not the claim itself. The claim is about the *unordered* space being equivalent to B(B_n).",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.BraidGroup.isZero_twoClassifyingCohomology_of_two_le",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:388",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L388",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem isZero_twoClassifyingCohomology_of_two_le (R : Type) [CommRing R] {i : ℕ} (hi : 2 ≤ i) : IsZero (braidClassifyingCohomology R 2 i)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem concerns the cohomology of the classifying space of the braid group on 2 strands specifically (proving it vanishes in degrees >= 2), whereas the claim is a general homotopy equivalence for any n >= 1 between configuration spaces and classifying spaces.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Topology.UnorderedConfigurationSpace.adjoin_stiefelWhitney_plane_eq_top",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Braid.Cohomology",
+   "file": "PaperLib/GroupTheory/Braid/Cohomology.lean:906",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Braid/Cohomology.lean#L906",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem adjoin_stiefelWhitney_plane_eq_top {n : ℕ} (hn : 1 ≤ n) : Algebra.adjoin (ZMod 2) (Set.range fun j : Fin (n - 1) ↦ DirectSum.of (TopCat.of (PaperLib.Topology.UnorderedConfigurationSpace (EuclideanSpace ℝ (Fin 2)) (Fin n))).modTwoCohomology ((j : ℕ) + 1) (bundleStiefelWhitney ((PaperLib.Topology.UnorderedConfigurationSpace.isQuotientCoveringMap_mk (X",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem describes the algebraic structure of the mod-2 cohomology ring of the unordered configuration space (Fuks Corollary), which is a consequence or related property, but it does not state the homotopy equivalence to the classifying space of the braid group.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For any natural number n ≥ 1, the unordered configuration space of n distinct points in the Euclidean plane ℝ² is homotopy equivalent to the classifying space B(B_n) of the braid group on n strands.",
+  "queries": [
+   "unordered configuration space of n points in the plane homotopy equivalent to classifying space of braid group",
+   "configuration space Conf_n(R^2) B(B_n) homotopy equivalence",
+   "ConfigurationSpace homotopyEquivalent ClassifyingSpace BraidGroup",
+   "**conf_space_braid_homotopy**: The unordered configuration space of n distinct points in the plane is homotopy equivalent to the classifying space of the braid group on n strands.",
+   "Arnold's Theorem",
+   "Fadell-Neuwirth Theorem (special case)"
+  ],
+  "lean_names": [
+   "configuration_space_homotopy_equiv_classifying_space_braid_group",
+   "conf_n_plane_homotopy_equiv_B_BraidGroup",
+   "unordered_configuration_space_R2_homotopy_type",
+   "braid_group_classifying_space_homotopy_type"
+  ],
+  "negation": "For some natural number n ≥ 1, the unordered configuration space of n distinct points in the Euclidean plane ℝ² is not homotopy equivalent to the classifying space B(B_n) of the braid group on n strands.",
+  "negation_queries": [
+   "counterexample configuration space plane not homotopy equivalent braid group classifying space",
+   "ConfigurationSpace.not_homotopyEquivalent_ClassifyingSpace_BraidGroup"
+  ]
+ },
+ "n_candidates": 26,
+ "timing_s": {
+  "expand": 5.6,
+  "retrieve": 188.3,
+  "judge": 39.1,
+  "confirm": 758.5,
+  "axioms": 306.4,
+  "total": 1298.0
+ },
+ "llm": {
+  "calls": 8,
+  "tokens": 11290,
+  "secs": 803.2
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "C5",
+  "cls": "conditional",
+  "expected": "CONDITIONAL",
+  "claim": "The unordered configuration space of n distinct points in the plane is homotopy equivalent to the classifying space of the braid group on n strands.",
+  "why": "Q01 target: PaperLib megatheorem_corollary fox_neuwirth_plane_unordered_homotopyEquiv, depends on megatheorem fox_neuwirth_disk_classifying_homotopyEquiv."
+ }
+}

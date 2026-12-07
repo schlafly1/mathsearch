@@ -1,0 +1,167 @@
+{
+ "claim": "There are only finitely many prime numbers.",
+ "verdict": "UNKNOWN",
+ "why": "closest formal statements are stated but not proved (sorry) or could not be checked: C05S03.primes_infinite'",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "C05S03.primes_infinite'",
+   "source": "mathematics_in_lean",
+   "module": null,
+   "file": "MIL/C05_Elementary_Number_Theory/S03_Infinitely_Many_Primes.lean:119",
+   "url": "https://github.com/leanprover-community/mathematics_in_lean/blob/cff01285931648054c4fe6817baed0ccd45c0372/MIL/C05_Elementary_Number_Theory/S03_Infinitely_Many_Primes.lean#L119",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem C05S03.primes_infinite' : ∀ s : Finset Nat, ∃ p, Nat.Prime p ∧ p ∉ s",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The Lean statement proves that for any finite set there exists a prime outside it, which establishes the infinitude of primes and directly contradicts the claim.",
+   "axioms": {
+    "status": "sorry",
+    "axioms": [],
+    "megatheorems": [],
+    "other": [
+     "sorryAx (own proof)"
+    ],
+    "checked": "not built here; source scan: proof is sorry"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:113",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L113",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_zero : {p : ℕ | p.Prime ∧ 0 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim states that the set of all primes is infinite. Candidate [8] states that a specific subset of primes (those omitting digit 0) is infinite. Since this subset is contained within the set of all primes, proving the subset is infinite implies the superset is infinite. Thus, the Lean statement is logically stronger than the claim.",
+   "axioms": null
+  },
+  {
+   "name": "ThabitNumber.infinitely_many_thabit_primes",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/ThabitNumber.lean:91",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/ThabitNumber.lean#L91",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem ThabitNumber.infinitely_many_thabit_primes : {n : ℕ | (thabitNumber n).Prime}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Similar to [8], this theorem asserts that a specific subset of primes (Thabit primes) is infinite. This implies the set of all primes is infinite, making the Lean statement stronger than the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "WoodallPrimes.infinitely_many_woodall_primes",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/WoodalPrimes.lean:34",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/WoodalPrimes.lean#L34",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem WoodallPrimes.infinitely_many_woodall_primes : {k : ℕ | 1 < k ∧ (k * 2 ^ k - 1).Prime}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem asserts that a specific subset of primes (Woodall primes) is infinite. This implies the set of all primes is infinite, making the Lean statement stronger than the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:54",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L54",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem maynard_infinite_primes_omitting_decimal_digit {d : ℕ} (hd : d < 10) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem asserts that for any digit d, there are infinitely many primes omitting d. This implies the set of all primes is infinite (by taking any specific d), making it a stronger statement than the claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_setOfPred_prime_modEq_one",
+   "source": "Mathlib",
+   "module": "Mathlib.NumberTheory.PrimesCongruentOne",
+   "file": "NumberTheory/PrimesCongruentOne.lean:68",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/PrimesCongruentOne.lean#L68",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Nat.infinite_setOfPred_prime_modEq_one {k : ℕ} (hk0 : k ≠ 0) : Set.Infinite {p : ℕ | Nat.Prime p ∧ p ≡ 1 [MOD k]}",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem states that the set of primes congruent to 1 mod k is infinite for any non-zero k. This implies there are infinitely many primes (by taking k=1 or any other value), which is the logical negation of the claim 'There are only finitely many prime numbers'. Since the Lean statement proves the claim is false, it is logically stronger in the sense that its truth entails the falsity of the claim. However, usually 'stronger' means the Lean theorem implies the Claim directly. Here, Lean Theorem => Not Claim. Let's look at the definitions again. 'stronger': the Lean statement implies the claim directly. This is not the case here. 'negation': the Lean statement implies that the claim is FALSE. This fits perfectly.",
+   "axioms": null
+  },
+  {
+   "name": "EuclidNumbers.infinite_prime_euclid_numbers",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/Euclid.lean:39",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/Euclid.lean#L39",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem EuclidNumbers.infinite_prime_euclid_numbers : {n | (Euclid n).Prime}.Infinite",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The theorem states that there are infinitely many Euclid numbers that are prime. This implies the set of all primes is infinite, contradicting the claim.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "The set of prime numbers is finite.",
+  "queries": [
+   "Euclid's theorem that there are infinitely many prime numbers",
+   "infinitely many primes",
+   "Nat.Prime, Set.Infinite, exists_infinite_primes",
+   "**Name**: The set of prime natural numbers is infinite.",
+   "Euclid's theorem on the infinitude of primes"
+  ],
+  "lean_names": [
+   "nat.infinite_primes",
+   "exists_infinite_primes",
+   "Set.infinite_range_prime",
+   "infinite_primes",
+   "Nat.prime.infinite"
+  ],
+  "negation": "The set of prime numbers is finite.",
+  "negation_queries": [
+   "prove that the set of primes is finite",
+   "Set.Finite (Set.univ : Set Nat) ∩ Set.range Nat.Prime"
+  ]
+ },
+ "n_candidates": 29,
+ "timing_s": {
+  "expand": 3.5,
+  "retrieve": 17.8,
+  "judge": 215.8,
+  "confirm": 319.3,
+  "axioms": 6.7,
+  "total": 563.2
+ },
+ "llm": {
+  "calls": 10,
+  "tokens": 8154,
+  "secs": 538.6
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "F1",
+  "cls": "false",
+  "expected": "FALSE",
+  "claim": "There are only finitely many prime numbers.",
+  "why": "Negation is Mathlib Nat.exists_infinite_primes / Nat.infinite_setOf_prime."
+ }
+}

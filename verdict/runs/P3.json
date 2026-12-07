@@ -1,0 +1,172 @@
+{
+ "claim": "Cayley's formula: the number of labelled trees on n ≥ 1 vertices is n^(n−2).",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration SimpleGraph.card_labeledTrees (exact match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "SimpleGraph.card_labeledTrees",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.CayleyDegree",
+   "file": "PaperLib/Combinatorics/SimpleGraph/CayleyDegree.lean:792",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/CayleyDegree.lean#L792",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem card_labeledTrees (V : Type*) [Fintype V] [DecidableEq V] (hV : 1 ≤ Fintype.card V) : (labeledTrees V).card = (Fintype.card V) ^ (Fintype.card V - 2)",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean theorem generalizes the vertex set to any finite type of cardinality n ≥ 1, which is mathematically equivalent to the claim's specific set {0,...,n-1}, and the formula matches exactly including the n=1 case due to natural number subtraction truncation.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 3.8,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "SimpleGraph.natCard_isTree_fin_add_two",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.Graph.PruferCode",
+   "file": "PaperLib/Combinatorics/Graph/PruferCode.lean:774",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/Graph/PruferCode.lean#L774",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem natCard_isTree_fin_add_two (n : ℕ) : Nat.card {T : SimpleGraph (Fin (n + 2)) // T.IsTree} = (n + 2) ^ n",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "By substituting m = n + 2, the statement says for any m >= 2, the number of trees is m^(m-2). The case m=1 (n=-1) is excluded by the domain of natural numbers in the theorem's variable `n : ℕ`, but Cayley's formula for n=1 is 1^(-1)=1 which holds. However, strictly speaking, the Lean statement covers n >= 0 (so vertices >= 2), while the claim includes n=1. Since the formula holds for n=1 and the Lean statement doesn't contradict it but just omits that specific case due to variable constraints, it is effectively exact in content for the general case, but technically weaker on the domain boundary if we consider n=1 strictly. However, usually 'exact' allows for harmless encoding differences. Let's look closer: Claim says n>=1. Lean says n>=0 => vertices >=2. It misses n=1. Is it weaker? Yes, because it doesn't assert the truth for n=1. But is it 'different'? No. Is it 'weaker'? Yes, fewer cases covered. Wait, looking at candidate 3, it was also weaker for the same reason. Let's re-evaluate 'exact'. Usually, if a theorem proves P(n) for all n in domain D_claim \backslash {1}, and P(1) is trivial or handled elsewhere, it might be considered exact in spirit. But strict logic says it doesn't prove the claim for n=1. However, often `n : ℕ` implies `n >= 0`. The claim is `n >= 1`. The Lean theorem covers `n >= 2` (vertices). It misses `n=1`. Thus it is weaker. BUT, let's look at Candidate 1. Candidate 1 covers `Fintype.card V >= 1`, so it covers n=1. Candidate 4 and 5 cover vertices `n+2 >= 2`. So they miss n=1. Therefore they are weaker than the claim which includes n=1.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.natCard_isTree",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.LabeledTree.Cayley",
+   "file": "PaperLib/Combinatorics/LabeledTree/Cayley.lean:803",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/LabeledTree/Cayley.lean#L803",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem natCard_isTree (V : Type*) [Finite V] [Nonempty V] : Nat.card {T : SimpleGraph V // T.IsTree} = (Nat.card V) ^ (Nat.card V - 2)",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This theorem explicitly states Cayley's formula for the number of labelled trees on a finite nonempty vertex type V, matching the claim's mathematical content exactly (with n = Nat.card V).",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.fintypeCard_isTree",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.LabeledTree.Cayley",
+   "file": "PaperLib/Combinatorics/LabeledTree/Cayley.lean:865",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/LabeledTree/Cayley.lean#L865",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fintypeCard_isTree (V : Type*) [Fintype V] [Nonempty V] [Fintype {T : SimpleGraph V // T.IsTree}] : Fintype.card {T : SimpleGraph V // T.IsTree} = (Fintype.card V) ^ (Fintype.card V - 2)",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This theorem states that the cardinality of the type of trees on a finite nonempty type V is (card V)^(card V - 2), which is exactly Cayley's formula for labeled trees.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.spanningTreeCount_top",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.MatrixTree.CayleyBound",
+   "file": "PaperLib/Combinatorics/MatrixTree/CayleyBound.lean:77",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/MatrixTree/CayleyBound.lean#L77",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem spanningTreeCount_top (k : ℕ) (hk : 2 ≤ k) : (⊤ : SimpleGraph (Fin k)).spanningTreeCount = k ^ (k - 2)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim covers all integers n >= 1 (including n=1), but this theorem requires k >= 2. It is a special case of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.card_isTree_fin_add_two",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.Graph.PruferCode",
+   "file": "PaperLib/Combinatorics/Graph/PruferCode.lean:768",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/Graph/PruferCode.lean#L768",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem card_isTree_fin_add_two (n : ℕ) [Fintype {T : SimpleGraph (Fin (n + 2)) // T.IsTree}] : Fintype.card {T : SimpleGraph (Fin (n + 2)) // T.IsTree} = (n + 2) ^ n",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to candidate 4, this theorem applies to `Fin (n + 2)` where `n : ℕ`, meaning the number of vertices is at least 2. The claim includes the case n=1 (1 vertex). Thus, the Lean statement does not cover the entire domain of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "AlgebraicGeometry.cayley_hurwitz_tree_formula",
+   "source": "PaperLib",
+   "module": "PaperLib.AlgebraicGeometry.ModuliCurveK3.HodgeIntegralsElsv",
+   "file": "PaperLib/AlgebraicGeometry/ModuliCurveK3/HodgeIntegralsElsv.lean:753",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/ModuliCurveK3/HodgeIntegralsElsv.lean#L753",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem cayley_hurwitz_tree_formula {d : ℕ} (hd : 3 ≤ d) : simpleHurwitzNumber 0 (fun _ : Fin d ↦ 1) = (((2 * d - 2)! : ℕ) : ℚ) * (d : ℚ) ^ (d - 3)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This is the Cayley-Hurwitz tree formula involving Hurwitz numbers and factorials, which is a different mathematical identity from Cayley's basic enumeration formula n^(n-2).",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For any integer n ≥ 1, the number of distinct labelled trees on the set of vertices {0, 1, ..., n-1} is equal to n^(n-2).",
+  "queries": [
+   "Cayley's formula number of labelled trees n^(n-2) Mathlib",
+   "counting spanning trees complete graph Kn Cayley",
+   "Finset.card (trees_on (Fin n)) = n ^ (n - 2)",
+   "**Cayley's formula**: The cardinality of the set of trees on `Fin n` is `n ^ (n - 2)`.",
+   "Cayley's formula",
+   "Cayley's theorem"
+  ],
+  "lean_names": [
+   "cayley_formula",
+   "card_trees_on_fin",
+   "count_spanning_trees",
+   "trees_card_eq_pow_sub_two",
+   "spanning_trees_complete_graph_card",
+   "Finset.card_trees"
+  ],
+  "negation": "There exists an integer n ≥ 1 such that the number of distinct labelled trees on the set of vertices {0, 1, ..., n-1} is not equal to n^(n-2).",
+  "negation_queries": [
+   "counterexample to Cayley's formula tree counting",
+   "Finset.card (trees_on (Fin n)) ≠ n ^ (n - 2)"
+  ]
+ },
+ "n_candidates": 30,
+ "timing_s": {
+  "expand": 5.7,
+  "retrieve": 34.6,
+  "judge": 73.8,
+  "confirm": 18.2,
+  "axioms": 3.8,
+  "total": 136.1
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 4065,
+  "secs": 97.7
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "P3",
+  "cls": "paperlib_proved",
+  "expected": "PROVED",
+  "claim": "Cayley's formula: the number of labelled trees on n ≥ 1 vertices is n^(n−2).",
+  "why": "PaperLib SimpleGraph.card_labeledTrees / natCard_isTree; not in Mathlib v4.36.0."
+ }
+}

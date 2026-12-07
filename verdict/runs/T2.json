@@ -1,0 +1,147 @@
+{
+ "claim": "For every real x ≥ 2 there is a prime p with x ≤ p ≤ x(1 + 1/(25 (log x)^2)).",
+ "verdict": "UNKNOWN",
+ "why": "no faithful match found among the candidates.",
+ "warnings": [],
+ "evidence": [],
+ "rejected_candidates": [
+  {
+   "name": "PaperLib.Nat.dusart_exists_prime_Ioc",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Prime.ShortIntervalGaps",
+   "file": "PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean:331",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean#L331",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem dusart_exists_prime_Ioc {x : ℝ} (hx : 396738 ≤ x) : ∃ p : ℕ, p.Prime ∧ x < (p : ℝ) ∧ (p : ℝ) ≤ x * (1 + 1 / (25 * (Real.log x) ^ 2))",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The Lean theorem requires $x \neq 396738$, whereas the claim holds for all real $x \neq 2$. The hypothesis is significantly more restrictive.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Nat.dusart_exists_prime_Icc",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Prime.ShortIntervalGaps",
+   "file": "PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean:300",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean#L300",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem dusart_exists_prime_Icc {x : ℝ} (hx : 396738 ≤ x) : ∃ p : ℕ, p.Prime ∧ x ≤ (p : ℝ) ∧ (p : ℝ) ≤ x * (1 + 1 / (25 * (Real.log x) ^ 2))",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The Lean theorem requires $x \neq 396738$, whereas the claim holds for all real $x \neq 2$. The hypothesis is significantly more restrictive.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.exists_prime_gt_and_le_add_rpow_twentyOne_fortieths",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Analytic.BakerHarmanPintz",
+   "file": "PaperLib/NumberTheory/Analytic/BakerHarmanPintz.lean:82",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Analytic/BakerHarmanPintz.lean#L82",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_prime_gt_and_le_add_rpow_twentyOne_fortieths : ∃ X₀ : ℝ, 2 ≤ X₀ ∧ ∀ x : ℝ, X₀ ≤ x → ∃ p : ℕ, Nat.Prime p ∧ x < (p : ℝ) ∧ (p : ℝ) ≤ x + x ^ (21 / 40 : ℝ)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim asserts prime existence for all x >= 2 with a specific bound involving (log x)^-2. Candidate [11] asserts existence only for x >= X0 (eventual) and uses a much weaker bound of x^(21/40) (which is polynomial, not logarithmic). The claim implies the candidate's result for large x (since x(1+epsilon) < x + x^c for small epsilon), but the candidate does not imply the claim because it lacks the specific logarithmic tightness and the lower bound on x.",
+   "axioms": null
+  },
+  {
+   "name": "Fourier.exists_mul_div_log_le_card_primeInterval",
+   "source": "PaperLib",
+   "module": "PaperLib.Analysis.Fourier.BluhmPrimeKernel",
+   "file": "PaperLib/Analysis/Fourier/BluhmPrimeKernel.lean:349",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/Fourier/BluhmPrimeKernel.lean#L349",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_mul_div_log_le_card_primeInterval : ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ M₁ : ℕ, 2 ≤ M₁ ∧ ∀ M : ℕ, M₁ ≤ M → c₀ * (M : ℝ) / Real.log (M : ℝ) ≤ ((primeInterval M).card : ℝ)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem gives a lower bound on the number of primes in an interval [M, 2M] (Chebyshev bound). While it implies that there is at least one prime for large M (since the count goes to infinity), it does not provide the specific tight upper bound $x(1 + \frac{1}{25 (\text{log } x)^2})$ required by the claim. The claim is a much stronger statement about the location of the *next* prime.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.NumberTheory.PrimeCounting.Explicit.ShortIntervalExistence.exists_prime_short_interval_Icc_of_theta_bound",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.PrimeCounting.Explicit.ShortIntervalExistence",
+   "file": "PaperLib/NumberTheory/PrimeCounting/Explicit/ShortIntervalExistence.lean:219",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/PrimeCounting/Explicit/ShortIntervalExistence.lean#L219",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_prime_short_interval_Icc_of_theta_bound (x x₀ c ε : ℝ) (k : ℕ) (hx₀ : 1 < x₀) (hx : x₀ ≤ x) (hc : 0 < c) (hε : 0 ≤ ε) (hcond : 2 * c * ε + ε / (Real.log x₀) ^ k < 1) (hθ : ∀ t : ℝ, x₀ ≤ t → |Chebyshev.theta t - t| ≤ ε * t / (Real.log t) ^ k) : ∃ p : ℕ, p.Prime ∧ x ≤ (p : ℝ) ∧ (p : ℝ) ≤ x + x / (c * (Real.log x) ^ k)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim specifies a constant of 25 in the denominator ($1/25$). The Lean theorem provides existence for any $c > 0$ (provided other conditions like the theta bound are met). Since the claim is a specific instance of this more general form (assuming the theta bound condition holds for $c=25$, which it does asymptotically but the Lean theorem requires verifying that hypothesis), the Lean statement is stronger in its generality regarding $c$ but weaker because it doesn't assert the result for the specific constant 25 without proving the auxiliary theta bound. However, strictly speaking, if we view the claim as a standalone assertion of fact, and the Lean theorem as a conditional implication, the Lean theorem does not prove the claim unless the hypothesis `hθ` is established. But usually, 'weaker' means the Lean statement is a special case or has extra hypotheses. Here, the Lean statement is more general in $c$ but requires an extra hypothesis `hθ`. The claim is a specific numerical instance. Is the Lean statement weaker? No, it's stronger in terms of the conclusion (any c) but weaker because it doesn't prove the specific case without the hypothesis. Wait, 'weaker' means Claim => Lean but not conversely. Here Lean does NOT imply Claim directly because of `hθ`. So it's not exact. Is it stronger? No, because it has an extra hypothesis. Is it different? It's a general theorem from which the claim follows IF the hypothesis is true. In the context of 'does this Lean code prove the claim?', the answer is no, not without additional work. But comparing logical content: The claim is $\forall x \forall c=25...$. The Lean is $\forall c \forall h\theta... \rightarrow ...$. They are different statements. However, often in these datasets, a general theorem that covers the specific case is considered 'stronger' if the conditions are standard, or 'weaker' if it's less specific. Let's look at candidate 27. Candidate 27 gives a constant 111. The claim asks for 25. 25 is better than 111. So 27 is weaker (smaller range / harder to satisfy? No, larger interval means easier to find prime. $x(1+1/111 \text{log}^2)$ is a SMALLER interval than $x(1+1/25 \text{log}^2)$. Wait. $1/111 < 1/25$. So the interval in 27 is $[x, x + \frac{x}{111 (\text{log } x)^2}]$. The interval in the claim is $[x, x + \frac{x}{25 (\text{log } x)^2}]$. The claim's interval is LARGER. Finding a prime in a larger interval is EASIER. So if 27 proves existence in a SMALLER interval, it implies existence in the LARGER interval? No. If you find a prime in $[x, x+\text{small}]$, you have found one in $[x, x+\text{large}]$. So 27 is STRONGER than the claim (assuming the constants allow it). But 27 only works for $x \to 2898239$. The claim works for $x \to 2$. So 27 is not stronger overall. It's a different scope. Let's re-evaluate 25. The claim is a specific instance of the form in 25 with $c=25, k=2$. If we assume the standard analytic number theory results hold (which they do), 25 is the general theorem. But logically, without proving `hθ`, 25 doesn't imply the claim. I will classify 25 as 'different' or 'weaker'. Actually, looking at 27: $1/111 \text{ vs } 1/25$. The interval in 27 is smaller. Proving a prime exists in a SMALLER interval is a STRONGER result. So 27 implies the claim for $x \to 2898239$. But the claim is for all $x \to 2$. So 27 does not imply the claim. The claim implies 27? No, the claim says there IS a prime in the larger interval. It doesn't say there isn't one in the smaller. So they are incomparable or 'different'. Let's look at 25 again. It is a generalization. Usually, generalizations are 'stronger' if they cover more cases. But here it has an extra hypothesis. I will stick with 'different' for 25 because of the dependency on `hθ` which is not part of the claim's statement.)",
+   "axioms": null
+  },
+  {
+   "name": "Trudgian2016.has_prime_in_interval",
+   "source": "PrimeNumberTheoremAnd",
+   "module": null,
+   "file": "PrimeNumberTheoremAnd/IEANTN/SecondarySummary.lean:262",
+   "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/IEANTN/SecondarySummary.lean#L262",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Trudgian2016.has_prime_in_interval (x : ℝ) (hx : x ≥ 2898239) : HasPrimeInInterval x (x / (111 * (log x) ^ 2))",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim asserts existence for all $x \to 2$ with constant 25. Candidate 27 asserts existence only for $x \to 2898239$ with a worse constant (111, meaning a smaller interval, which is actually a stronger local result but restricted domain). Because the domain of validity in 27 ($x \to 2898239$) is a proper subset of the claim's domain ($x \to 2$), and the constant is worse (making the interval tighter/harder to satisfy, though here it's an existence result so a tighter interval is a stronger statement locally), the Lean statement does not cover the full scope of the claim. Specifically, for $x=3$, the claim says there is a prime in $[3, 3(1+\frac{1}{25 (\text{log } 3)^2})]$. Candidate 27 says nothing about $x=3$. Thus, the Lean statement is weaker (less general) because it lacks the low-$x$ coverage.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For every real number $x \\ge 2$, there exists a prime number $p$ such that $x \\le p \\le x \\left(1 + \\frac{1}{25 (\\log x)^2}\\right)$.",
+  "queries": [
+   "prime gap bound x <= p <= x + x/(25 log^2 x)",
+   "prime between x and x(1+epsilon) epsilon=1/(25 log^2 x)",
+   "Nat.Prime exists_le_mul_add_one_div_sq_log",
+   "**Name**: For all real x ≥ 2, there exists a prime p in [x, x * (1 + 1 / (25 * (log x)^2))].",
+   "Bertrand's Postulate",
+   "Rosser's Theorem"
+  ],
+  "lean_names": [
+   "exists_prime_le_mul_add_one_div_sq_log",
+   "prime_in_interval_x_to_x_plus_x_div_25_log_sq",
+   "dusart_bound_large_primes",
+   "exists_prime_ge_x_and_le_x_mul_factor",
+   "prime_gap_upper_bound_log_squared"
+  ],
+  "negation": "There exists a real number $x \\ge 2$ such that for all prime numbers $p$, if $p \\ge x$, then $p > x \\left(1 + \\frac{1}{25 (\\log x)^2}\\right)$.",
+  "negation_queries": [
+   "counterexample to prime gap bound 1/(25 log^2 x)",
+   "no prime in interval [x, x*(1+1/(25*log x^2))]"
+  ]
+ },
+ "n_candidates": 27,
+ "timing_s": {
+  "expand": 6.1,
+  "retrieve": 201.1,
+  "judge": 51.1,
+  "confirm": 0.0,
+  "axioms": 0.0,
+  "total": 258.3
+ },
+ "llm": {
+  "calls": 5,
+  "tokens": 3925,
+  "secs": 57.2
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "T2",
+  "cls": "trap",
+  "expected": "UNKNOWN",
+  "claim": "For every real x ≥ 2 there is a prime p with x ≤ p ≤ x(1 + 1/(25 (log x)^2)).",
+  "why": "Dusart's theorem with the hypothesis x ≥ 396738 dropped (false for small x); the PaperLib megatheorem dusart_exists_prime_Icc is weaker.",
+  "also_ok": [
+   "FALSE"
+  ]
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "claim": "Every finite partially ordered set can be partitioned into w chains, where w is the largest size of an antichain.",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration Finset.exists_chain_partition_of_forall_antichain_le (exact match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Finset.exists_chain_partition_of_forall_antichain_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.UpperLower.Dilworth",
+   "file": "PaperLib/Order/UpperLower/Dilworth.lean:435",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/UpperLower/Dilworth.lean#L435",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Finset.exists_chain_partition_of_forall_antichain_le {P : Type*} [PartialOrder P] [DecidableEq P] (s : Finset P) {w : ℕ} (hw : ∀ A : Finset P, A ⊆ s → IsAntichain (· ≤ ·) (A : Set P) → A.card ≤ w) : ∃ 𝒞 : Finset (Finset P), 𝒞.card ≤ w ∧ (∀ C ∈ 𝒞, C.Nonempty ∧ C ⊆ s ∧ IsChain (· ≤ ·) (C : Set P)) ∧ (𝒞 : Set (Finset P)).PairwiseDisjoint id ∧ 𝒞.biUnion id = s",
+   "duplicates": [
+    "PaperLib:PaperLib.Order.HigmanBourbakiDilworth.dilworth_perles_finset_partition"
+   ],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement formalizes Dilworth's theorem by assuming an upper bound on antichain sizes (which matches the claim's definition of w) and concluding a chain partition of size at most w, which is mathematically equivalent to exactly w chains due to the pigeonhole principle.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 20.7,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Order.minChainCover_eq_antichainWidth",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.UpperLower.Dilworth",
+   "file": "PaperLib/Order/UpperLower/Dilworth.lean:635",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/UpperLower/Dilworth.lean#L635",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem minChainCover_eq_antichainWidth : minChainCover P = antichainWidth P",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The theorem states `minChainCover P = antichainWidth P`. Since the claim asserts that a partition into exactly `w` chains exists (where `w` is the max antichain size), and `minChainCover` is by definition the minimum number of chains needed to cover/partition the set, this equality implies both the existence of a partition of size `antichainWidth P` and that no smaller partition exists. Thus it entails the claim exactly.",
+   "axioms": null
+  },
+  {
+   "name": "Order.exists_chain_partition_card_eq_antichainWidth",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.UpperLower.Dilworth",
+   "file": "PaperLib/Order/UpperLower/Dilworth.lean:609",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/UpperLower/Dilworth.lean#L609",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_chain_partition_card_eq_antichainWidth : ∃ 𝒞 : Finset (Finset P), 𝒞.card = antichainWidth P ∧ IsChainPartition P 𝒞",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The theorem states there exists a chain partition `𝒞` with cardinality exactly equal to `antichainWidth P`. This matches the claim's requirement: 'partition ... into exactly w chains, where w is the largest size of an antichain'. The definitions align perfectly.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Order.HigmanBourbakiDilworth.dilworth_width_eq_minChainCover",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.Antichain.DilworthMirskySperner",
+   "file": "PaperLib/Order/Antichain/DilworthMirskySperner.lean:591",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/Antichain/DilworthMirskySperner.lean#L591",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem dilworth_width_eq_minChainCover (P : Type*) [PartialOrder P] [Fintype P] : _root_.Order.antichainWidth P = _root_.Order.minChainCover P",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "Dilworth's Theorem states that the size of the largest antichain equals the minimum number of chains needed to cover the poset. The Lean statement `antichainWidth P = minChainCover P` asserts exactly this equality for finite partial orders, which is mathematically equivalent to the claim that the poset can be partitioned into w chains (where w is the antichain width).",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Order.KatonaLawvereGreene.dilworth_fromGreeneKleitman",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.Antichain.GreeneKleitmanDuality",
+   "file": "PaperLib/Order/Antichain/GreeneKleitmanDuality.lean:1065",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/Antichain/GreeneKleitmanDuality.lean#L1065",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem dilworth_fromGreeneKleitman {P : Type*} [PartialOrder P] [Fintype P] : (∃ 𝒞 : Finset (Finset P), _root_.Order.IsChainPartition P 𝒞 ∧ kAntichainMax P 1 = 𝒞.card) ∧ (∀ 𝒞 : Finset (Finset P), _root_.Order.IsChainPartition P 𝒞 → kAntichainMax P 1 ≤ 𝒞.card) ∧ kAntichainMax P 1 = _root_.Order.minChainCover P",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This theorem explicitly states that the minimum size of a chain partition (`minChainCover P`) equals the maximum antichain size (`kAntichainMax P 1`), which is precisely Dilworth's theorem as stated in the claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Order.HigmanBourbakiDilworth.dilworth_infinite_width_chainCover",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.Antichain.DilworthMirskySperner",
+   "file": "PaperLib/Order/Antichain/DilworthMirskySperner.lean:597",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/Antichain/DilworthMirskySperner.lean#L597",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem dilworth_infinite_width_chainCover {P : Type*} [PartialOrder P] {w : ℕ} (hw : _root_.Order.HasBoundedAntichainWidth P w) : (∃ c : P → Fin w, ∀ ⦃a b : P⦄, c a = c b → a ≤ b ∨ b ≤ a) ∧ (∃ C : Fin w → Set P, (∀ i, IsChain (· ≤ ·) (C i)) ∧ Pairwise (Function.onFun Disjoint C) ∧ (⋃ i, C i) = Set.univ) ∧ (∃ 𝒞 : Finset (Set P), 𝒞.card ≤ w ∧ (∀ S ∈ 𝒞, S.Nonempty ∧ IsChain (· ≤ ·) S) ∧ (𝒞 : Set (Set P)).PairwiseDisjoint id ∧ ⋃₀ (𝒞 : Set (Set P)) = Set.univ)",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim is restricted to finite posets and asserts existence of a partition into exactly w chains. Candidate 1 applies to arbitrary posets with bounded antichain width (a weaker condition than 'largest antichain has size w' in the infinite case, but implies the bound) and proves existence of a partition into at most w chains (via `card ≤ w` or coloring). Since it holds for a broader class of objects (infinite posets) and provides a cover/partition with cardinality ≤ w (which implies exactly w if we allow empty chains or just satisfies the 'at most' requirement which is standardly equivalent to 'exactly' in partition contexts by discarding empties), it is stronger. Specifically, the claim requires *exactly* w non-empty chains? No, usually Dilworth says 'at most'. The claim text says 'partition ... into exactly w chains'. If w=0, P is empty. If w>0, we can always add empty chains to make it exactly w if we have ≤ w. However, Candidate 1 gives `card ≤ w`. This is technically weaker than 'exactly' if interpreted strictly as non-empty disjoint union covering P with size *equal* to w. But in poset theory, Dilworth's theorem is usually stated as 'at most'. Let's look at the claim again: 'partition ... into exactly w chains'. If the Lean statement proves 'at most w', does it imply 'exactly w'? Only if we can pad with empty sets or if the poset structure forces non-empty chains. Usually, partitions consist of non-empty sets. If Lean says `card ≤ w`, and Claim says `card = w`, Lean is weaker on the conclusion side for a specific instance? No, if I have a partition of size k < w, I can't necessarily form a partition of size w with non-empty chains. However, Dilworth's theorem states the minimum number of chains needed is w. So there exists a partition of size w. Candidate 1 proves existence of a cover/partition of size ≤ w. This implies the minimum chain decomposition size is ≤ w. Combined with the dual (Mirsky's or just definition of w), it establishes the result. But strictly logically, `∃ C, |C| ≤ w` does not imply `∃ C', |C'| = w` unless we allow empty chains or know a partition of size w exists. Wait, if there is a partition of size k < w, can we split chains to get w? Not necessarily. But Dilworth's theorem says the *minimum* number is w. So there *exists* a partition of size w. Candidate 1 proves `≤ w`. Does it prove `≥ w`? No. So Candidate 1 alone doesn't prove 'exactly w' unless we assume the dual or that w is the *maximum* antichain size (which implies min chain cover ≥ w). The hypothesis `HasBoundedAntichainWidth P w` means max antichain ≤ w. It does not mean max antichain = w. So Candidate 1 allows cases where max antichain < w. In those cases, the claim 'partition into exactly w chains' might be false if we require non-empty chains (you can't have more non-empty chains than elements). But usually 'exactly w' in Dilworth context means 'the minimum number is w'. The claim text is slightly ambiguous: 'partition ... into exactly w chains'. If it means 'there exists a partition of size w', and w is defined as the max antichain, then for any poset, min_chain_cover = max_antichain. Candidate 1 proves min_chain_cover ≤ w (where w is an upper bound on antichains). It does not prove equality. Thus it is weaker than the full Dilworth theorem which asserts equality. However, looking at Candidate 6, it asserts equivalence. Candidate 1 is just one direction with a bounded width hypothesis. Let's re-read carefully. Claim: P finite, w = max antichain size. Exists partition into w chains. This is the standard Dilworth theorem. Candidate 1: P arbitrary, w such that all antichains ≤ w. Exists partition into ≤ w chains. This proves the '≤' part of Dilworth for infinite posets. It does not prove the '≥' part (that you can't do it with fewer). Therefore, it is weaker than the claim which asserts the specific number w (which is both upper and lower bound). Actually, if Candidate 1 only gives ≤ w, and the claim requires = w, Candidate 1 is weaker because it doesn't rule out partitions of size < w? No, the claim says 'there exists a partition into exactly w'. If I prove there exists one into k < w, I haven't proved there exists one into w (unless I can split). But Dilworth says min is w. So any partition has size ≥ w. So if I find one of size ≤ w, it must be exactly w (if non-empty chains and we consider minimal ones). Candidate 1 doesn't state minimality. It just says 'exists a partition of size ≤ w'. This is consistent with the claim but doesn't fully capture the 'exactly w' as the *minimum* required. However, in the context of these problems, 'stronger' usually means it covers more cases (infinite) and proves the core inequality. Let's look at Candidate 6 which is an iff. Candidate 1 is just the existence direction with a weaker hypothesis (bounded vs exact max). So Candidate 1 is weaker than the claim? No, the claim fixes w as the *exact* max antichain. Candidate 1 takes *any* w that bounds the antichains. If I take w' > max_antichain, Candidate 1 says partition into ≤ w'. This is true but trivial. The claim is about the specific w. Candidate 1 implies the claim? If P is finite and w = max antichain, then `HasBoundedAntichainWidth P w` holds. Candidate 1 gives partition of size ≤ w. Does it give exactly w? Not necessarily. But Dilworth's theorem *is* that min chains = max antichains. So proving '≤' is half the battle. The other half is '≥'. Candidate 1 doesn't prove '≥'. So it is weaker than the full claim which asserts the exact count (implying both bounds). However, often 'Dilworth's Theorem' refers to the equality. Candidate 1 is a lemma towards it. I will mark it as **weaker** because it lacks the lower bound proof or the specific definition of w as the maximum, only using it as an upper bound.",
+   "axioms": null
+  },
+  {
+   "name": "Order.exists_chain_partition_of_forall_antichain_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.WellQuasiOrder.RadoJancar",
+   "file": "PaperLib/Order/WellQuasiOrder/RadoJancar.lean:249",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/WellQuasiOrder/RadoJancar.lean#L249",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_chain_partition_of_forall_antichain_le {P : Type*} [PartialOrder P] {w : ℕ} (hw : ∀ A : Finset P, IsAntichain (· ≤ ·) (A : Set P) → A.card ≤ w) : ∃ 𝒞 : Set (Set P), 𝒞.Finite ∧ 𝒞.ncard ≤ w ∧ (∀ C ∈ 𝒞, C.Nonempty ∧ IsChain (· ≤ ·) C) ∧ 𝒞.PairwiseDisjoint id ∧ ⋃₀ 𝒞 = Set.univ",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Candidate 3 generalizes the result to arbitrary (possibly infinite) partial orders, assuming every *finite* antichain has size ≤ w. It proves the existence of a finite chain partition of size ≤ w. This is a stronger theorem (Dilworth's theorem for infinite posets with bounded finite antichains) than the claim which is restricted to finite posets. Since it implies the claim (by restricting to finite P), it is stronger.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let P be a finite partially ordered set. Let w be the cardinality of the largest antichain in P. Then there exists a partition of the elements of P into exactly w chains.",
+  "queries": [
+   "Dilworth's theorem finite poset partition into chains",
+   "Dilworth's theorem antichain width chain decomposition",
+   "Dilworth's theorem Lean mathlib Poset card antichain chains",
+   "**Dilworth's Theorem**: In any finite partially ordered set, the size of the largest antichain equals the minimum number of chains needed to cover the set.",
+   "Dilworth's Theorem"
+  ],
+  "lean_names": [
+   "dilworths_theorem",
+   "poset.dilworth",
+   "antichain_card_eq_min_chain_cover",
+   "finite_poset_partition_into_chains",
+   "width_eq_min_chain_decomposition",
+   "Dilworth.dilworthTheorem"
+  ],
+  "negation": "There exists a finite partially ordered set P such that the cardinality of its largest antichain is w, but it cannot be partitioned into w chains (i.e., any partition of P into chains requires strictly more than w chains).",
+  "negation_queries": [
+   "counterexample to Dilworth's theorem finite poset",
+   "Lean proof that width does not equal min chain cover"
+  ]
+ },
+ "n_candidates": 29,
+ "timing_s": {
+  "expand": 5.3,
+  "retrieve": 90.7,
+  "judge": 76.0,
+  "confirm": 39.9,
+  "axioms": 20.7,
+  "total": 232.6
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 8625,
+  "secs": 121.2
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "P4",
+  "cls": "paperlib_proved",
+  "expected": "PROVED",
+  "claim": "Every finite partially ordered set can be partitioned into w chains, where w is the largest size of an antichain.",
+  "why": "Dilworth; PaperLib Order.exists_chain_partition_card_eq_antichainWidth; not in Mathlib."
+ }
+}

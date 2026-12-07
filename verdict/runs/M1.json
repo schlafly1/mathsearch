@@ -1,0 +1,172 @@
+{
+ "claim": "Lagrange's four-square theorem: every natural number is a sum of four squares of integers.",
+ "verdict": "PROVED",
+ "why": "Mathlib declaration Nat.sum_four_squares (exact match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Nat.sum_four_squares",
+   "source": "Mathlib",
+   "module": "Mathlib.NumberTheory.SumFourSquares",
+   "file": "NumberTheory/SumFourSquares.lean:202",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/SumFourSquares.lean#L202",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Nat.sum_four_squares (n : ℕ) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The restriction of the variables to natural numbers is mathematically equivalent to allowing integers because squares are non-negative and (-x)^2 = x^2.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 2.2,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "PaperLib.Nat.isPolygonalUniversal_four_four",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Additive.PolygonalNumber.Universal",
+   "file": "PaperLib/NumberTheory/Additive/PolygonalNumber/Universal.lean:243",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Additive/PolygonalNumber/Universal.lean#L243",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem isPolygonalUniversal_four_four : IsPolygonalUniversal 4 (1 : Fin 4 → ℕ)",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The theorem `isPolygonalUniversal_four_four` states that four unweighted generalized 4-gonal numbers are universal. Generalized 4-gonal numbers are exactly the squares of integers (since $P_4(k) = k^2$). 'Universal' means every natural number can be represented as a sum of four such numbers. This is mathematically equivalent to Lagrange's four-square theorem.",
+   "axioms": null
+  },
+  {
+   "name": "Optimization.SumOfSquares.rat_exists_sum_four_squares_of_nonneg",
+   "source": "PaperLib",
+   "module": "PaperLib.Optimization.SumOfSquares.RationalGram",
+   "file": "PaperLib/Optimization/SumOfSquares/RationalGram.lean:733",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Optimization/SumOfSquares/RationalGram.lean#L733",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem rat_exists_sum_four_squares_of_nonneg {q : ℚ} (hq : 0 ≤ q) : ∃ a b c d : ℚ, q = a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem asserts the result for non-negative rational numbers ($q \to a^2+b^2+c^2+d^2$ with $a,b,c,d \notin \text{Int}$). Since every natural number is a non-negative rational, this implies Lagrange's theorem. It is strictly stronger because it covers a larger domain (rationals) and allows rational squares.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.isSumNonzeroSquares_four_of_not_isDubouisFourExceptional",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.NonzeroSquares.FourSquares",
+   "file": "PaperLib/NumberTheory/NonzeroSquares/FourSquares.lean:906",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/NonzeroSquares/FourSquares.lean#L906",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem isSumNonzeroSquares_four_of_not_isDubouisFourExceptional {n : ℕ} (hn_pos : 0 < n) (hn_not : ¬ n.isDubouisFourExceptional) : n.IsSumNonzeroSquares 4",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim applies to all natural numbers (including 0), whereas this theorem requires `n > 0` and excludes a specific exceptional set (`isDubouisFourExceptional`). Additionally, it asserts the squares are nonzero, which is a stronger condition on the representation but restricts the domain of applicability compared to the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.Prime.sum_four_squares",
+   "source": "Mathlib",
+   "module": "Mathlib.NumberTheory.SumFourSquares",
+   "file": "NumberTheory/SumFourSquares.lean:116",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/SumFourSquares.lean#L116",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Nat.Prime.sum_four_squares {p : ℕ} (hp : p.Prime) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = p",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only covers the special case where `n` is a prime number. The claim requires the property to hold for all natural numbers.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.isSumNonzeroSquares_four_iff_not_isDubouisFourExceptional",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.NonzeroSquares.FourSquares",
+   "file": "PaperLib/NumberTheory/NonzeroSquares/FourSquares.lean:928",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/NonzeroSquares/FourSquares.lean#L928",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem isSumNonzeroSquares_four_iff_not_isDubouisFourExceptional {n : ℕ} (hn : 0 < n) : n.IsSumNonzeroSquares 4 ↔ ¬ n.isDubouisFourExceptional",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Like candidate 1, this theorem is restricted to positive natural numbers (`n > 0`) and involves a specific exceptional set for *nonzero* squares. It does not cover `n=0` nor the general case of allowing zero squares.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.isSumNonzeroSquares_four_four_pow_mul_of_odd",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.NonzeroSquares.FourSquares",
+   "file": "PaperLib/NumberTheory/NonzeroSquares/FourSquares.lean:279",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/NonzeroSquares/FourSquares.lean#L279",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem isSumNonzeroSquares_four_four_pow_mul_of_odd {m r : ℕ} (hm : Odd m) (hr : 1 ≤ r) : (4 ^ r * m).IsSumNonzeroSquares 4",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only applies to numbers of the form $4^r \times m$ where $m$ is odd. While every natural number can be written in this form (by factoring out powers of 4), the constraint that the squares must be *nonzero* makes it a specific case or variant. More importantly, standard Lagrange's theorem allows zero squares (e.g., $1 = 1^2 + 0^2 + 0^2 + 0^2$). If 'sum of four nonzero squares' implies strictly positive integers, this is not equivalent to the general claim which allows zeros. Even if interpreted loosely, it restricts the representation type.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For every natural number $n$, there exist integers $a, b, c, d$ such that $n = a^2 + b^2 + c^2 + d^2$.",
+  "queries": [
+   "Lagrange's four-square theorem every natural number is sum of four squares",
+   "sum of four squares natural number representation",
+   "Nat.sqSum4 Nat.exists_four_squares Int.sum_sq",
+   "**Name**: Lagrange's four-square theorem **Statement**: Every natural number can be expressed as the sum of four integer squares.",
+   "Lagrange's four-square theorem",
+   "Bachet's conjecture"
+  ],
+  "lean_names": [
+   "nat_sum_four_squares",
+   "lagrange_four_square_theorem",
+   "exists_four_squares",
+   "Nat.exists_sq_add_sq_add_sq_add_sq",
+   "sum_four_squares",
+   "int_sum_four_squares"
+  ],
+  "negation": "There exists a natural number $n$ such that for all integers $a, b, c, d$, $n \\neq a^2 + b^2 + c^2 + d^2$.",
+  "negation_queries": [
+   "counterexample to sum of four squares",
+   "Nat.not_sum_four_squares exists_nat_not_sum_four_squares"
+  ]
+ },
+ "n_candidates": 24,
+ "timing_s": {
+  "expand": 4.8,
+  "retrieve": 57.2,
+  "judge": 35.5,
+  "confirm": 20.3,
+  "axioms": 2.2,
+  "total": 120.0
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 4163,
+  "secs": 60.6
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "M1",
+  "cls": "mathlib",
+  "expected": "PROVED",
+  "claim": "Lagrange's four-square theorem: every natural number is a sum of four squares of integers.",
+  "why": "Mathlib Nat.sum_four_squares."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "claim": "Wilson's theorem: for every prime p, (p−1)! ≡ −1 (mod p).",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration PaperLib.FactorialRatio.factorial_mul_div_zmod_eq_one (stronger match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "PaperLib.FactorialRatio.factorial_mul_div_zmod_eq_one",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Transcendental.Hypergeometric.FactorialRatio",
+   "file": "PaperLib/NumberTheory/Transcendental/Hypergeometric/FactorialRatio.lean:207",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Transcendental/Hypergeometric/FactorialRatio.lean#L207",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem factorial_mul_div_zmod_eq_one {p : ℕ} (hp : p.Prime) (m : ℕ) : (((m * p)! : ℤ) / ((m ! : ℤ) * (-(p : ℤ)) ^ m) : ZMod p) = 1",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The Lean statement holds for all natural numbers m, and specializing to m=1 directly yields Wilson's theorem, making it a strict generalization.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 8.6,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Section15Sheet7Solutions.wilson_theorem",
+   "source": "formalising-mathematics-2024",
+   "module": null,
+   "file": "FormalisingMathematics2024/Solutions/Section15numberTheory/Sheet8.lean:23",
+   "url": "https://github.com/ImperialCollegeLondon/formalising-mathematics-2024/blob/c4cfdc64d59c12e07e0c88d702bfe654d518c0bd/FormalisingMathematics2024/Solutions/Section15numberTheory/Sheet8.lean#L23",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Section15Sheet7Solutions.wilson_theorem {p n : ℕ} (hp : Nat.Prime p) (hn : p = 4 * n + 1) : ∏ j : ℕ in Finset.Icc 1 (4 * n), (j : ZMod p) = -1",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The Lean statement restricts the theorem to primes of the form $4n+1$ (i.e., $p \neq 2$ and $p \not\to 3 \text{ mod } 4$), whereas Wilson's theorem holds for all primes. It is a special case, not the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.coprimeFactorial_odd_prime_pow_mul_modEq",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Padics.CoprimeFactorial",
+   "file": "PaperLib/NumberTheory/Padics/CoprimeFactorial.lean:581",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Padics/CoprimeFactorial.lean#L581",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem coprimeFactorial_odd_prime_pow_mul_modEq {p α : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hα : 1 ≤ α) (k : ℕ) : (coprimeFactorial p (p ^ α * k) : ℤ) ≡ (-1 : ℤ) ^ k [ZMOD (p ^ α : ℤ)]",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This is a generalization involving coprime factorials and odd prime powers. While Wilson's theorem can be derived as a specific instance (setting $\beta=1, k=1$ in the appropriate context or taking limits), this statement itself is about a different function (`coprimeFactorial`) and excludes $p=2$. It does not directly assert the standard Wilson's theorem for all primes without further instantiation.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.coprimeFactorial_primePow_zmod",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Padics.CoprimeFactorial",
+   "file": "PaperLib/NumberTheory/Padics/CoprimeFactorial.lean:522",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Padics/CoprimeFactorial.lean#L522",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem coprimeFactorial_primePow_zmod {p α : ℕ} (hp : p.Prime) (hα : 1 ≤ α) : (coprimeFactorial p (p ^ α) : ZMod (p ^ α)) = if p = 2 ∧ 3 ≤ α then 1 else -1",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This is Gauss's generalization of Wilson's theorem for prime powers. While it implies Wilson's theorem when m=1 (since p^1 = p), the Lean statement has an extra hypothesis `1 ≤ α` and deals with ZMod(p^α) rather than ZMod(p). It is a more general result, but strictly speaking, as a standalone statement about ZMod(p^alpha), it is not 'exact' to the claim about ZMod(p) without instantiation. However, usually 'weaker' means the Lean statement is less general or has more constraints. Here, the Lean statement is actually stronger/more general in scope (prime powers vs primes). But looking at the specific mapping: The claim is about p. The Lean theorem is about p^alpha. If we set alpha=1, it matches. Is it 'exact'? No, because the variables and modulus are different. Is it 'stronger'? It implies the claim for m=1. But the prompt asks for relation of the *Lean statement* to the *Claim*. The Lean statement is a generalization. Usually, a generalization is considered 'stronger' in logical power if it covers the case, but here the domains are different. Let's look at candidate 12 which is the product formulation. Candidate 10 is about `coprimeFactorial`. This is not exactly `(p-1)!`. It is the product of numbers coprime to p less than p^alpha. For alpha=1, this is (p-1)!. So it implies Wilson's theorem. Is it 'exact'? No, because it asserts a property for all alpha >= 1. The claim only asserts it for alpha=1. Therefore, the Lean statement contains more information. But does it match the *content*? No. It is a different statement (generalized). I will classify as 'different' or 'stronger'. Let's look at standard definitions. If A implies B, A is stronger. Here, Gauss's theorem implies Wilson's. So it is stronger. However, often in these tasks, if the object is different (prime power vs prime), it might be 'different'. But let's look at candidate 12. Candidate 12 is the product of units. For p^alpha, the group of units is not just {1..p-1}. So 10 and 12 are distinct generalizations. I will stick with 'different' because the subject matter (prime powers) is distinct from the claim (primes), even if it generalizes it. Wait, looking at candidate 12: `prod_univ_units_prime_pow`. For m=1, ZMod(p)^x has size p-1. The product is -1. This matches Wilson's theorem exactly for m=1. But the theorem holds for all m. So it is a generalization. I will mark it as 'different' because the primary object of study (prime powers) differs from the claim (primes). Actually, let's re-read the instructions. ",
+   "axioms": null
+  },
+  {
+   "name": "Finset.ExtremalSetToolkit.frankl_wilson_modular_nonuniform_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.ExtremalToolkit.FisherRayChaudhuriWilson",
+   "file": "PaperLib/Combinatorics/SetFamily/ExtremalToolkit/FisherRayChaudhuriWilson.lean:187",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/ExtremalToolkit/FisherRayChaudhuriWilson.lean#L187",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem frankl_wilson_modular_nonuniform_le {α : Type*} [Fintype α] [DecidableEq α] {p : ℕ} [Fact p.Prime] {L : Finset (ZMod p)} {ℱ : Finset (Finset α)} (hℱ : IsModLIntersecting p L ℱ) (hdiag : ∀ A ∈ ℱ, (#A : ZMod p) ∉ L) : #ℱ ≤ ∑ i ∈ Finset.range (#L + 1), (Fintype.card α).choose i",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This is the Frankl-Wilson theorem concerning intersecting families of sets, which is a different mathematical result from Wilson's theorem about factorials.",
+   "axioms": null
+  },
+  {
+   "name": "target_theorem_0",
+   "source": "alphaproof-nexus-results",
+   "module": null,
+   "file": "APNOutputs/OEIS/oeis_282779_conjecture_0.lean:141",
+   "url": "https://github.com/google-deepmind/alphaproof-nexus-results/blob/0647711a71183c1ea492ad60860776617ce1ea88/APNOutputs/OEIS/oeis_282779_conjecture_0.lean#L141",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem target_theorem_0 (p n : ℕ) (hp : Nat.Prime p) (hn : n > 0) : period_of_power_mod p n = if p ^ 2 ∣ n then n / p else n",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem concerns the period of powers modulo $p$, not the value of $(p-1)!$.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.ExtremalSetToolkit.frankl_wilson_modular_uniform_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.ExtremalToolkit.FisherRayChaudhuriWilson",
+   "file": "PaperLib/Combinatorics/SetFamily/ExtremalToolkit/FisherRayChaudhuriWilson.lean:945",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/ExtremalToolkit/FisherRayChaudhuriWilson.lean#L945",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem frankl_wilson_modular_uniform_le {α : Type*} [Fintype α] [DecidableEq α] {p k : ℕ} [Fact p.Prime] {L : Finset (ZMod p)} {ℱ : Finset (Finset α)} (hsz : (ℱ : Set (Finset α)).Sized k) (hℱ : IsModLIntersecting p L ℱ) (hkL : (k : ZMod p) ∉ L) (hLk : #L ≤ k) : #ℱ ≤ (Fintype.card α).choose #L",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This is another variant of the Frankl-Wilson theorem regarding uniform families of sets, unrelated to Wilson's factorial theorem.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For every prime number $p$, the factorial of $p-1$ is congruent to $-1$ modulo $p$. That is, $(p-1)! + 1$ is divisible by $p$.",
+  "queries": [
+   "Wilson's theorem prime factorial congruence",
+   "factorial mod p prime -1",
+   "Nat.factorial Nat.Prime ZMod.neg_one",
+   "**Name**: Wilson's theorem states that for any prime p, (p-1)! is congruent to -1 modulo p.",
+   "Wilson's theorem"
+  ],
+  "lean_names": [
+   "wilsons_theorem",
+   "factorial_mod_prime",
+   "Nat.factorial_mod_prime",
+   "ZMod.factorial_prime",
+   "prime_factorial_congr",
+   "Wilson.thm"
+  ],
+  "negation": "There exists a prime number $p$ such that $(p-1)!$ is not congruent to $-1$ modulo $p$. Equivalently, $(p-1)! + 1$ is not divisible by $p$.",
+  "negation_queries": [
+   "counterexample to Wilson's theorem",
+   "prime p where (p-1)! mod p != -1"
+  ]
+ },
+ "n_candidates": 29,
+ "timing_s": {
+  "expand": 4.5,
+  "retrieve": 87.1,
+  "judge": 45.0,
+  "confirm": 65.5,
+  "axioms": 8.6,
+  "total": 210.7
+ },
+ "llm": {
+  "calls": 8,
+  "tokens": 7959,
+  "secs": 115.0
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "M4",
+  "cls": "mathlib",
+  "expected": "PROVED",
+  "claim": "Wilson's theorem: for every prime p, (p−1)! ≡ −1 (mod p).",
+  "why": "Mathlib ZMod.wilsons_lemma (and Nat.prime_iff_fac_equiv_neg_one)."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "claim": "For n > 2k ≥ 2, an intersecting family of k-subsets of an n-set has exactly C(n−1,k−1) members if and only if it consists of all k-subsets containing some fixed element.",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration Finset.erdosKoRado_star_unique_univ (exact match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Finset.erdosKoRado_star_unique_univ",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.UnequalCrossIntersecting",
+   "file": "PaperLib/Combinatorics/SetFamily/UnequalCrossIntersecting.lean:537",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/UnequalCrossIntersecting.lean#L537",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem erdosKoRado_star_unique_univ {X : Type*} [Fintype X] [DecidableEq X] {k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < Fintype.card X) {ℱ : Finset (Finset X)} (hℱ : (ℱ : Set (Finset X)).Sized k) (hint : (ℱ : Set (Finset X)).Intersecting) : #ℱ = (Fintype.card X - 1).choose (k - 1) ↔ ∃ x : X, ℱ = starFamily x k",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean theorem's hypotheses (finite type X, 1 ≤ k, 2k < |X|, F is a family of k-subsets, F is intersecting) and its biconditional conclusion precisely match the mathematical claim's conditions and equivalence.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 3.3,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Finset.erdosKoRado_star_unique",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.UnequalCrossIntersecting",
+   "file": "PaperLib/Combinatorics/SetFamily/UnequalCrossIntersecting.lean:512",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/UnequalCrossIntersecting.lean#L512",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem erdosKoRado_star_unique {n k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < n) {ℱ : Finset (Finset (Fin n))} (hℱ : (ℱ : Set (Finset (Fin n))).Sized k) (hint : (ℱ : Set (Finset (Fin n))).Intersecting) : #ℱ = (n - 1).choose (k - 1) ↔ ∃ x : Fin n, ℱ = starFamily x k",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This theorem is identical to candidate [2] but specialized to the type `Fin n`. Since any finite set of cardinality n is isomorphic to `Fin n`, this captures the exact mathematical content of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.ExtremalSetToolkit.erdos_ko_rado_card_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.ExtremalToolkit.SunflowerErdosKoRadoBollobas",
+   "file": "PaperLib/Combinatorics/SetFamily/ExtremalToolkit/SunflowerErdosKoRadoBollobas.lean:759",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/ExtremalToolkit/SunflowerErdosKoRadoBollobas.lean#L759",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem erdos_ko_rado_card_le {α : Type*} [Fintype α] [DecidableEq α] {k : ℕ} {ℱ : Finset (Finset α)} (hsz : (ℱ : Set (Finset α)).Sized k) (hint : (ℱ : Set (Finset α)).Intersecting) (h2k : 2 * k ≤ Fintype.card α) : #ℱ ≤ (Fintype.card α - 1).choose (k - 1)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only provides the upper bound (#ℱ ≤ ...) for the case 2k ≤ n. The claim requires an 'if and only if' characterization of the equality case (uniqueness of the star) and specifies the strict inequality n > 2k. It does not assert the structural characterization.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.ExtremalSetToolkit.erdos_ko_rado_star_attains",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.ExtremalToolkit.SunflowerErdosKoRadoBollobas",
+   "file": "PaperLib/Combinatorics/SetFamily/ExtremalToolkit/SunflowerErdosKoRadoBollobas.lean:789",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/ExtremalToolkit/SunflowerErdosKoRadoBollobas.lean#L789",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem erdos_ko_rado_star_attains {α : Type*} [Fintype α] [DecidableEq α] {k : ℕ} (hk : 1 ≤ k) (x₀ : α) : let 𝒮",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only proves that stars *attain* the bound (existence/direction =>). It does not prove the converse (that any family attaining the bound *must be* a star), which is the core 'if and only if' part of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.erdos_ko_rado",
+   "source": "Mathlib",
+   "module": "Mathlib.Combinatorics.SetFamily.KruskalKatona",
+   "file": "Combinatorics/SetFamily/KruskalKatona.lean:346",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/SetFamily/KruskalKatona.lean#L346",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Finset.erdos_ko_rado {𝒜 : Finset (Finset (Fin n))} {r : ℕ} (h𝒜 : (𝒜 : Set (Finset (Fin n))).Intersecting) (h₂ : (𝒜 : Set (Finset (Fin n))).Sized r) (h₃ : r ≤ n / 2) : #𝒜 ≤ (n - 1).choose (r - 1)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only provides the upper bound (#𝒜 ≤ ...) for the case r ≤ n/2 (which includes the boundary case 2r=n where the bound is different or requires care, but more importantly it lacks the uniqueness/equality characterization). It does not state the iff condition.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Order.Antichain.KruskalKatonaKleitman.erdosKoRado_intersectingAntichain",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.Antichain.KruskalKatonaKleitman.ShadowDownsetCorrelation",
+   "file": "PaperLib/Order/Antichain/KruskalKatonaKleitman/ShadowDownsetCorrelation.lean:717",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/Antichain/KruskalKatonaKleitman/ShadowDownsetCorrelation.lean#L717",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem erdosKoRado_intersectingAntichain {α : Type*} [Fintype α] [DecidableEq α] {r : ℕ} {𝒜 : Finset (Finset α)} (hInt : (𝒜 : Set (Finset α)).Intersecting) (h𝒜 : (𝒜 : Set (Finset α)).Sized r) (hr : 2 * r ≤ Fintype.card α) : #𝒜 ≤ (Fintype.card α - 1).choose (r - 1)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Like candidates [1] and [5], this theorem only provides the upper bound for intersecting families. It does not assert the uniqueness of the extremal family (the 'if and only if' part regarding being a star).",
+   "axioms": null
+  },
+  {
+   "name": "Optimization.LovaszSpernerOrnstein.katona_erdosKoRado_card_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Order.Antichain.SpernerLYMKleitman.SpernerSymmetricChains",
+   "file": "PaperLib/Order/Antichain/SpernerLYMKleitman/SpernerSymmetricChains.lean:1285",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Order/Antichain/SpernerLYMKleitman/SpernerSymmetricChains.lean#L1285",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem katona_erdosKoRado_card_le {n k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k ≤ n) {F : Finset (Finset (Fin n))} (hF : (F : Set (Finset (Fin n))).Intersecting) (hunif : ∀ A ∈ F, A.card = k) : F.card ≤ (n - 1).choose (k - 1)",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem provides the upper bound `F.card ≤ (n - 1).choose (k - 1)` for intersecting families. The claim is an 'if and only if' characterization of the equality case (stability). The Lean statement does not assert that equality implies the family is a star, nor does it assert the converse explicitly as part of the theorem statement (though it might be implied by context, strictly speaking, it only gives one direction of the equivalence regarding the structure).",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let $n$ and $k$ be natural numbers such that $n > 2k \\geq 2$. Let $\\mathcal{F}$ be a family of $k$-element subsets of an $n$-element set. If $\\mathcal{F}$ is intersecting (i.e., for all $A, B \\in \\mathcal{F}$, $A \\cap B \\neq \\emptyset$), then the cardinality of $\\mathcal{F}$ is equal to $\\binom{n-1}{k-1}$ if and only if there exists an element $x$ in the underlying set such that every set in $\\mathcal{F}$ contains $x$.",
+  "queries": [
+   "Erdos-Ko-Rado theorem intersecting family maximum size",
+   "intersecting family k-subsets Erdos Ko Rado bound",
+   "IntersectingFamily card choose erdos_ko_rado",
+   "**ErdosKoRado**: if n > 2k, an intersecting family of k-subsets has size at most binom(n-1,k-1), with equality iff it is a star.",
+   "Erdős–Ko–Rado theorem"
+  ],
+  "lean_names": [
+   "erdos_ko_rado",
+   "erdos_ko_rado_card_le",
+   "intersecting_family_max_card",
+   "star_family_is_intersecting",
+   "erdos_ko_rado_iff_star",
+   "maximal_intersecting_family"
+  ],
+  "negation": "There exist natural numbers $n, k$ with $n > 2k \\geq 2$ and an intersecting family $\\mathcal{F}$ of $k$-subsets of an $n$-set such that $|\\mathcal{F}| = \\binom{n-1}{k-1}$ but $\\mathcal{F}$ is not a star (i.e., there is no element contained in all sets of $\\mathcal{F}$).",
+  "negation_queries": [
+   "counterexample Erdos-Ko-Rado equality non-star",
+   "intersecting family size binom(n-1,k-1) not star Lean"
+  ]
+ },
+ "n_candidates": 27,
+ "timing_s": {
+  "expand": 8.0,
+  "retrieve": 19.7,
+  "judge": 45.7,
+  "confirm": 40.6,
+  "axioms": 3.3,
+  "total": 117.3
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 5514,
+  "secs": 94.3
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "P2",
+  "cls": "paperlib_proved",
+  "expected": "PROVED",
+  "claim": "For n > 2k ≥ 2, an intersecting family of k-subsets of an n-set has exactly C(n−1,k−1) members if and only if it consists of all k-subsets containing some fixed element.",
+  "why": "EKR uniqueness of the extremal family; PaperLib Finset.erdosKoRado_star_unique; Mathlib has only the bound."
+ }
+}

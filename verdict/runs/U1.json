@@ -1,0 +1,190 @@
+{
+ "claim": "Every Kakeya set in R^3 (a compact set containing a unit line segment in every direction) has Hausdorff dimension 3 (Wang–Zahl, 2025).",
+ "verdict": "UNKNOWN",
+ "why": "closest formal statements are stated but not proved (sorry) or could not be checked: Kakeya.kakeya_3d, Kakeya.kakeya_set_conjecture",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Kakeya.kakeya_3d",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/Kakeya.lean:83",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/Kakeya.lean#L83",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Kakeya.kakeya_3d : KakeyaSetConjectureDim 3",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The proposition KakeyaSetConjectureDim 3 directly asserts that the Hausdorff dimension of every Kakeya set in R^3 is 3, matching the claim exactly.",
+   "axioms": {
+    "status": "sorry",
+    "axioms": [],
+    "megatheorems": [],
+    "other": [
+     "sorryAx (own proof)"
+    ],
+    "checked": "not built here; source scan: proof is sorry"
+   }
+  },
+  {
+   "name": "Kakeya.kakeya_set_conjecture",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/Kakeya.lean:62",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/Kakeya.lean#L62",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Kakeya.kakeya_set_conjecture (n : ℕ) (hn : n > 0) : KakeyaSetConjectureDim n",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The Lean statement asserts the result for all positive dimensions n, which directly implies the specific case n=3 stated in the claim.",
+   "axioms": {
+    "status": "sorry",
+    "axioms": [],
+    "megatheorems": [],
+    "other": [
+     "sorryAx (own proof)"
+    ],
+    "checked": "not built here; source scan: proof is sorry"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "MeasureTheory.kakeyaVolumeConjectureAt_of_hasConvexWolffKakeyaAt",
+   "source": "PaperLib",
+   "module": "PaperLib.Analysis.Kakeya.DirSeparation",
+   "file": "PaperLib/Analysis/Kakeya/DirSeparation.lean:485",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/Kakeya/DirSeparation.lean#L485",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem kakeyaVolumeConjectureAt_of_hasConvexWolffKakeyaAt {n : ℕ} (h : HasConvexWolffKakeyaAt n) : KakeyaVolumeConjectureAt n",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "medium",
+   "reason": "This theorem provides a conditional result (`HasConvexWolffKakeyaAt n` implies the conjecture). The claim asserts the conjecture unconditionally for R^3. Thus, the Lean statement is weaker because it requires an extra hypothesis not present in the claim.",
+   "axioms": null
+  },
+  {
+   "name": "MeasureTheory.kakeyaVolumeConjectureAt_two",
+   "source": "PaperLib",
+   "module": "PaperLib.Analysis.Kakeya.PlanarL2",
+   "file": "PaperLib/Analysis/Kakeya/PlanarL2.lean:509",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/Kakeya/PlanarL2.lean#L509",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem kakeyaVolumeConjectureAt_two : KakeyaVolumeConjectureAt 2",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This candidate concerns the 2-dimensional Kakeya conjecture (volume/dimension), whereas the claim is about dimension 3.",
+   "axioms": null
+  },
+  {
+   "name": "I3_prop_3_2",
+   "source": "carleson",
+   "module": null,
+   "file": "Carleson/TileExistence.lean:447",
+   "url": "https://github.com/fpvandoorn/carleson/blob/67e67bf1f7b5a171a8bcb07b40669363a47e5e2c/Carleson/TileExistence.lean#L447",
+   "kind": "lemma",
+   "megatheorem": false,
+   "statement": "lemma I3_prop_3_2 {k : ℤ} (hk : -S ≤ k) (y : Yk X k) : I3 hk y ⊆ ball (y : X) (4 * D ^ k)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This lemma appears to be about geometric bounds in a specific context (possibly related to Carleson's work or Wolff's axiom), but it is not the Kakeya dimension conjecture itself. It deals with inclusion in balls, not Hausdorff dimension.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.PlanarIncidence.PolynomialPartitionCore.sheffer_szabo_zahl_complex_curve_incidences_core",
+   "source": "PaperLib",
+   "module": "PaperLib.Geometry.Discrete.PolynomialPartitionCore.ShefferSzaboZahl",
+   "file": "PaperLib/Geometry/Discrete/PolynomialPartitionCore/ShefferSzaboZahl.lean:1407",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Geometry/Discrete/PolynomialPartitionCore/ShefferSzaboZahl.lean#L1407",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem sheffer_szabo_zahl_complex_curve_incidences_core (d M : ℕ) {ε : ℝ} (hε : 0 < ε) : ∃ C : ℝ, 0 < C ∧ ∀ (P : Finset (Fin 2 → ℂ)) (𝒞 : Finset (Set (Fin 2 → ℂ))), (∀ γ ∈ 𝒞, IsAlgebraicPlaneCurve ℂ d γ) → ¬ HasBipartiteSubgraph P 𝒞 2 M → (curvePointIncidences P 𝒞 : ℝ) ≤ C * ((P.card : ℝ) ^ (2 / 3 + ε) * (𝒞.card : ℝ) ^ (2 / 3 : ℝ) + (P.card : ℝ) + (𝒞.card : ℝ))",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This is an incidence bound for complex algebraic plane curves (Sheffer-Szabó-Zahl). While related to the techniques used in Kakeya problems, it is a distinct combinatorial/geometric statement, not the dimension conjecture itself.",
+   "axioms": null
+  },
+  {
+   "name": "roth_3ap_theorem",
+   "source": "Mathlib",
+   "module": "Mathlib.Combinatorics.Additive.Corner.Roth",
+   "file": "Combinatorics/Additive/Corner/Roth.lean:133",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Additive/Corner/Roth.lean#L133",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem roth_3ap_theorem (ε : ℝ) (hε : 0 < ε) (hG : cornersTheoremBound ε ≤ card G) (A : Finset G) (hAε : ε * card G ≤ #A) : ¬ ThreeAPFree (A : Set G)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This is Roth's theorem on arithmetic progressions in groups, which is unrelated to the Kakeya set problem in Euclidean space.",
+   "axioms": null
+  },
+  {
+   "name": "Kakeya.kakeya_2d",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/Kakeya.lean:73",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/Kakeya.lean#L73",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Kakeya.kakeya_2d : KakeyaSetConjectureDim 2",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This candidate states the conjecture for dimension 2. The claim is about dimension 3. They are different mathematical statements (though structurally similar).",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let $K$ be a Kakeya set in $\text{R}^3$, defined as a compact subset of $\text{R}^3$ that contains a unit line segment in every direction. Then the Hausdorff dimension of $K$ is equal to 3.",
+  "queries": [
+   "Wang-Zahl theorem Kakeya set Hausdorff dimension 3",
+   "Kakeya set R^3 compact unit segment every direction Hausdorff dimension",
+   "HausdorffDimension KakeyaSet R3 Wang Zahl",
+   "**Wang_Zahl_Kakeya_R3**: Every Kakeya set in Euclidean space of dimension 3 has full Hausdorff dimension.",
+   "Wang-Zahl Theorem",
+   "Kakeya Conjecture in R^3"
+  ],
+  "lean_names": [
+   "wang_zahl_kakeya_dim_3",
+   "kakeya_set_hausdorff_dimension_three",
+   "KakeyaSet.hausdorffDimension_eq_three",
+   "compact_set_contains_segment_every_direction_dim_3"
+  ],
+  "negation": "There exists a Kakeya set $K$ in $\text{R}^3$ (a compact subset of $\text{R}^3$ containing a unit line segment in every direction) such that the Hausdorff dimension of $K$ is strictly less than 3.",
+  "negation_queries": [
+   "counterexample Kakeya set R^3 Hausdorff dimension less than 3",
+   "exists KakeyaSet R3 with hausdorffDimension_lt_three"
+  ]
+ },
+ "n_candidates": 28,
+ "timing_s": {
+  "expand": 5.9,
+  "retrieve": 54.8,
+  "judge": 33.6,
+  "confirm": 443.2,
+  "axioms": 0.0,
+  "total": 537.5
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 6727,
+  "secs": 482.7
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "U1",
+  "cls": "unknown",
+  "expected": "UNKNOWN",
+  "claim": "Every Kakeya set in R^3 (a compact set containing a unit line segment in every direction) has Hausdorff dimension 3 (Wang–Zahl, 2025).",
+  "why": "Not formalized; formal-conjectures states Kakeya.kakeya_3d with sorry (an open-problem statement, not a proof)."
+ }
+}

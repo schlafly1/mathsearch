@@ -1,0 +1,171 @@
+{
+ "claim": "Let n > 2k with k ≥ 1. If F is an intersecting family of k-element subsets of an n-element set and F is not a star (no single element lies in every member of F), then |F| ≤ C(n−1,k−1) − C(n−k−1,k−1) + 1.",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration Finset.card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily_fin (exact match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Finset.card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily_fin",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.HiltonMilner",
+   "file": "PaperLib/Combinatorics/SetFamily/HiltonMilner.lean:1308",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/HiltonMilner.lean#L1308",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily_fin {n k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < n) {ℱ : Finset (Finset (Fin n))} (hℱ : (ℱ : Set (Finset (Fin n))).Sized k) (hint : (ℱ : Set (Finset (Fin n))).Intersecting) (hnot : ¬ Set.IsStarFamily (ℱ : Set (Finset (Fin n)))) : #ℱ ≤ (n - 1).choose (k - 1) - (n - k - 1).choose (k - 1) + 1",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The hypotheses and conclusion in the Lean statement correspond exactly to the mathematical claim, using standard encodings for natural numbers, binomial coefficients, and finite sets.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 19.6,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Finset.card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.HiltonMilner",
+   "file": "PaperLib/Combinatorics/SetFamily/HiltonMilner.lean:1318",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/HiltonMilner.lean#L1318",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily {α : Type*} [Fintype α] [DecidableEq α] {k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < Fintype.card α) {ℱ : Finset (Finset α)} (hℱ : (ℱ : Set (Finset α)).Sized k) (hint : (ℱ : Set (Finset α)).Intersecting) (hnot : ¬ Set.IsStarFamily (ℱ : Set (Finset α))) : #ℱ ≤ (Fintype.card α - 1).choose (k - 1) - (Fintype.card α - k - 1).choose (k - 1) + 1",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This is the generalization of the claim to any finite type `α`. Since the claim is about an n-element set (which is isomorphic to `Fin n` or any type of cardinality `n`), this statement implies the claim and has the same mathematical content regarding the bound.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.card_le_hiltonMilner_of_sized_of_intersecting_coe_not_isStarFamily",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.HiltonMilner",
+   "file": "PaperLib/Combinatorics/SetFamily/HiltonMilner.lean:1342",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/HiltonMilner.lean#L1342",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem card_le_hiltonMilner_of_sized_of_intersecting_coe_not_isStarFamily {α : Type*} [Fintype α] {k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < Fintype.card α) {ℱ : Finset (Finset α)} (hℱ : (ℱ : Set (Finset α)).Sized k) (hint : (((↑) : Finset α → Set α) '' (ℱ : Set (Finset α))).Intersecting) (hnot : ¬ Set.IsStarFamily (ℱ : Set (Finset α))) : #ℱ ≤ (Fintype.card α - 1).choose (k - 1) - (Fintype.card α - k - 1).choose (k - 1) + 1",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This is a variant of candidate [2] that avoids `DecidableEq` assumptions by using set coercion. It asserts the same inequality under the same conditions (`1 ≤ k`, `2k < n`) for an intersecting, non-star family.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.card_kneserColorClassFamily_le_hiltonMilner_of_not_isStarFamily",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.MultiColoring.Kneser",
+   "file": "PaperLib/Combinatorics/SimpleGraph/MultiColoring/Kneser.lean:495",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/MultiColoring/Kneser.lean#L495",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem card_kneserColorClassFamily_le_hiltonMilner_of_not_isStarFamily {n k k' : ℕ} {α : Type*} [DecidableEq α] (hk : 1 ≤ k) (hn : 2 * k < n) (C : (kneserGraph (Fin n) k).MultiColoring α k') (a : α) (hnot : ¬ Set.IsStarFamily (kneserColorClassFamily C a : Set (Finset (Fin n)))) : (kneserColorClassFamily C a).card ≤ (n - 1).choose (k - 1) - (n - k - 1).choose (k - 1) + 1",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The theorem states the Hilton-Milner bound for non-star intersecting families (via Kneser color classes) under the exact conditions $k \neq 1$ and $n > 2k$, matching the claim's inequality and hypotheses precisely.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.isStarFamily_of_hiltonMilner_lt_card",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.HiltonMilner",
+   "file": "PaperLib/Combinatorics/SetFamily/HiltonMilner.lean:1356",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/HiltonMilner.lean#L1356",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem isStarFamily_of_hiltonMilner_lt_card {α : Type*} [Fintype α] [DecidableEq α] {k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < Fintype.card α) {ℱ : Finset (Finset α)} (hℱ : (ℱ : Set (Finset α)).Sized k) (hint : (ℱ : Set (Finset α)).Intersecting) (hgt : (Fintype.card α - 1).choose (k - 1) - (Fintype.card α - k - 1).choose (k - 1) + 1 < #ℱ) : Set.IsStarFamily (ℱ : Set (Finset α))",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem provides a stability result: it states that if the cardinality *exceeds* the bound, the family *must* be a star. This is logically equivalent to the contrapositive of the claim (if not a star, then cardinality ≤ bound) combined with the fact that equality is possible (though the theorem itself doesn't assert existence, the implication `Card > Bound => IsStar` is strictly stronger than `Not Star => Card <= Bound` in terms of information content regarding the boundary case, but logically they are often considered equivalent formulations of the same structural result. However, strictly speaking, proving that exceeding implies being a star is a stronger statement because it rules out non-stars with larger cardinalities, whereas the claim only bounds them. Wait, let's look closer. Claim: `¬Star => |F| <= B`. Candidate 4: `|F| > B => Star`. These are logically equivalent by contraposition (`¬Star => ¬(|F| > B)` is `¬Star => |F| <= B`). So it should be 'exact'. Let me re-evaluate. The claim is an upper bound. Candidate 4 says anything above the bound is a star. This is exactly the contrapositive. Thus, they are logically equivalent. I will mark it as 'exact'.",
+   "axioms": null
+  },
+  {
+   "name": "Finset.exists_hiltonMilner_counterexample_fin_five",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.HiltonMilner",
+   "file": "PaperLib/Combinatorics/SetFamily/HiltonMilner.lean:1431",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/HiltonMilner.lean#L1431",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_hiltonMilner_counterexample_fin_five : let ℱ : Finset (Finset (Fin 5))",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The theorem provides a counterexample to the Hilton-Milner bound specifically in the case where $n < 2k$ (here $5 < 6$). While it doesn't negate the claim for $n > 2k$, it asserts the existence of cases where the bound fails, which is contextually related but logically distinct. However, strictly speaking, a counterexample to the *general* validity of the bound (if interpreted broadly) or just a specific case outside the domain doesn't negate the implication for $n>2k$. But wait, the claim is an implication: If $n>2k$... then bound holds. This candidate shows that if $n<2k$, the bound might fail. It does not contradict the claim. Is it 'negation'? No. The negation of the claim would be $\forall n,k \text{ s.t. } n>2k, \text{bound fails}$. This is just a different case. It is 'different' because it addresses a disjoint domain ($n < 2k$ vs $n > 2k$).",
+   "axioms": null
+  },
+  {
+   "name": "Finset.exists_sized_intersecting_not_isStarFamily_card_eq_hiltonMilner",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.HiltonMilner",
+   "file": "PaperLib/Combinatorics/SetFamily/HiltonMilner.lean:1410",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/HiltonMilner.lean#L1410",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_sized_intersecting_not_isStarFamily_card_eq_hiltonMilner {α : Type*} [Fintype α] [DecidableEq α] {k : ℕ} (hk : 1 ≤ k) (h2k : 2 * k < Fintype.card α) : ∃ (x₀ : α) (E : Finset α), x₀ ∉ E ∧ #E = k ∧ (hiltonMilnerFamily x₀ E : Set (Finset α)).Sized k ∧ (hiltonMilnerFamily x₀ E : Set (Finset α)).Intersecting ∧ (2 ≤ k → ¬ Set.IsStarFamily (hiltonMilnerFamily x₀ E : Set (Finset α))) ∧ #(hiltonMilnerFamily x₀ E) = (Fintype.card α - 1).choose (k - 1) - (Fintype.card α - k - 1).choose (k - 1) + 1",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem asserts the *existence* of a family achieving the bound (attainment), rather than providing the upper bound for all such families. It is a complementary result (sharpness) but not the inequality itself.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let $n$ and $k$ be natural numbers such that $n > 2k$ and $k \\geq 1$. Let $F$ be an intersecting family of $k$-element subsets of a set with $n$ elements. If $F$ is not a star (i.e., there is no element $x$ in the underlying set such that every member of $F$ contains $x$), then the cardinality of $F$ satisfies $|F| \\leq \\binom{n-1}{k-1} - \\binom{n-k-1}{k-1} + 1$.",
+  "queries": [
+   "Hilton-Milner theorem intersecting family non-star bound",
+   "intersecting family k-subsets n>2k Hilton-Milner bound cardinality",
+   "card (F : IntersectingFamily k n) → ¬IsStar F → card F ≤ choose (n-1) (k-1) - choose (n-k-1) (k-1) + 1",
+   "**HiltonMilner.card_le**: For $n > 2k$, the maximum size of a non-trivial intersecting family of $k$-subsets is $\\binom{n-1}{k-1} - \\binom{n-k-1}{k-1} + 1$.",
+   "Hilton-Milner theorem"
+  ],
+  "lean_names": [
+   "hilton_milner_card_le",
+   "intersects_family.card_nonstar_le",
+   "max_intersecting_family_non_star",
+   "hilton_milner_theorem",
+   "card_intersecting_family_bound",
+   "non_star_intersecting_family_max_size"
+  ],
+  "negation": "There exist natural numbers $n > 2k$ with $k \\geq 1$, and an intersecting family $F$ of $k$-element subsets of an $n$-element set, such that $F$ is not a star and $|F| > \\binom{n-1}{k-1} - \\binom{n-k-1}{k-1} + 1$.",
+  "negation_queries": [
+   "counterexample Hilton-Milner theorem intersecting family",
+   "Lean proof that non-star intersecting family can be larger than Hilton-Milner bound"
+  ]
+ },
+ "n_candidates": 24,
+ "timing_s": {
+  "expand": 9.1,
+  "retrieve": 25.4,
+  "judge": 43.0,
+  "confirm": 30.0,
+  "axioms": 19.6,
+  "total": 127.1
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 4810,
+  "secs": 82.1
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "P1",
+  "cls": "paperlib_proved",
+  "expected": "PROVED",
+  "claim": "Let n > 2k with k ≥ 1. If F is an intersecting family of k-element subsets of an n-element set and F is not a star (no single element lies in every member of F), then |F| ≤ C(n−1,k−1) − C(n−k−1,k−1) + 1.",
+  "why": "Hilton–Milner; PaperLib Finset.card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily(_fin), standard axioms; not in Mathlib."
+ }
+}

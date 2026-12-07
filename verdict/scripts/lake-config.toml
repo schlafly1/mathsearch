@@ -1,0 +1,13 @@
+cache.defaultService = "fp"
+
+[[cache.service]]
+name = "fp"
+kind = "s3"
+artifactEndpoint = "https://storage.googleapis.com/formal-papers-cache/artifacts"
+revisionEndpoint = "https://storage.googleapis.com/formal-papers-cache/revisions"
+
+[[cache.service]]
+name = "tauceti"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"

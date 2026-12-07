@@ -1,0 +1,202 @@
+{
+ "claim": "The Ramsey number R(4,5) is at most 25.",
+ "verdict": "CONDITIONAL",
+ "why": "matched by PaperLib.SimpleGraph.cliqueRamsey_four_five_le, which depends on unproved megatheorem(s): PaperLib.SimpleGraph.cliqueRamsey_four_five_le",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "PaperLib.SimpleGraph.cliqueRamsey_four_five_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.Ramsey.ExactBoundsPillars",
+   "file": "PaperLib/Combinatorics/Ramsey/ExactBoundsPillars.lean:171",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/Ramsey/ExactBoundsPillars.lean#L171",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem cliqueRamsey_four_five_le : cliqueRamsey 4 5 ≤ 25",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement uses the standard mathlib definition `cliqueRamsey` for Ramsey numbers and asserts the identical upper bound of 25 without any extra hypotheses.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.SimpleGraph.cliqueRamsey_four_five_le.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.SimpleGraph.cliqueRamsey_four_five_le"
+    ],
+    "other": [],
+    "secs": 7.3,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "PaperLib.SimpleGraph.cliqueRamsey_five_four_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.Ramsey.ExactBoundsPillars",
+   "file": "PaperLib/Combinatorics/Ramsey/ExactBoundsPillars.lean:187",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/Ramsey/ExactBoundsPillars.lean#L187",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem cliqueRamsey_five_four_le : cliqueRamsey 5 4 ≤ 25",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement asserts cliqueRamsey 5 4 ≤ 25, which is exactly R(4,5) ≤ 25 due to the symmetry of Ramsey numbers.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.SimpleGraph.cliqueRamsey_four_five_le.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.SimpleGraph.cliqueRamsey_four_five_le"
+    ],
+    "other": [],
+    "secs": 3.8,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Erdos596.erdos_596.variants.K4_K3_finite_ramsey",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/ErdosProblems/596.lean:112",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/ErdosProblems/596.lean#L112",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Erdos596.erdos_596.variants.K4_K3_finite_ramsey : HasFiniteRamseyProperty (completeGraph (Fin 4)) (completeGraph (Fin 3))",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim asserts a specific upper bound (R(4,5) ≤ 25). This theorem only asserts that the Ramsey number for K4 and K3 is finite. While R(4,5) being finite is a necessary condition, it does not imply the specific numerical bound of 25. Furthermore, the theorem refers to K4 and K3 (R(4,3)), whereas the claim is about R(4,5).",
+   "axioms": null
+  },
+  {
+   "name": "RamseyNumbers.ramsey_number_five_five",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean:98",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/RamseyNumbers.lean#L98",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem RamseyNumbers.ramsey_number_five_five : R(5, 5) = ramsey_number_five_five.answer",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This statement concerns R(5, 5), which is a different Ramsey number from R(4, 5).",
+   "axioms": null
+  },
+  {
+   "name": "RamseyNumbers.ramsey_number_three_five",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean:140",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/RamseyNumbers.lean#L140",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem RamseyNumbers.ramsey_number_three_five : R(3, 5) = 14",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This statement concerns R(3, 5), which is a different Ramsey number from R(4, 5).",
+   "axioms": null
+  },
+  {
+   "name": "RamseyNumbers.ramsey_number_four_four",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean:165",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/RamseyNumbers.lean#L165",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem RamseyNumbers.ramsey_number_four_four : R(4, 4) = 18",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This statement concerns R(4, 4), which is a different Ramsey number from R(4, 5).",
+   "axioms": null
+  },
+  {
+   "name": "RamseyNumbers.ramsey_number_three_seven",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean:150",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/RamseyNumbers.lean#L150",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem RamseyNumbers.ramsey_number_three_seven : R(3, 7) = 23",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "The theorem concerns R(3,7), which is a different Ramsey number than R(4,5) in the claim.",
+   "axioms": null
+  },
+  {
+   "name": "RamseyNumbers.ramsey_number_five_five_lower_bound",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean:108",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/RamseyNumbers.lean#L108",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem RamseyNumbers.ramsey_number_five_five_lower_bound : ∃ G : SimpleGraph (Fin 42), G.CliqueFree 5 ∧ (Gᶜ).CliqueFree 5",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "The theorem provides a lower bound for R(5,5) by exhibiting a graph on 42 vertices, which is unrelated to the upper bound of R(4,5).",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "The Ramsey number R(4, 5) is less than or equal to 25.",
+  "queries": [
+   "Lean 4 Mathlib theorem for the upper bound of Ramsey number R(4,5) being 25",
+   "Ramsey number R(4,5) upper bound 25 formalization",
+   "Nat.ramsey four five le twenty_five",
+   "**Name**: The Ramsey number R(4, 5) is bounded above by 25.",
+   "Ramsey's Theorem",
+   "R(4,5)"
+  ],
+  "lean_names": [
+   "ramsey_R_4_5_le_25",
+   "Ramsey.R_4_5_le_25",
+   "nat.ramsey_four_five_upper_bound",
+   "Ramsey.number_four_five_le_twenty_five"
+  ],
+  "negation": "The Ramsey number R(4, 5) is strictly greater than 25.",
+  "negation_queries": [
+   "Lean 4 proof that R(4,5) > 25",
+   "counterexample to R(4,5) <= 25 Lean"
+  ]
+ },
+ "n_candidates": 30,
+ "timing_s": {
+  "expand": 4.8,
+  "retrieve": 419.5,
+  "judge": 34.5,
+  "confirm": 45.9,
+  "axioms": 11.0,
+  "total": 515.6
+ },
+ "llm": {
+  "calls": 9,
+  "tokens": 5818,
+  "secs": 85.1
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "C3",
+  "cls": "conditional",
+  "expected": "CONDITIONAL",
+  "claim": "The Ramsey number R(4,5) is at most 25.",
+  "why": "PaperLib megatheorem cliqueRamsey_four_five_le (McKay–Radziszowski)."
+ }
+}

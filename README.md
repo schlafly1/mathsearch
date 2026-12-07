@@ -38,3 +38,8 @@ Compile-loop Lean proof agent (arms L / LR / LRX) with keyword and embedding lem
 
 The same agent with retrieval and import from DeepMind's PaperLib (`formal-papers`): 4.75M declarations, unproved megatheorems flagged. Index-building scripts, eval goals, and results are in [`autoagent/paperlib/`](autoagent/paperlib/).
 
+## verdict
+
+Prototype that, given an informal claim, returns **PROVED / CONDITIONAL / FALSE / UNKNOWN** with a Lean statement, source link, axioms (`#print axioms`), and a match-confidence note. It searches PaperLib and Mathlib (and other indexed repos). Setup, index-build commands, and test results are in [`verdict/`](verdict/).
+
+
