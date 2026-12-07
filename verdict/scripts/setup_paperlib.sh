@@ -69,18 +69,16 @@ if ! command -v lake >/dev/null; then
 fi
 
 cd "$PAPERLIB_PROJ"
+PAPERLIB_SHA_FULL="$(git -C "$PAPERLIB_PROJ" rev-parse HEAD 2>/dev/null || echo "$PAPERLIB_SHA")"
 echo "lake update (downloads Mathlib, TauCeti, cslib sources at v4.36.0) ..."
 lake update
 echo "lake cache get --mappings-only (lazy: only module indexes, oleans are fetched on first use) ..."
 # formal-papers provides \`lake exe cache\`; plain \`lake cache\` works on recent Lake too.
-if lake exe cache get --help 2>/dev/null | grep -q mappings; then
-  lake exe cache get --mappings-only
-elif lake cache get --help 2>/dev/null | grep -q mappings; then
-  lake cache get --mappings-only
-else
-  echo "note: --mappings-only not supported; running lake exe cache get (may download ~12 GB of oleans)"
-  lake exe cache get || lake cache get
-fi
+# Recent Lake needs --repo for a custom endpoint (scope = google-deepmind/formal-papers/tc/<toolchain>).
+lake cache get --mappings-only --repo google-deepmind/formal-papers --rev "$PAPERLIB_SHA_FULL" \
+  || echo "warning: PaperLib mapping fetch failed; axiom checks will build modules from source (slow)" >&2
+lake cache get --mappings-only --service tauceti --package TauCeti --repo TauCetiProject/TauCeti \
+  || echo "warning: TauCeti mapping fetch failed (non-fatal)" >&2
 
 python3 "$HERE/write_leanpath.py"
 echo "done. source $PAPERLIB_HOME/env.sh before axiom checks."
