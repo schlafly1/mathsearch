@@ -48,7 +48,20 @@ cp env.example env.sh        # edit OLLAMA_URL / PAPERLIB_HOME if needed
 source env.sh
 ```
 
-Build everything (PaperLib clone and Lake project, all core indexes, the paper repos, and embeddings):
+**Fast path: download the prebuilt indexes** (3.6 GB download, 15.5 GB unpacked, a few minutes):
+
+```sh
+./build_indexes.sh --setup              # PaperLib clone + Lake project (needed for axiom checks)
+./build_indexes.sh --download-indexes   # prebuilt indexes from https://huggingface.co/datasets/schlafly/verdict-indexes
+python3 build_paperidx.py               # optional, ~1 min: sparse paper-repo clones, used by --paper to list a paper's Lean sources
+```
+
+`--download-indexes` needs the `zstd` program (`sudo apt install zstd`, `brew install zstd`). It downloads the three parts
+(`core`, `emb`, `papers`), checks their sha256, and unpacks them into `$PAPERLIB_HOME` and `$VERDICT_DATA`. Use
+`--parts core,emb` to skip the paper-repo theorems, and `--force` to replace index files that already exist.
+Existing files are otherwise kept. See [Prebuilt indexes](#prebuilt-indexes).
+
+**Or build everything yourself** (PaperLib clone and Lake project, all core indexes, the paper repos, and embeddings; several hours):
 
 ```sh
 ./build_indexes.sh --setup --papers --embeddings
@@ -120,6 +133,36 @@ All settings are environment variables read by `config.py`; all are optional.
 | `VERDICT_EMB_F16` | unset | `1` keeps embedding matrices as float16 (less RAM, slower). |
 
 Axiom checks are cached in `cache/axioms.json` in this checkout.
+
+
+## Prebuilt indexes
+
+The indexes are published as a public Hugging Face dataset:
+[schlafly/verdict-indexes](https://huggingface.co/datasets/schlafly/verdict-indexes) (Apache-2.0).
+
+| Part | Archive | Download | Unpacked | Contents |
+|---|---|---:|---:|---|
+| `core` | `verdict-indexes-core.tar.zst` | 1.62 GB | 8.71 GB | `paperlib.sqlite`, `pldoc.sqlite`, `decls.sqlite`, `premises.sqlite`, `declidx.sqlite`, `paperidx.sqlite` |
+| `emb` | `verdict-indexes-emb.tar.zst` | 0.93 GB | 1.02 GB | PaperLib megatheorem/module-doc embeddings (`$PAPERLIB_HOME/emb`), headline embeddings (`emb/`), Mathlib/other-repo embeddings (`memb/`) |
+| `papers` | `verdict-indexes-papers.tar.zst` | 1.07 GB | 5.75 GB | `papdecl.sqlite` (3.5M paper-repo theorems), paper-theorem embeddings (`pemb/`) |
+
+```sh
+./build_indexes.sh --download-indexes                    # all three parts
+./build_indexes.sh --download-indexes --parts core,emb   # without the paper-repo theorems
+python3 scripts/download_indexes.py --help               # same script, more options (--force, --keep-archives, --download-dir)
+```
+
+Each archive contains `paperlib_home/...` (placed in `$PAPERLIB_HOME`) and `verdict_data/...` (placed in `$VERDICT_DATA`);
+overrides such as `PAPERLIB_DB`, `DECLS_SQLITE` or `MATHLIB_EMB` are honored. Downloads are cached in
+`$VERDICT_DATA/downloads` (resumable) and removed after unpacking unless `--keep-archives` is given.
+The DONE markers of the headline and paper-theorem embeddings are included.
+
+Not in the dataset: the PaperLib clone and Lake project (`--setup`), the machine-specific `leanpath.txt`, and the sparse
+paper-repo clones under `$PAPERS_HOME` (`python3 build_paperidx.py`, about 30–40 MB). Without those clones, `--paper`
+still finds the paper and its metadata but reports `paper repo clone not found` instead of listing its Lean sources.
+
+The dataset's `MANIFEST.txt` has the sha256 checksums and source commits: formal-papers `73c76b4`, Mathlib v4.36.0
+`fc4f59e`, formal-papers-2024 `8c34f76`, -2025 `6ef2753`, -2026 `74af66e`.
 
 
 ## Building the indexes
@@ -361,7 +404,7 @@ With embeddings the paper theorem is the top result for two of the eight (E5: to
 | `lookup.py`, `paper.py`, `formalize.py` | fast lookup, arXiv paper search, claim-to-Lean step (also standalone) |
 | `search.py`, `megadeps.py` | hybrid retrieval (BM25 + embeddings, reciprocal-rank fusion); megatheorem dependency scan |
 | `axioms.py`, `llm.py`, `config.py` | `#print axioms` runner and cache; Ollama client (`num_ctx` 32768); paths and settings |
-| `build_indexes.sh`, `build_papers.sh`, `scripts/setup_paperlib.sh` | index building and PaperLib/Lake setup |
+| `build_indexes.sh`, `build_papers.sh`, `scripts/setup_paperlib.sh`, `scripts/download_indexes.py` | index building, PaperLib/Lake setup, and downloading the prebuilt indexes (`--download-indexes`) |
 | `scripts/pl_extract.py`, `scripts/pl_moddoc.py`, `scripts/pl_emb.py`, `scripts/emb_mathlib.py` | PaperLib index, module docs, embeddings |
 | `build_docidx.py`, `build_declidx.py`, `build_paperidx.py`, `build_paperdecls.py`, `emb_headlines.py`, `emb_papers.py`, `scripts/build_mathlib_decls.py`, `scripts/build_premises.py`, `scripts/write_leanpath.py` | other index builders |
 | `run_tests.py`, `summarize.py`, `fz_tests.py`, `fz_summarize.py`, `eval_recall.py`, `recall.py` | evaluation drivers |

@@ -7,19 +7,27 @@
 #   ./build_indexes.sh --embeddings # also nomic embeddings (needs Ollama; hours)
 #   ./build_indexes.sh --setup      # also run scripts/setup_paperlib.sh first (clone + lake)
 #   ./build_indexes.sh --papers     # also make the theorems of formal-papers-2024/25/26 searchable (~1.3 GB download, ~7.5 GB sources + ~5 GB index; with --embeddings also their embeddings)
+#   ./build_indexes.sh --download-indexes [--parts core,emb,papers] [--force]
+#                                   # instead of building: download the prebuilt indexes (3.6 GB compressed, 15.5 GB unpacked)
+#                                   # from https://huggingface.co/datasets/schlafly/verdict-indexes, verify sha256, unpack into place
 #
 # See README.md (Quick start) for times and sizes.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-DO_SETUP=0 DO_EMB=0 DO_PAPERS=0
-for a in "$@"; do
-  case "$a" in
+DO_SETUP=0 DO_EMB=0 DO_PAPERS=0 DO_DOWNLOAD=0 DL_ARGS=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
     --setup) DO_SETUP=1 ;;
     --embeddings|--emb) DO_EMB=1 ;;
     --papers) DO_PAPERS=1 ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
-    *) echo "unknown option $a" >&2; exit 1 ;;
+    --download-indexes) DO_DOWNLOAD=1 ;;
+    --parts|--download-dir) DL_ARGS+=("$1" "${2:-}"); shift ;;
+    --parts=*|--download-dir=*) DL_ARGS+=("$1") ;;
+    --force|--keep-archives) DL_ARGS+=("$1") ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    *) echo "unknown option $1" >&2; exit 1 ;;
   esac
+  shift
 done
 export PATH="${HOME}/.elan/bin:${PATH}"
 cd "$HERE"
@@ -46,6 +54,11 @@ echo "OLLAMA_HOST=$OLLAMA_HOST"
 if [[ $DO_SETUP -eq 1 ]]; then
   "$HERE/scripts/setup_paperlib.sh"
 fi
+
+if [[ $DO_DOWNLOAD -eq 1 ]]; then
+  exec python3 "$HERE/scripts/download_indexes.py" "${DL_ARGS[@]}"
+fi
+if [[ ${#DL_ARGS[@]} -gt 0 ]]; then echo "--parts/--force/--keep-archives/--download-dir need --download-indexes" >&2; exit 1; fi
 
 if [[ ! -d "${PAPERLIB_HOME:-}/fp" && ! -d "$(python3 -c 'import config,os; print(os.path.join(config.PAPERLIB_HOME,"fp"))')" ]]; then
   echo "formal-papers clone not found. Run: ./build_indexes.sh --setup" >&2
