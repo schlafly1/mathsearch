@@ -1,8 +1,26 @@
-mathsearch.db*
-data/raw/
-data/*.db
-data/lsa.npz
-data/mathlib_tree.txt
-data/gloss.json
-*.log
+# Python
 __pycache__/
+*.pyc
+.venv/
+venv/
+
+# Indexes and data (built locally, not in git)
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.npy
+*.npz
+data/*
+!data/repos_meta.tsv
+
+# Caches, logs, per-run eval output
+cache/
+logs/
+*.log
+runs/
+.lake/
+AutoP/
+
+# Local environment file (copy of env.example)
+env.sh

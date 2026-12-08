@@ -1,4 +1,0 @@
-qwen3.6:35b                  L     3/26  M 3/18 R 0/5 X 0/3  avg wall 573s model 482s
-qwen3.6:35b                  LR    5/26  M 5/18 R 0/5 X 0/3  avg wall 736s model 341s
-qwen3.6:35b                  LRX   5/26  M 4/18 R 1/5 X 0/3  avg wall 576s model 377s
-QWEN_DONE

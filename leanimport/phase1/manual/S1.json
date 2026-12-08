@@ -1,4 +1,0 @@
-[["FLT.DedekindDomain.AdicValuation:*", "Ideal.irreducible_pow_sup_of_ge hnb (irreducible v) n hm", "Ideal.irreducible_pow_sup_of_ge (irreducible v) n hm"],
- ["FLT.DedekindDomain.AdicValuation:*", "LiesOver v.asIdeal where\n  over := by", "LiesOver v.asIdeal where\n  «over» := by"],
- ["__extra__","instMeasurableSpaceAdeleRingRingOfIntegers_fLT"],["__extra__","instBorelSpaceAdeleRingRingOfIntegers_fLT"],
- ["FLT.NumberField.AdeleRing:*","  change ‖(x : ℂ)‖ < 1 at h1\n  simp only [Complex.norm_ratCast] at h1","  simp [Complex.norm_ratCast] at h1"]]

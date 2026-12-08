@@ -1,0 +1,27 @@
+id,class,expected,judge_only,judge_correct,judge_acceptable,with_formalize,formalize_correct,formalize_acceptable,formal_result,lean_candidates,faithful_candidates,formal_proofs,secs_judge,secs_formalize
+P1,paperlib_proved,PROVED,PROVED,1,1,PROVED,1,1,,2,2,,199.4,883.8
+P2,paperlib_proved,PROVED,PROVED,1,1,PROVED,1,1,,3,3,,145.2,329.1
+P3,paperlib_proved,PROVED,PROVED,1,1,PROVED,1,1,,2,2,,203.6,311.9
+P4,paperlib_proved,PROVED,PROVED,1,1,PROVED,1,1,,0,0,,153.4,260.6
+P5,paperlib_proved,PROVED,PROVED,1,1,PROVED,1,1,,0,0,,217.1,102.9
+P6,paperlib_proved,PROVED,PROVED,1,1,PROVED,1,1,,3,3,,211.5,173.9
+C1,conditional,CONDITIONAL,CONDITIONAL,1,1,CONDITIONAL,1,1,,0,0,,584.0,118.7
+C2,conditional,CONDITIONAL,CONDITIONAL,1,1,CONDITIONAL,1,1,CONDITIONAL,3,3,sta:closer(Nat.maynard_infinite_primes_omitting_decimal_digit)/megatheorem; sta:closer(Nat.infinite_primes_notMem_digits_ten)/megatheorem; sta:closer(Nat.exists_prime_gt_notMem_digits_ten)/megatheorem,423.0,620.3
+C3,conditional,CONDITIONAL,CONDITIONAL,1,1,CONDITIONAL,1,1,,2,2,,177.8,504.4
+C4,conditional,CONDITIONAL,CONDITIONAL,1,1,CONDITIONAL,1,1,,0,0,,453.9,274.0
+C5,conditional,CONDITIONAL,CONDITIONAL,1,1,CONDITIONAL,1,1,,0,0,,165.1,62.5
+M1,mathlib,PROVED,PROVED,1,1,PROVED,1,1,,3,3,,153.4,274.0
+M2,mathlib,PROVED,PROVED,1,1,PROVED,1,1,,1,0,,318.3,356.8
+M3,mathlib,PROVED,UNKNOWN,0,0,PROVED,1,1,PROVED,3,3,sta:exact?/standard,168.1,188.1
+M4,mathlib,PROVED,PROVED,1,1,PROVED,1,1,,2,1,,174.3,151.7
+F1,false,FALSE,FALSE,1,1,FALSE,1,1,,3,3,,202.6,109.9
+F2,false,FALSE,FALSE,1,1,FALSE,1,1,FALSE,2,2,neg:closer(PaperLib.Topology.FixedPoint.AlphaSeries.not_summable_harmonicSeq)/standard,101.5,284.4
+F3,false,FALSE,FALSE,1,1,FALSE,1,1,,3,3,,144.8,239.2
+F4,false,FALSE,UNKNOWN,0,1,UNKNOWN,0,1,,3,3,,321.9,515.3
+U1,unknown,UNKNOWN,UNKNOWN,1,1,UNKNOWN,1,1,,0,0,,148.1,131.0
+U2,unknown,UNKNOWN,UNKNOWN,1,1,UNKNOWN,1,1,,0,0,,83.3,141.5
+U3,unknown,UNKNOWN,UNKNOWN,1,1,UNKNOWN,1,1,,0,0,,103.1,377.0
+U4,unknown,UNKNOWN,UNKNOWN,1,1,UNKNOWN,1,1,,1,0,,246.6,1313.0
+T1,trap,UNKNOWN,UNKNOWN,1,1,UNKNOWN,1,1,,3,3,,290.5,907.6
+T2,trap,UNKNOWN,FALSE,0,1,FALSE,0,1,,3,3,,133.3,791.4
+T3,trap,UNKNOWN,UNKNOWN,1,1,UNKNOWN,1,1,,3,3,,171.6,1078.5

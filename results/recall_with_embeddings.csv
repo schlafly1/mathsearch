@@ -1,0 +1,35 @@
+id,rank_before_paper_index,rank_after_paper_index,top1_after,mix_before_paperlib/papers/other,mix_after_paperlib/papers/other
+E1,,7,Ideal.waldschmidtConstant_nonneg [PaperLib],8/0/2,6/2/2
+E2,,3,TauCeti.IsBernsteinFunction.isConditionallyNegDef_comp [PaperLib],8/0/2,6/2/2
+E3,,3,PaperLib.ZetaDerivativeMoments.exceptional_zero_moment_bound [PaperLib],8/0/2,6/2/2
+E4,,6,RadialBasis.ae_isUnit_polyharmonicKansaMatrix [PaperLib],8/0/2,6/2/2
+E5,,1,Papers.arxiv_2602_18316.exists_isHomogeneous_semialgebraic [paper arXiv:2602.18316],8/0/2,4/4/2
+E6,,6,PaperLib.RubikCube.cornerOnFace_pocketFaceMove [PaperLib],8/0/2,6/2/2
+E7,,4,Dynamics.exists_linearEquiv_rotational_of_isNonDegeneratePlanarCenter [PaperLib],8/0/2,5/3/2
+E8,,1,Papers.arxiv_2412_13564.closed_aggMatrix_mem_colStochastic [paper arXiv:2412.13564],8/0/2,5/3/2
+P1,,,Set.not_exists_mem_ssubset_between_maxChainPred_maxChainAtom [PaperLib],8/0/2,6/2/2
+P2,,,Finset.IsMaxIntersectingFamily.eq_of_subset [PaperLib],8/0/2,6/2/2
+P3,1,1,SimpleGraph.card_labeledTrees [PaperLib],8/0/2,6/2/2
+P4,,,Finset.exists_chain_partition_of_forall_antichain_le [PaperLib],8/0/2,6/2/2
+P5,7,,SimpleGraph.colorable_maxDegree_of_connected_of_not_complete_of_not_oddCycle [PaperLib],8/0/2,6/2/2
+P6,6,6,RiemannZeta.exists_korobov_vinogradov_zero_free_region [PaperLib],8/0/2,6/2/2
+C1,1,1,SimpleGraph.IsTopologicallyPlanar.colorable_four [PaperLib],8/0/2,6/2/2
+C2,1,1,Nat.maynard_infinite_primes_omitting_decimal_digit [PaperLib],8/0/2,6/2/2
+C3,1,1,PaperLib.SimpleGraph.cliqueRamsey_four_five_le [PaperLib],8/0/2,6/2/2
+C4,1,1,PaperLib.SimpleGraph.IsKuratowskiPlanar.tutte_isHamiltonian_of_isVertexConnected_four [PaperLib],8/0/2,6/2/2
+C5,1,1,PaperLib.Topology.UnorderedConfigurationSpace.fox_neuwirth_plane_unordered_homotopyEquiv [PaperLib],8/0/2,6/2/2
+M1,1,1,Optimization.SumOfSquares.rat_exists_sum_four_squares_of_nonneg [PaperLib],8/0/2,6/2/2
+M2,9,7,PaperLib.NumberTheory.ShimuraVariety.UnitaryShimura.QuadraticPrimeSplit.quadChar_odd_prime_eq_legendreSym [PaperLib],8/0/2,5/3/2
+M3,,,PolynomialLaw.DeterminantLaw.IsCayleyHamilton.aeval_charpoly_eq_zero [PaperLib],8/0/2,6/2/2
+M4,,,ZMod.prod_univ_units_prime_pow [PaperLib],8/0/2,4/4/2
+F1,,,Nat.infinite_primes_notMem_digits_ten_seven [PaperLib],8/0/2,6/2/2
+F2,,,PaperLib.NumberTheory.hasOrderedHarmonicSum_pow_unitCircle [PaperLib],8/0/2,6/2/2
+F3,,,PNat.pow_eq_pow_comm_iff [PaperLib],8/0/2,6/2/2
+F4,,,PaperLib.FourColor.IsWagnerPlanar.colorable_four_general [PaperLib],8/0/2,6/2/2
+U1,,,Kakeya.affineLine_smul_unit [PaperLib],8/0/2,6/2/2
+U2,,,SimpleGraph.bunkbedProb_eq_inhomBondMeasure [PaperLib],8/0/2,6/2/2
+U3,,,PaperLib.Group.IsSolvable.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent [PaperLib],8/0/2,6/2/2
+U4,,,PaperLib.Finset.CuiHuConjecture.franklUnionClosedConjecture [PaperLib],8/0/2,6/2/2
+T1,,,Set.PairwiseCrossIntersecting.not_disjoint [PaperLib],8/0/2,6/2/2
+T2,,,PaperLib.Nat.dusart_exists_prime_Ioc [PaperLib],8/0/2,6/2/2
+T3,,,SimpleGraph.IsSubgraphIntersecting.mono [PaperLib],8/0/2,6/2/2
