@@ -122,7 +122,7 @@ python3 build_paperdecls.py --fetch   # downloads the Lean sources, then indexes
 python3 emb_papers.py                 # optional: nomic embeddings of ~212k headline theorems (resumable; run only 1-2 at once)
 ```
 
-Size and time (measured): download about **1.3 GB** (git packs of the three repos, blob-filtered and sparse: only `Papers/**/*.lean`, `formalization.yaml` and `README.md` are fetched); about **7.4 GB** on disk under `$PAPERS_HOME` (working trees plus `.git`); the index `papdecl.sqlite` is about **5.4 GB** (3.5 million theorems and lemmas from 13,281 papers, with a full-text index) and takes about 10 minutes to build on 5 cores; the embeddings are about 0.3 GB and take about 2-3 hours against spark-2251 (about 25 texts per second, shared with other jobs). Budget **15 GB** of free disk for the whole step. Without the embeddings, paper theorems are still found by keyword (BM25); with them, also by meaning. Each paper theorem gets a `headline` flag for embedding: its documented theorems and top-ranked ones, at most 16 per paper (`PAPER_HL_CAP`).
+Size and time (measured): download about **1.3 GB** (git packs of the three repos, blob-filtered and sparse: only `Papers/**/*.lean`, `formalization.yaml` and `README.md` are fetched); about **7.4 GB** on disk under `$PAPERS_HOME` (working trees plus `.git`); the index `papdecl.sqlite` is about **5.1 GB** (3.5 million theorems and lemmas from 13,281 papers, with a full-text index) and takes about 10 minutes to build on 5 cores; the embeddings are about 0.3 GB and take about 2-3 hours against spark-2251 (about 25 texts per second, shared with other jobs). Budget **15 GB** of free disk for the whole step. Without the embeddings, paper theorems are still found by keyword (BM25); with them, also by meaning. Each paper theorem gets a `headline` flag for embedding: its documented theorems and top-ranked ones, at most 16 per paper (`PAPER_HL_CAP`).
 
 For every theorem the index stores name, statement, docstring, file and line, whether its proof contains `sorry`, and the PaperLib megatheorems it textually depends on (the same approximation as `--paper`).
 
@@ -223,6 +223,20 @@ To refresh the catalog later: `python3 build_paperidx.py --update`. To build onl
 
 Main theorems are chosen heuristically: public theorems in `Main*` modules, docstrings that say "Main Theorem", names the README mentions in backticks, then the rest. Treat the list as a starting point.
 
+### 4d. Recall check for the paper repos (`eval_recall.py`)
+
+`python3 eval_recall.py [--no-emb]` runs `--lookup` (top 10) on the claims in `eval_claims.json`: 8 claims whose answer lives in a formal-papers-2024/25/26 paper (E1–E8, picked from those papers' own theorem docstrings) plus the 26 test-set claims. For each claim it records the best rank of a hit whose name matches an expected declaration name, with the paper index off ("before") and on ("after"). Claims with no expected name (U and T classes) are skipped, so 27 claims are scored. Output: `eval_recall_result.json`.
+
+| | keyword only (`--no-emb`) | with embeddings |
+|---|---|---|
+| found in top 10, paper index off | 9 / 27 | 10 / 27 |
+| found in top 10, paper index on | 18 / 27 | 17 / 27 |
+| the 8 paper claims (E1–E8) | 0 → 8 | 0 → 8 |
+| ranks after, E1–E8 (keyword only) | 8, 5, 6, 7, 4, 8, 5, 5 | |
+| ranks after, E1–E8 (with embeddings) | | 7, 3, 3, 6, 1, 6, 4, 1 |
+
+With embeddings the paper theorem is the top result for two of the eight (E5: tower bound for semialgebraic hypergraphs, arXiv:2602.18316; E8: column-stochastic aggregated matrix, arXiv:2412.13564). For the 26 test-set claims, which are almost all PaperLib/Mathlib results, the gain is smaller. The one loss is P5 (Brooks' theorem) with embeddings: the expected PaperLib name `chromaticNumber_eq_maxDegree_add_one_iff` was at rank 7 before and was pushed out of the top 10 by two paper theorems. One of them is Brooks' theorem itself (`Papers.arxiv_2411_14889.thm_brooks_colorable`, rank 7), and the top result both before and after is the PaperLib statement of Brooks' theorem `SimpleGraph.colorable_maxDegree_of_connected_of_not_complete_of_not_oddCycle`. The name-based scoring does not count this as found.
+
 ### 5. Known limits
 
 - **The test set is self-chosen** (26 claims I wrote, with expected verdicts). After a first run and a rerun of three failures, 25/26 were correct and 26/26 acceptable (see Results). That is not an independent eval.
@@ -233,6 +247,7 @@ Main theorems are chosen heuristically: public theorems in `Main*` modules, docs
 - **Time:** typically **4–6 minutes per claim** (median 4.4 min in the test; range about 1.5–20 min), dominated by the thinking re-check of accepted matches. Search is 30–60 s once indexes are warm.
 - **The judge is a 35B local model**, not a formal checker of “same meaning”. The axiom step is exact; the match is not. Custom definitions (e.g. `IsWagnerPlanar`) are judged from names and docstrings.
 - **Paper-repo hits** are labelled `paper arXiv:<id>` and judged like any other candidate. A PROVED verdict from a paper hit rests on the paper's declared axioms (formalization.yaml), not on a Lean run here; per-theorem megatheorem dependencies in a paper that declares megatheorems come from a source scan and can miss some. Papers can restate PaperLib/Mathlib results under other names (duplicates are collapsed by statement text only when they are identical), and 28% of paper theorems have no docstring, so the keyword match leans on the name and statement.
+- **Source quota:** lookup reserves at least n/4 of the top n (min 1) for each source class. When paper theorems enter, they can push a lower-ranked PaperLib/Mathlib hit out of the top n (seen for P5 with n = 10).
 - **`--lookup`**: no judge, so a high rank only means similar wording or meaning; `not checked` is not a clean-axioms guarantee; the ranking favors PaperLib docstring matches.
 - **`--paper`**: megatheorem dependencies per theorem come from matching identifiers in the source text, not from the kernel. In a check against `#print axioms` on 8 PaperLib corollaries it found 7 of the 9 megatheorem dependencies and reported none that were wrong; a few dependencies that go through instances, `open` namespaces or macros are missed. The paper-level `declared axioms` line (from the paper's `formalization.yaml`) is more reliable. Main-theorem selection is a heuristic. Papers' own axioms are not re-checked with Lean here. Titles are matched against the catalog first; the arXiv API is only a fallback.
 - First axiom check of a new PaperLib module needs network (lazy cache). Section `variable`s are not shown to the judge.

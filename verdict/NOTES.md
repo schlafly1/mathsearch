@@ -45,3 +45,10 @@
   (pid 2745226, log /srv/verdict/logs/papers_build.log, ~160 s/chunk, 52 chunks, chunk 9 done at 23:47). eval_claims.json + eval_recall.py written; BM25-only
   eval done (found in top 10: 9 -> 18 of 27). Smoke verdict runs with paper hits OK (E3 UNKNOWN faithful; E1/E2 in /srv/verdict/e_*.md).
   TODO after embeddings DONE: eval_recall.py with embeddings, README (sections 4b/4c/5 + sizes), full 26-claim rerun (nohup run_tests.py --out=runs4), commit+push.
+- 00:20 PT: code committed+pushed as b9ce9bd (before final eval/README numbers). Remaining: embeddings finish, eval with emb, runs4, final commit.
+- 00:38 PT: resumed after interrupt; emb_papers still running under nohup (see log).
+- 00:39 PT: user: skip the 26-claim run (other worker does it). After emb_papers finishes (~01:45 PT): eval_recall.py with embeddings, update README/NOTES, commit+push excluding NOTES_formalize.md/FORMALIZE.md.
+- 01:37 PT: emb_papers finished (52/52 chunks, DONE 01:33:54). Started eval_recall.py with embeddings (/srv/verdict/logs/eval_emb.log).
+- 01:45 PT: eval_recall.py with embeddings finished: found in top 10 of 27 scored claims: before 10, after 17 (keyword-only earlier: 9 -> 18). E1-E8 paper claims 0 -> 8.
+  P5 loss (emb): expected PaperLib name pushed out by paper theorems; paper copy of Brooks at rank 7, top-1 is PaperLib Brooks. README 4d added. 26-claim run skipped per user.
+  Next: commit README/NOTES/eval_recall_result.json (skip other worker's NOTES_formalize.md, FORMALIZE.md, results_runs_base.*, runs_base/, runs_fzm/), push.
