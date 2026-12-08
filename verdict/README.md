@@ -44,6 +44,8 @@ cp env.example env.sh   # edit, then: source env.sh
 | `PREMISES_SQLITE` | similar, else `verdict/data/premises.sqlite` | FTS over those declarations. |
 | `VERDICT_DATA` | `$PAPERLIB_HOME/verdict-data` | `declidx.sqlite`, `pldoc.sqlite`, `paperidx.sqlite`, headline embeddings. |
 | `PAPERS_HOME` | `$PAPERLIB_HOME/papers` | Sparse blob-less clones of formal-papers-2024/2025/2026 (for `--paper`). |
+| `PAPDECL_SQLITE` | `$VERDICT_DATA/papdecl.sqlite` | Theorems of the paper repos (for `--lookup` and the verdict search; `./build_indexes.sh --papers`). |
+| `PAPER_EMB` | `$VERDICT_DATA/pemb` | Embeddings of paper-theorem headlines. |
 | `PAPER_YEARS` | `2024,2025,2026` | Which paper repos `build_paperidx.py` indexes. |
 | `REPOS_META` | `verdict/data/repos_meta.tsv` | Repo name, GitHub URL, SHA (for links). |
 
@@ -113,6 +115,17 @@ python3 build_paperidx.py             # $VERDICT_DATA/paperidx.sqlite and $PAPER
 
 If you already built the other indexes before this step existed, run just this command.
 
+**C3. Theorems of the paper repos (optional; makes them searchable by `--lookup` and the verdict search)** (`build_paperdecls.py`, `emb_papers.py`, or `./build_indexes.sh --papers [--embeddings]`)
+
+```sh
+python3 build_paperdecls.py --fetch   # downloads the Lean sources, then indexes every theorem (needs paperidx.sqlite from C2)
+python3 emb_papers.py                 # optional: nomic embeddings of ~212k headline theorems (resumable; run only 1-2 at once)
+```
+
+Size and time (measured): download about **1.3 GB** (git packs of the three repos, blob-filtered and sparse: only `Papers/**/*.lean`, `formalization.yaml` and `README.md` are fetched); about **7.4 GB** on disk under `$PAPERS_HOME` (working trees plus `.git`); the index `papdecl.sqlite` is about **5.4 GB** (3.5 million theorems and lemmas from 13,281 papers, with a full-text index) and takes about 10 minutes to build on 5 cores; the embeddings are about 0.3 GB and take about 2-3 hours against spark-2251 (about 25 texts per second, shared with other jobs). Budget **15 GB** of free disk for the whole step. Without the embeddings, paper theorems are still found by keyword (BM25); with them, also by meaning. Each paper theorem gets a `headline` flag for embedding: its documented theorems and top-ranked ones, at most 16 per paper (`PAPER_HL_CAP`).
+
+For every theorem the index stores name, statement, docstring, file and line, whether its proof contains `sorry`, and the PaperLib megatheorems it textually depends on (the same approximation as `--paper`).
+
 **D. Lean path for axiom checks** — already done by `setup_paperlib.sh`. To refresh:
 
 ```sh
@@ -178,16 +191,18 @@ python3 verdict.py --lookup "..." --check-axioms --top-k 3        # also run #pr
 python3 lookup.py "..."                                           # same thing, standalone
 ```
 
-Each result shows the full name, source (`PaperLib`, `Mathlib`, or another indexed repo), the Lean statement (long binder lists are elided and the conclusion is kept), the docstring headline, a GitHub link to file and line at the pinned commit, and the axiom status:
+Each result shows the full name, source (`PaperLib`, `Mathlib`, another indexed repo, or `paper arXiv:<id>` for a theorem from a formal-papers-2024/2025/2026 paper, shown with the paper's title and a link at that repo's pinned commit), the Lean statement (long binder lists are elided and the conclusion is kept), the docstring headline, a GitHub link to file and line at the pinned commit, and the axiom status:
 
 | Status | Meaning |
 |---|---|
 | `megatheorem` / `megatheorem corollary` | taken from the PaperLib index (no Lean run): an axiom-backed, unproved result, or something proved from one |
 | `sorry` | the declaration is an unfinished `sorry` (read from the index) |
 | `not checked` | nothing suspicious in the index, but `#print axioms` was not run; this is **not** a proof that it is axiom-clean |
+| `standard axioms (paper-level, from formalization.yaml)` | paper-repo hit: the paper's `formalization.yaml` declares only the three standard axioms, so every theorem in it is axiom-clean. This is DeepMind's declaration, not re-checked by Lean here |
+| `depends on megatheorem (...)` / `not verified (paper declares non-standard axioms ...)` | paper-repo hit in a paper that declares megatheorems: the theorem's own dependencies are listed when the source scan finds them; otherwise its status is not verified |
 | `standard axioms only` / `non-standard axioms: ...` | from `--check-axioms` (kernel `#print axioms`, via `axioms.py`; the first check of a PaperLib module may take a minute while its oleans are fetched; results are cached in `cache/axioms.json`). Repos that are not built here show `not checked (...)` |
 
-The ranking is the same reciprocal-rank fusion as the full tool. Hits that are `sorry` exercises are listed after the others, and at least a third of the results come from PaperLib and a third from Mathlib/other repos when both have candidates. Typical time is about 5–6 s per query with embeddings on a warm box and under 1 s with `--no-emb`; the first query after the OS cache has been evicted can take 10–20 s while the indexes are read from disk (the embedding matrices, about 1.8 GB as float32, are loaded on every run; set `VERDICT_EMB_F16=1` to keep them as float16 and use less RAM, slower).
+The ranking is the same reciprocal-rank fusion as the full tool. Hits that are `sorry` exercises are listed after the others, and at least n/4 of the results (minimum 1) come from each of PaperLib, the paper repos and Mathlib/other repos when each has candidates. Typical time is about 5–6 s per query with embeddings on a warm box and under 1 s with `--no-emb`; the first query after the OS cache has been evicted can take 10–20 s while the indexes are read from disk (the embedding matrices, about 1.8 GB as float32, are loaded on every run; set `VERDICT_EMB_F16=1` to keep them as float16 and use less RAM, slower).
 
 ### 4c. arXiv paper search
 
@@ -212,11 +227,12 @@ Main theorems are chosen heuristically: public theorems in `Main*` modules, docs
 
 - **The test set is self-chosen** (26 claims I wrote, with expected verdicts). After a first run and a rerun of three failures, 25/26 were correct and 26/26 acceptable (see Results). That is not an independent eval.
 - **False claims are the weak point.** Direct negations (there are infinitely many primes; no positive solutions of x⁴+y⁴=z⁴) can work. Counterexamples that need an extra instantiation step (e.g. “every finite graph is 4-colourable”, via K₅) are usually reported as UNKNOWN. In an early run the tool also marked “the harmonic series converges” as PROVED, because the query rewrite quietly corrected the claim; that is fixed in the current judge prompt, but it is the kind of mistake to watch for.
-- **UNKNOWN = not found here.** Coverage is PaperLib @73c76b4, Mathlib v4.36.0, and whatever else you index. The formal-papers-2024/2025/2026 *paper* repos are only searched by `--paper` (by arXiv id or title); their theorems are not part of `--lookup` or the verdict search. A paper that is not in PaperLib tells you nothing.
+- **UNKNOWN = not found here.** Coverage is PaperLib @73c76b4, Mathlib v4.36.0, and whatever else you index. The formal-papers-2024/2025/2026 paper repos are searched by `--paper` and, if you ran the C3 step (`--papers`), their theorems are part of `--lookup` and the verdict search too (all 3.5M theorems by keyword, about 212k headline theorems also by meaning). Without that step they are not. A paper that is in none of these tells you nothing.
 - **Other repos’ axioms are not kernel-checked.** Only PaperLib, Mathlib and Batteries are compiled here. A hit in FLT or carleson is reported CONDITIONAL with a note, even if its own proof has no `sorry`.
 - **The Lean statement can still be wrong.** A clean axiom check means the *proof* is fine; it does not mean the formal statement is what the informal claim intended. PaperLib is AI-generated and its authors say to expect mistakes. Read the Lean statement.
 - **Time:** typically **4–6 minutes per claim** (median 4.4 min in the test; range about 1.5–20 min), dominated by the thinking re-check of accepted matches. Search is 30–60 s once indexes are warm.
 - **The judge is a 35B local model**, not a formal checker of “same meaning”. The axiom step is exact; the match is not. Custom definitions (e.g. `IsWagnerPlanar`) are judged from names and docstrings.
+- **Paper-repo hits** are labelled `paper arXiv:<id>` and judged like any other candidate. A PROVED verdict from a paper hit rests on the paper's declared axioms (formalization.yaml), not on a Lean run here; per-theorem megatheorem dependencies in a paper that declares megatheorems come from a source scan and can miss some. Papers can restate PaperLib/Mathlib results under other names (duplicates are collapsed by statement text only when they are identical), and 28% of paper theorems have no docstring, so the keyword match leans on the name and statement.
 - **`--lookup`**: no judge, so a high rank only means similar wording or meaning; `not checked` is not a clean-axioms guarantee; the ranking favors PaperLib docstring matches.
 - **`--paper`**: megatheorem dependencies per theorem come from matching identifiers in the source text, not from the kernel. In a check against `#print axioms` on 8 PaperLib corollaries it found 7 of the 9 megatheorem dependencies and reported none that were wrong; a few dependencies that go through instances, `open` namespaces or macros are missed. The paper-level `declared axioms` line (from the paper's `formalization.yaml`) is more reliable. Main-theorem selection is a heuristic. Papers' own axioms are not re-checked with Lean here. Titles are matched against the catalog first; the arXiv API is only a fallback.
 - First axiom check of a new PaperLib module needs network (lazy cache). Section `variable`s are not shown to the judge.
@@ -252,6 +268,6 @@ Misses of note: F2 (“the harmonic series converges”) was wrongly PROVED in r
 
 ## Files
 
-`verdict.py` (CLI) · `lookup.py` (fast lookup) · `paper.py` · `megadeps.py` · `build_paperidx.py` · `search.py` · `axioms.py` · `llm.py` · `config.py` · `testset.json` · `run_tests.py` · `summarize.py` · `recall.py` · `build_indexes.sh` · `build_docidx.py` · `build_declidx.py` · `emb_headlines.py` · `scripts/setup_paperlib.sh` · `scripts/build_mathlib_decls.py` · `scripts/build_premises.py` · `scripts/write_leanpath.py` · `scripts/lake-config.toml` · `env.example`.
+`verdict.py` (CLI) · `lookup.py` (fast lookup) · `paper.py` · `megadeps.py` · `build_paperidx.py` · `build_paperdecls.py` · `emb_papers.py` · `build_papers.sh` · `eval_recall.py` · `eval_claims.json` · `search.py` · `axioms.py` · `llm.py` · `config.py` · `testset.json` · `run_tests.py` · `summarize.py` · `recall.py` · `build_indexes.sh` · `build_docidx.py` · `build_declidx.py` · `emb_headlines.py` · `scripts/setup_paperlib.sh` · `scripts/build_mathlib_decls.py` · `scripts/build_premises.py` · `scripts/write_leanpath.py` · `scripts/lake-config.toml` · `env.example`.
 
 Large indexes and caches are not in git (see `.gitignore`).

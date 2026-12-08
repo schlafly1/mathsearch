@@ -1,0 +1,47 @@
+# Theorem verdict prototype — running notes (2026-12-06 PT)
+- Code: llm.py (Ollama client, num_ctx 32768 always, streaming, 90 s idle abort, retries), search.py (PaperLib + Mathlib/other repos hybrid retrieval,
+  RRF fusion, duplicate collapse), axioms.py (`#print axioms`, cache cache/axioms.json), verdict.py (pipeline + CLI), testset.json (26 claims), run_tests.py, summarize.py.
+- Side index built: /srv/verdict/declidx.sqlite (fullname -> decl id/sorry for reuse/decls.sqlite; 644k rows). Nothing else written outside this folder
+  except temp .lean files in /srv/paperlib/proj/AutoP (deleted after each check).
+- Smoke test (EKR) 13:25 PT: PROVED via Mathlib Finset.erdos_ko_rado + PaperLib duplicate, 228 s (confirm step 135 s) -> added early stop after a
+  high-confidence standard-axiom match.
+- 13:32 PT: test run started: `nohup python3 run_tests.py > logs/run1.log 2>&1 &` (resumable; skips ids with runs/<id>.json; `--redo` to force).
+- RESUME: same command. Then `python3 summarize.py` -> results.md / results.csv.
+- 13:45 PT: built /srv/verdict/pldoc.sqlite (FTS5 over 2.49M PaperLib theorem docstrings, bold headline column; 21 s). First test run (P1,P2 UNKNOWN: retrieval misses; P3 hung on FTS OR-query with very common tokens) killed at ~13:44.
+  Fixes: df-based token filter (fts5vocab, drop tokens in >3% docs), docstring BM25 ranker, junk-name penalty (witness/example/_def).
+- 13:50 PT: headline embeddings: emb_headlines.py (276k PaperLib theorems whose docstring starts with **Name** + megatheorems/corollaries) -> /srv/verdict/emb/h_*.npy,
+  2 workers (nohup, logs/emb_h0.log, emb_h1.log; resumable: `nohup python3 emb_headlines.py 0 2 &` and `... 1 2 &`). ~175 s/chunk/worker, 68 chunks -> ~1.7 h. search.py picks up new chunks automatically.
+- 13:59 PT: recall check (recall.py): reference decl in candidate pool for 18/19 PROVED/COND/FALSE claims (F4 missed). Expansion now asks for usual names + docstring-style query; k=24.
+- 14:00 PT: full test run 2 started: nohup python3 run_tests.py > logs/run2.log (old P1/P2/smoke in runs/old/).
+- 14:07 PT (after interruption): run2 alive (P1-P3 done, all PROVED), emb workers alive.
+- 14:25 PT: P5 retrieval took ~12 min: Spark stalled ~14:05-14:20 (qwen unloaded; embed workers hung after chunk 8). Tokenizer fix applied mid-run (trailing apostrophe 'Brooks'' dropped the key token; no fallback to near-universal tokens): NOT active in run2 (module already loaded); used by reruns.
+- 14:48 PT: paused headline embedding workers (killed; resumable) to give the judge Spark to itself; run2 uses whatever chunks exist (~13/68, the search reloads chunks as they appear, so early claims saw fewer). C1-C2 CONDITIONAL correct; P1-P6 PROVED.
+- 14:59 PT (after 2nd interruption): run2 alive, C3-C4 CONDITIONAL, C5 running.
+- 15:38 PT: run2 progress: 15/26 done
+- 15:55 PT: run2 failures so far: F1 UNKNOWN (confirm budget of 4 spent on mathematics_in_lean exercise copies (sorry/unchecked) and megatheorem-based "stronger" lemmas; Mathlib Nat.exists_infinite_primes never confirmed),
+  F2 PROVED (!) — expansion "restated" the false claim as its correction (divergence) and the judge matched ¬LSeriesConverges as "exact".
+  Fixes in code (NOT active in run2): faithful-restatement instruction; judge told CLAIM wins over restatement and ¬-statements are negation; confirm step sees only the claim;
+  confirm queue prefers kernel-checkable non-megatheorem candidates, cap 6; teaching repos (mathematics_in_lean, math2001, GlimpseOfLean, ...) dropped from retrieval.
+  Plan: after run2, rerun failures with fixes as run3 (runs3/), report both.
+- 16:00 PT: README.md drafted (results placeholder).
+- 16:17 PT: run2 23/26
+- 16:40 PT: run2 done: 23/26 correct (24 acceptable). results.md/results.csv (= results_runs.*). run3 started (nohup, logs/run3.log, --out=runs3): F1 F2 F4 with the fixes.
+- 17:06 PT: run3 done: F1 FALSE (weak evidence), F2 FALSE, F4 UNKNOWN. Combined 25/26 correct (results_runs_runs3.md/.csv). README filled. Headline embeddings resumed with 1 worker (nohup, logs/emb_h_resume.log; 16/68 chunks done) since no judge is running; kill with pkill -f emb_headlines.py if it slows queries. Not pushed to GitHub.
+
+## Recall work (2026-12-07/08, PT)
+- Part A (headline embeddings): /srv/verdict/emb was already complete when this work started: 68/68 chunks (h_0..h_67), 276,124 rows = the full
+  `select ... where kind in (theorem,lemma,megatheorem) and private=0 and (doc like '**%' or mega or mega_cor)` set of paperlib.sqlite; DONE file written 12-07 19:25.
+  search.py `emb_sets()` loads them (count-based reload) and `pl_hemb` is in both `lookup` and `verdict` retrieval (Searcher.search). Nothing to resume.
+- Part B (paper repos): sources of formal-papers-2024/2025/2026 fetched into $PAPERS_HOME (= /srv/paperlib/papers/fp-<year>) with
+  `git sparse-checkout add /arxiv/*/Papers/ /other/*/Papers/ ...` + `git checkout` (one batched blob fetch per repo, 12-07 22:59-23:09 PT):
+  ~1.3 GB pack data downloaded in total (.git: 399/411/467 MB), 7.4 GB on disk with the working trees (2.3/2.4/2.7 GB).
+- New files: build_paperdecls.py (extract theorems+deps -> $VERDICT_DATA/papdecl.sqlite: pdecl + FTS pp), emb_papers.py (nomic embeddings of the
+  headline theorems -> $VERDICT_DATA/pemb/p_<k>.npy, resumable, 1-2 streams), build_papers.sh (wrapper, optional `--papers` in build_indexes.sh).
+  search.py: pap_hit/pap_bm25/pap_emb fused into Searcher.search; hit source = "paper arXiv:<id>" (or "paper <dir-name>" for non-arXiv `other/` papers).
+  axioms.py: paper hits get their status from formalization.yaml (status.axioms, sorry_count) + the textual megatheorem deps; never cached.
+- Resume: `source /workspace/leanmatch/verdict_env.sh`; build: `python3 build_paperdecls.py` (10-15 min, log /srv/verdict/logs/papers_build.log);
+  embeddings: `nohup python3 emb_papers.py > /srv/verdict/logs/emb_papers.log &` (skips finished chunks; check `ls /srv/verdict/pemb | wc -l`, DONE file).
+- 23:48 PT status: papdecl.sqlite built (13,281 papers, 3,502,247 theorems, 5.4 GB, 212,450 headline theorems to embed). emb_papers.py running under nohup
+  (pid 2745226, log /srv/verdict/logs/papers_build.log, ~160 s/chunk, 52 chunks, chunk 9 done at 23:47). eval_claims.json + eval_recall.py written; BM25-only
+  eval done (found in top 10: 9 -> 18 of 27). Smoke verdict runs with paper hits OK (E3 UNKNOWN faithful; E1/E2 in /srv/verdict/e_*.md).
+  TODO after embeddings DONE: eval_recall.py with embeddings, README (sections 4b/4c/5 + sizes), full 26-claim rerun (nohup run_tests.py --out=runs4), commit+push.

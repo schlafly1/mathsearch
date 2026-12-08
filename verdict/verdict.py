@@ -64,7 +64,7 @@ def confirm(claim, ex, g):
 def ev(g, j, ax=None, which=None):
     h = which or g["rep"]
     return {"name": h["fullname"], "source": h["source"], "module": h["module"], "file": f"{h['path']}:{h['line']}", "url": h["url"],
-            "kind": h["kind"], "megatheorem": h["mega"], "statement": " ".join((h["stmt"] or "").split())[:1500],
+            "kind": h["kind"], "megatheorem": h["mega"], "paper_title": (h.get("paper") or {}).get("title"), "statement": " ".join((h["stmt"] or "").split())[:1500],
             "duplicates": [f"{d['source']}:{d['fullname']}" for d in [g["rep"]] + g["dups"] if d["fullname"] != h["fullname"]][:12],
             "relation": j.get("relation"), "confidence": j.get("confidence"), "reason": j.get("reason"), "axioms": ax}
 def best_axioms(S, g):
@@ -96,7 +96,7 @@ def run(claim, arxiv=None, title=None, use_emb=True, k=24, log=print, S=None):
     t["judge"] = time.time() - t2
     for i, g in enumerate(groups, 1): g["j"] = J.get(i, {"relation": "different", "confidence": "low", "reason": "(no judgement returned)"})
     acc = [g for g in groups if g["j"]["relation"] in ACCEPT + ("negation",)]
-    checkable = lambda g: g["rep"]["source"] in ("Mathlib", "Batteries", "PaperLib")
+    checkable = lambda g: g["rep"]["source"] in ("Mathlib", "Batteries", "PaperLib") or g["rep"]["source"].startswith("paper ")
     acc.sort(key=lambda g: (-CONF.get(g["j"]["confidence"], 0), not checkable(g), g["rep"]["mega"] or g["rep"]["mega_cor"], g["j"]["relation"] != "exact", -g["score"]))
     t3 = time.time(); confirmed = []; pro, negs = [], []; tax = 0.0
     for g in acc[:6]:
@@ -119,6 +119,7 @@ def run(claim, arxiv=None, title=None, use_emb=True, k=24, log=print, S=None):
     if std and (not nstd or CONF[std[0]["confidence"]] >= CONF[nstd[0]["confidence"]]):
         verdict, evid = "PROVED", std
         why = f"{std[0]['source']} declaration {std[0]['name']} ({std[0]['relation']} match) uses only the standard axioms."
+        if std[0]["source"].startswith("paper "): why += " (paper-level: the paper's formalization.yaml declares only standard axioms; not re-checked by Lean here)"
     elif nstd:
         verdict, evid = "FALSE", nstd; why = f"{nstd[0]['source']} declaration {nstd[0]['name']} proves the negation with standard axioms only."
     elif cond:
@@ -142,6 +143,7 @@ def to_md(r):
         axs = ", ".join(a.get("axioms", [])) or ("none" if a.get("status") == "standard" else "-")
         s = [f"### {label}: `{e['name']}`", f"- source: {e['source']}  file: `{e['file']}`" + (f"  module: `{e['module']}`" if e["module"] else ""),
              f"- link: {e['url'] or 'n/a'}", f"- match: **{e['relation']}**, confidence {e['confidence']}: {e['reason']}"]
+        if e.get("paper_title"): s.append(f"- paper: {e['paper_title']}")
         if a: s.append(f"- axioms ({a.get('checked', '')}): {a.get('status')} [{axs}]" + (f"; megatheorems: {', '.join(a['megatheorems'])}" if a.get("megatheorems") else ""))
         if e["duplicates"]: s.append(f"- near-duplicates collapsed: {', '.join(e['duplicates'][:6])}" + (" ..." if len(e["duplicates"]) > 6 else ""))
         s.append("```lean\n" + e["statement"][:900] + "\n```"); return "\n".join(s)
@@ -150,6 +152,8 @@ def to_md(r):
         o.append("### Closest rejected candidates")
         for e in r["rejected_candidates"][:5]:
             o.append(f"- `{e['name']}` ({e['source']}, {e['url'] or e['file']}): {e['relation']} ({e['confidence']}): {e['reason']}\n  `{body(e['statement'])[:220]}`")
+    if r.get("formal"):
+        import formalize; o.append("\n".join(formalize.summary_lines(r["formal"])))
     tm = r["timing_s"]; o.append(f"\n_{r['n_candidates']} candidate groups; time {tm.get('total')} s (expand {tm.get('expand')}, retrieve {tm.get('retrieve')}, judge {tm.get('judge')}, confirm {tm.get('confirm')}, axioms {tm.get('axioms')}); model {r['model']}_")
     return "\n\n".join(o)
 def main():
@@ -157,14 +161,25 @@ def main():
     ap.add_argument("--lookup", action="store_true", help="fast lookup mode: ranked matches with axiom status, no LLM judge (see lookup.py)")
     ap.add_argument("--paper", metavar="ID_OR_TITLE", help="arXiv paper search: formalization, main theorems, megatheorem dependencies (see paper.py)")
     import lookup as _lk, paper as _pp; _lk.add_args(ap); _pp.add_args(ap)
+    ap.add_argument("--formalize", action="store_true", help="also translate the claim into Lean and try type search / exact? / a quick Goedel proof (see formalize.py)")
+    ap.add_argument("--prove-secs", type=float, default=360, help="Goedel budget for --formalize (seconds; 0 = no prover)")
     ap.add_argument("--json", nargs="?", const="-", help="write JSON to this file; bare --json (or -) prints JSON on stdout"); ap.add_argument("--md"); ap.add_argument("--no-emb", action="store_true"); ap.add_argument("-q", action="store_true")
     a = ap.parse_args()
     if a.paper:
         return _pp.run_cli(a, a.paper)
     if not a.claim: ap.error("give a claim (or --paper ID_OR_TITLE)")
     if a.lookup:
-        return _lk.run_cli(a, a.claim)
-    r = run(a.claim, a.arxiv, a.title, use_emb=not a.no_emb, log=(lambda *x: None) if a.q else (lambda *x: print("..", *x, file=sys.stderr)))
+        _lk.run_cli(a, a.claim)
+        if a.formalize:   # lookup + formal step (translation, type search, exact?, optional Goedel), no judge
+            import formalize
+            fz = formalize.run(a.claim, S=Searcher(use_emb=not a.no_emb), prove_secs=a.prove_secs, log=(lambda *x: None) if a.q else (lambda *x: print("..", *x, file=sys.stderr)))
+            print("\n" + "\n".join(formalize.summary_lines(fz)))
+        return
+    lg = (lambda *x: None) if a.q else (lambda *x: print("..", *x, file=sys.stderr)); S = Searcher(use_emb=not a.no_emb)
+    r = run(a.claim, a.arxiv, a.title, use_emb=not a.no_emb, log=lg, S=S)
+    if a.formalize:
+        import formalize
+        r = formalize.merge(r, formalize.run_with_base(a.claim, r, S, prove_secs=a.prove_secs, log=lg))
     if a.json == "-": print(json.dumps(r, indent=1, ensure_ascii=False))
     else:
         md = to_md(r); print(md)

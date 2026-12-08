@@ -5,7 +5,7 @@ reciprocal-rank fusion; near-duplicates (same statement text up to the name) are
 import sqlite3, re, json, glob, threading, hashlib, numpy as np, sys, os, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import (PLDB, PLEMB, FTS, DECLS, IDX, DOCIDX, HEMB, AEMB, FP_SHA, ML_SHA,
-                    REPOS_META, OLL)
+                    REPOS_META, OLL, PAPDECL, PAPEMB, PAPERIDX)
 def _eq(q):
     """nomic-embed-text query embedding (same format as autoagent/retrieval.embed_query)."""
     import time
@@ -45,6 +45,8 @@ def emb_sets():
             _C["pl"] = _load("vec", "meta", PLEMB, EMB_DTYPE); _C["mod"] = _load("mod", "mod", PLEMB, EMB_DTYPE); _C["a"] = _load("vec", "meta", AEMB, EMB_DTYPE)
         n = len(glob.glob(HEMB + "h_*.npy"))
         if _C.get("hn") != n: _C["h"] = _load("h", "h", HEMB, EMB_DTYPE); _C["hn"] = n   # headline embeddings (may still be growing)
+        n = len(glob.glob(PAPEMB + "p_*.npy"))
+        if _C.get("pn") != n: _C["p"] = _load("p", "p", PAPEMB, EMB_DTYPE); _C["pn"] = n   # paper-theorem embeddings (optional)
     return _C
 def toks(q): return [t for t in re.findall(r"[\w'₀-₉]+", re.sub(r"['’]s\b", "", q)) if len(t.strip("'")) > 1][:40]
 STOP = set("the a an of and or for to in on with by is are be that this any every all some each its it as at from let then if where which there such".split())
@@ -75,6 +77,22 @@ def link(src, path, line):
         url, sha, pre = REPOS[src]
         if "github.com" in url: return f"{url}/blob/{sha}/{pre}{path}#L{line}"
     return None
+def paper_source(pid): return f"paper arXiv:{pid}" if re.match(r"^(\d{4}\.\d{4,5}|[a-z\-]+(\.[A-Z]{2})?/\d{7})$", pid) else f"paper {pid}"
+def is_paper(src): return src.startswith("paper ")
+STD_AX = {"propext", "Classical.choice", "Quot.sound"}
+def paper_axiom_status(h):
+    """(status, note, megatheorems) for a hit from a paper repo, from the paper's formalization.yaml (`status.axioms`, `sorry_count`) and the theorem's own
+    textual megatheorem dependencies. status: standard | megatheorem | sorry | unchecked. Paper-level standard-only axioms imply every theorem in the paper
+    is axiom-clean; otherwise the theorem's own dependence is only approximated by the source scan."""
+    p = h.get("paper") or {}
+    axs = [a for a in (p.get("axioms") or "").split(",") if a]; nonstd = [a for a in axs if a not in STD_AX]
+    megas = h.get("megas") or []
+    if h.get("sorry"): return "sorry", "its proof contains sorry", []
+    if not nonstd and not p.get("sorry_count"): return "standard", "paper's formalization.yaml declares standard axioms only (paper-level, not a per-theorem kernel check)", []
+    if megas: return "megatheorem", "text scan: depends on " + ", ".join(megas[:4]) + (" ..." if len(megas) > 4 else ""), megas
+    if not nonstd: return "unchecked", f"paper has {p.get('sorry_count')} sorry(s); this theorem's own proof is not verified", []
+    bad = [a for a in nonstd if a != "sorryAx"] or nonstd
+    return "unchecked", "paper declares non-standard axioms " + ", ".join(a.replace(".megatheoremAx", "") for a in bad[:3]) + (" ..." if len(bad) > 3 else "") + "; this theorem's own dependence is not verified", []
 STMT_HEAD = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|public|nonrec)\s+)*(?:theorem|lemma|megatheorem)\s+\S+\s*", re.S)
 def body(stmt): return " ".join(STMT_HEAD.sub("", stmt or "").split())
 def dupkey(stmt): return hashlib.md5(re.sub(r"\s+", "", body(stmt)).encode()).hexdigest()[:16] if len(body(stmt)) > 25 else None
@@ -88,6 +106,14 @@ class Searcher:
         if self.pl is None:
             raise FileNotFoundError(f"PaperLib index not found at {PLDB}. Set PAPERLIB_DB or run build_indexes.sh (see README).")
         self.use_emb = use_emb
+        self.pap = ro(PAPDECL); self.paperinfo = {}; self.psha = {}
+        if self.pap is not None:
+            self.pap.execute("create virtual table if not exists temp.v using fts5vocab(main, pp, row)")
+            self.n_pap = self.pap.execute("select count(*) from pdecl").fetchone()[0]
+            self.psha = dict(self.pap.execute("select k, v from pmeta where k like 'sha-%'"))
+            pi = ro(PAPERIDX)
+            if pi is not None:
+                for pid, dr, title, axs, sc in pi.execute("select pid, dir, title, axioms, sorry_count from paper"): self.paperinfo[(pid, dr)] = {"pid": pid, "title": title, "axioms": axs or "", "sorry_count": sc}
         self.pl.execute("create virtual table if not exists temp.v using fts5vocab(main, p, row)")
         if self.fts:
             self.fts.execute("create virtual table if not exists temp.v using fts5vocab(main, p, row)")
@@ -119,6 +145,15 @@ class Searcher:
         mod = (repo + "." + path[:-5].replace("/", ".")) if repo in ("Mathlib", "Batteries") else None
         return {"source": repo, "fullname": fullname, "module": mod, "path": path, "line": line, "stmt": f"{kw} {fullname} {stmt}",
                 "kind": kw, "mega": False, "mega_cor": False, "doc": "", "sorry": sorry, "url": link(repo, path, line)}
+    def pap_hit(self, i):
+        r = self.pap.execute("select pid, repo, year, dir, fullname, kind, module, path, line, stmt, doc, sorry, megas from pdecl where id=?", (int(i),)).fetchone()
+        if not r: return None
+        pid, repo, year, dr, fn, kind, mod, path, line, stmt, doc, sorry, megas = r
+        sha = self.psha.get("sha-" + str(year), "HEAD")
+        return {"source": paper_source(pid), "fullname": fn, "module": mod, "path": path, "line": line, "stmt": stmt or "", "kind": kind,
+                "mega": False, "mega_cor": False, "doc": (doc or "")[:600], "sorry": bool(sorry), "megas": [m for m in (megas or "").split(",") if m],
+                "paper": self.paperinfo.get((pid, dr), {"pid": pid, "title": "", "axioms": "", "sorry_count": None}), "paper_repo": repo,
+                "url": f"https://github.com/google-deepmind/{repo}/blob/{sha}/{path}#L{line}"}
     # ---- rankers (each returns ordered list of hits)
     def pl_bm25(self, q, k=15):
         f = self.fq_pl(q)
@@ -161,6 +196,23 @@ class Searcher:
             if h: out.append(h)
             if len(out) >= k: break
         return out
+    def pap_bm25(self, q, k=15):
+        """BM25 over theorems of the formal-papers-2024/25/26 repos (name, docstring, statement, paper title)"""
+        if self.pap is None: return []
+        f = ftsq(q, self.pap, self.n_pap)
+        if not f: return []
+        out = []
+        for (i,) in self.pap.execute("select rowid from pp where pp match ? order by bm25(pp, 3.0, 2.0, 3.0, 1.0, 1.5) limit 120", (f,)):
+            h = self.pap_hit(i)
+            if h: out.append(h)
+            if len(out) >= k: break
+        return out
+    def pap_emb(self, v, k=10):
+        if self.pap is None: return []
+        ids, V = emb_sets()["p"]
+        if v is None or not len(ids): return []
+        s = (V @ v.astype(V.dtype)).astype(np.float32)
+        return [h for h in (self.pap_hit(ids[j]) for j in np.argsort(-s)[:k * 2]) if h][:k]
     def repo_bm25(self, q, k=15):
         if not self.fts: return []
         f = self.fq_fts(q)
@@ -217,8 +269,8 @@ class Searcher:
             if ap: lists.append(self.in_paths(q, ap))
         for q in queries:
             v = safe_eq(q) if self.use_emb else None
-            lists += [self.pl_bm25(q), self.repo_bm25(q), self.pl_doc(q)]
-            if v is not None: lists += [self.pl_emb(v), self.pl_mod(q, v), self.repo_emb(v), self.pl_hemb(v)]
+            lists += [self.pl_bm25(q), self.repo_bm25(q), self.pl_doc(q), self.pap_bm25(q)]
+            if v is not None: lists += [self.pl_emb(v), self.pl_mod(q, v), self.repo_emb(v), self.pl_hemb(v), self.pap_emb(v)]
         for n in names:
             try: lists.append(self.by_name(n))
             except sqlite3.Error: pass

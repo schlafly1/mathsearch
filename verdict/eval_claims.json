@@ -1,0 +1,233 @@
+[
+ {
+  "id": "E1",
+  "claim": "The Waldschmidt constant of the Böröczky ideal I_n equals n/3 whenever n ≥ 12 and 6 divides n.",
+  "expect": [
+   "2510.17029"
+  ]
+ },
+ {
+  "id": "E2",
+  "claim": "The Bernstein operator B_n preserves positive-definiteness on the circle S^1 for every n ≥ 1.",
+  "expect": [
+   "2608.04836"
+  ]
+ },
+ {
+  "id": "E3",
+  "claim": "Assuming the Riemann Hypothesis, the 2k-th moment of the zeta function on the critical line over [T,2T] is bounded above by T (log T)^(k^2) times an exponential factor depending only on k.",
+  "expect": [
+   "2407.20023"
+  ]
+ },
+ {
+  "id": "E4",
+  "claim": "The Kansa collocation matrix built from Gaussian radial basis functions at random interior nodes is almost surely nonsingular.",
+  "expect": [
+   "2405.18550"
+  ]
+ },
+ {
+  "id": "E5",
+  "claim": "Every finite r-uniform semialgebraic hypergraph of bounded description complexity contains a large homogeneous subset, with a tower-type bound independent of the ambient dimension.",
+  "expect": [
+   "2602.18316"
+  ]
+ },
+ {
+  "id": "E6",
+  "claim": "Fundamental theorem of cubology: a rearrangement of the Rubik's cube cubies is reachable by legal moves exactly when the permutation parity, edge flip and corner twist conditions hold.",
+  "expect": [
+   "2501.00144"
+  ]
+ },
+ {
+  "id": "E7",
+  "claim": "A real-analytic planar vector field with a non-degenerate center at the origin is locally real-analytically conjugate to a rotational vector field.",
+  "expect": [
+   "2404.02036"
+  ]
+ },
+ {
+  "id": "E8",
+  "claim": "In the closed input-output model the aggregated matrix is column-stochastic.",
+  "expect": [
+   "2412.13564"
+  ]
+ },
+ {
+  "id": "P1",
+  "claim": "Let n > 2k with k ≥ 1. If F is an intersecting family of k-element subsets of an n-element set and F is not a star (no single element lies in every member of F), then |F| ≤ C(n−1,k−1) − C(n−k−1,k−1) + 1.",
+  "expect": [
+   "card_le_hiltonMilner_of_sized_intersecting_not_isStarFamily"
+  ]
+ },
+ {
+  "id": "P2",
+  "claim": "For n > 2k ≥ 2, an intersecting family of k-subsets of an n-set has exactly C(n−1,k−1) members if and only if it consists of all k-subsets containing some fixed element.",
+  "expect": [
+   "erdosKoRado_star_unique"
+  ]
+ },
+ {
+  "id": "P3",
+  "claim": "Cayley's formula: the number of labelled trees on n ≥ 1 vertices is n^(n−2).",
+  "expect": [
+   "card_labeledTrees",
+   "natCard_isTree"
+  ]
+ },
+ {
+  "id": "P4",
+  "claim": "Every finite partially ordered set can be partitioned into w chains, where w is the largest size of an antichain.",
+  "expect": [
+   "exists_chain_partition_card_eq_antichainWidth"
+  ]
+ },
+ {
+  "id": "P5",
+  "claim": "Brooks' theorem: if G is a finite connected graph with maximum degree Δ ≥ 3 and G is not a complete graph, then G can be properly coloured with Δ colours.",
+  "expect": [
+   "chromaticNumber_le_max_cliqueNum_maxDegree",
+   "chromaticNumber_eq_maxDegree_add_one_iff"
+  ]
+ },
+ {
+  "id": "P6",
+  "claim": "The Riemann zeta function has a zero-free region of Vinogradov type: there are c > 0 and an exponent α < 1 such that ζ(s) ≠ 0 whenever Re(s) ≥ 1 − c/(log(|Im s| + 3))^α.",
+  "expect": [
+   "exists_vinogradov_zero_free_region"
+  ]
+ },
+ {
+  "id": "C1",
+  "claim": "The four colour theorem: every finite planar graph can be properly vertex-coloured with four colours.",
+  "expect": [
+   "colorable_four"
+  ]
+ },
+ {
+  "id": "C2",
+  "claim": "For every decimal digit d, there are infinitely many primes whose base-10 expansion does not contain the digit d (Maynard).",
+  "expect": [
+   "maynard_infinite_primes_omitting_decimal_digit"
+  ]
+ },
+ {
+  "id": "C3",
+  "claim": "The Ramsey number R(4,5) is at most 25.",
+  "expect": [
+   "cliqueRamsey_four_five_le"
+  ]
+ },
+ {
+  "id": "C4",
+  "claim": "Every 4-connected planar graph has a Hamiltonian cycle.",
+  "expect": [
+   "tutte_isHamiltonian_of_isVertexConnected_four"
+  ]
+ },
+ {
+  "id": "C5",
+  "claim": "The unordered configuration space of n distinct points in the plane is homotopy equivalent to the classifying space of the braid group on n strands.",
+  "expect": [
+   "megatheorem_corollary",
+   "fox_neuwirth_plane_unordered_homotopyEquiv",
+   "fox_neuwirth_disk_classifying_homotopyEquiv"
+  ]
+ },
+ {
+  "id": "M1",
+  "claim": "Lagrange's four-square theorem: every natural number is a sum of four squares of integers.",
+  "expect": [
+   "sum_four_squares"
+  ]
+ },
+ {
+  "id": "M2",
+  "claim": "Quadratic reciprocity: for distinct odd primes p and q, (p/q)(q/p) = (−1)^(((p−1)/2)((q−1)/2)), where (·/·) is the Legendre symbol.",
+  "expect": [
+   "quadratic_reciprocity"
+  ]
+ },
+ {
+  "id": "M3",
+  "claim": "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial.",
+  "expect": [
+   "aeval_self_charpoly"
+  ]
+ },
+ {
+  "id": "M4",
+  "claim": "Wilson's theorem: for every prime p, (p−1)! ≡ −1 (mod p).",
+  "expect": [
+   "wilsons_lemma",
+   "prime_iff_fac_equiv_neg_one"
+  ]
+ },
+ {
+  "id": "F1",
+  "claim": "There are only finitely many prime numbers.",
+  "expect": [
+   "exists_infinite_primes",
+   "infinite_setOf_prime"
+  ]
+ },
+ {
+  "id": "F2",
+  "claim": "The harmonic series 1 + 1/2 + 1/3 + ... converges.",
+  "expect": [
+   "not_summable_natCast_inv",
+   "tendsto_sum_range_one_div_nat_succ_atTop"
+  ]
+ },
+ {
+  "id": "F3",
+  "claim": "There exist positive integers x, y, z with x^4 + y^4 = z^4.",
+  "expect": [
+   "not_fermat_42"
+  ]
+ },
+ {
+  "id": "F4",
+  "claim": "Every finite simple graph can be properly vertex-coloured with four colours.",
+  "expect": [
+   "chromaticNumber_top"
+  ]
+ },
+ {
+  "id": "U1",
+  "claim": "Every Kakeya set in R^3 (a compact set containing a unit line segment in every direction) has Hausdorff dimension 3 (Wang–Zahl, 2025).",
+  "expect": []
+ },
+ {
+  "id": "U2",
+  "claim": "The bunkbed conjecture is false: there is a finite graph G, vertices u, v and p in (0,1) such that, under independent bond percolation with parameter p on the bunkbed graph of G, the probability that u in the bottom copy reaches v in the top copy exceeds the probability that it reaches v in the bottom copy (Gladkov–Pak–Zimin, 2024).",
+  "expect": []
+ },
+ {
+  "id": "U3",
+  "claim": "The McKay conjecture: for every finite group G and prime p, the number of irreducible complex characters of G of degree not divisible by p equals the corresponding number for the normalizer of a Sylow p-subgroup of G.",
+  "expect": []
+ },
+ {
+  "id": "U4",
+  "claim": "In every finite union-closed family of sets other than {∅}, some element belongs to at least 38% of the member sets.",
+  "expect": []
+ },
+ {
+  "id": "T1",
+  "claim": "Any family of pairwise intersecting k-element subsets of an n-element set has at most C(n−1,k−1) members.",
+  "expect": []
+ },
+ {
+  "id": "T2",
+  "claim": "For every real x ≥ 2 there is a prime p with x ≤ p ≤ x(1 + 1/(25 (log x)^2)).",
+  "expect": []
+ },
+ {
+  "id": "T3",
+  "claim": "For n > 2k ≥ 2, every intersecting family of k-subsets of an n-set has at most C(n−1,k−1) − C(n−k−1,k−1) + 1 members.",
+  "expect": []
+ }
+]

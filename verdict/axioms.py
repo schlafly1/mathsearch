@@ -58,6 +58,12 @@ def check(h):
     with _lock:
         c = _load()
         if key in c: return c[key]
+    if h["source"].startswith("paper "):
+        # paper-repo theorem: not built here; use the paper's declared axioms (formalization.yaml) plus the theorem's textual megatheorem dependencies
+        from search import paper_axiom_status
+        st, note, megas = paper_axiom_status(h)
+        res = {"status": st, "axioms": [], "megatheorems": megas, "other": ["sorryAx (own proof)"] if st == "sorry" else [], "checked": note if st == "standard" else "formalization.yaml + source scan: " + note}
+        return res   # not cached: depends on the paper index, which can be rebuilt
     if h["source"] == "PaperLib" or h["source"] in ("Mathlib", "Batteries"):
         mod = h["module"]; t = time.time()
         if not mod:

@@ -13,6 +13,10 @@ from search import Searcher, body
 
 def index_status(h):
     """axiom status that can be read from the index alone"""
+    if search.is_paper(h["source"]):
+        st, note, _ = search.paper_axiom_status(h)
+        return {"standard": "standard axioms (paper-level, from formalization.yaml)", "megatheorem": "depends on megatheorem (" + note + ")",
+                "sorry": "sorry", "unchecked": "not verified (" + note + ")"}[st]
     if h["mega"]: return "megatheorem"
     if h["mega_cor"]: return "megatheorem corollary"
     if h.get("sorry"): return "sorry"
@@ -46,14 +50,14 @@ def clip(s, n):
     return binders + " " + c
 
 def diversify(groups, n):
-    """top n of the fused ranking, but with at least n//3 hits from PaperLib and n//3 from Mathlib/other repos when the candidate pool has them
-    (the fused ranking is dominated by PaperLib's docstring matches; a mathematician usually wants to see the Mathlib statement too)"""
-    cls = lambda g: g["rep"]["source"] == "PaperLib"
-    chosen = list(range(min(n, len(groups)))); quota = n // 3
-    for want in (True, False):
+    """top n of the fused ranking, but with at least n//4 hits (min 1) from each of PaperLib, the paper repos and Mathlib/other repos when the candidate pool has them
+    (the fused ranking is dominated by PaperLib's docstring matches; a mathematician usually wants to see the Mathlib statement and the paper theorem too)"""
+    cls = lambda g: "PaperLib" if g["rep"]["source"] == "PaperLib" else ("paper" if search.is_paper(g["rep"]["source"]) else "other")
+    chosen = list(range(min(n, len(groups)))); quota = max(1, n // 4)
+    for want in ("PaperLib", "other", "paper"):
         while sum(1 for i in chosen if cls(groups[i]) == want) < quota:
             add = next((i for i in range(len(groups)) if i not in chosen and cls(groups[i]) == want), None)
-            drop = next((i for i in reversed(chosen) if cls(groups[i]) != want), None)
+            drop = next((i for i in reversed(chosen) if cls(groups[i]) != want and sum(1 for j in chosen if cls(groups[j]) == cls(groups[i])) > quota), None)
             if add is None or drop is None: break
             chosen.remove(drop); chosen.append(add)
     return [groups[i] for i in sorted(chosen)]
@@ -78,6 +82,9 @@ def lookup(query, n=10, check_axioms=False, top_k=3, use_emb=True, stmt_chars=40
              "docstring": snippet(h), "axiom_status": index_status(h), "axioms": None,
              "duplicates": [f"{d['source']}:{d['fullname']}" for d in g["dups"]][:6], "score": g["score"]}
         if m: r["paper"] = f"{m.group(1)}.{m.group(2)}"
+        if h.get("paper"):
+            r["paper"] = h["paper"]["pid"]; r["paper_title"] = h["paper"].get("title", "")
+            if h.get("megas"): r["depends_on_megatheorems"] = h["megas"]
         res.append(r)
     if check_axioms:
         import axioms
@@ -87,6 +94,7 @@ def lookup(query, n=10, check_axioms=False, top_k=3, use_emb=True, stmt_chars=40
             if a["status"] == "standard": r["axiom_status"] = "standard axioms only"
             elif a["status"] == "unchecked": r["axiom_status"] = "not checked (" + (a.get("checked") or "repo not built here") + ")"
             elif a["status"] == "sorry" and g["rep"]["source"] not in ("PaperLib", "Mathlib", "Batteries"): r["axiom_status"] = "sorry (own proof)"
+            elif search.is_paper(g["rep"]["source"]) and a["status"] == "standard": r["axiom_status"] = "standard axioms only (" + a["checked"] + ")"
             elif a["status"] in ("megatheorem", "sorry", "other"):
                 bad = (a.get("megatheorems") and [m + ".megatheoremAx" for m in a["megatheorems"]] or []) + a.get("other", [])
                 r["axiom_status"] = "non-standard axioms: " + ", ".join(bad or a.get("axioms", []))
@@ -99,7 +107,9 @@ def to_text(r, full=False):
     o = [f"Lookup: {r['query']}", ""]
     for x in r["results"]:
         o.append(f"{x['rank']:>2}. {x['name']}   [{x['source']}] {x['kind']}")
+        if x.get("paper_title"): o.append(f"    paper: arXiv:{x['paper']}  {x['paper_title'][:100]}")
         o.append(f"    axioms: {x['axiom_status']}")
+        if x.get("depends_on_megatheorems"): o.append(f"    megatheorems: {', '.join(x['depends_on_megatheorems'][:5])}" + (" ..." if len(x["depends_on_megatheorems"]) > 5 else ""))
         o.append(f"    {x['statement']}")
         if x["docstring"]: o.append(f"    doc: {x['docstring']}")
         o.append(f"    link: {x['url'] or x['file']}")

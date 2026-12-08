@@ -6,17 +6,19 @@
 #   ./build_indexes.sh              # PaperLib extract + docstring FTS + Mathlib decls/FTS + declidx
 #   ./build_indexes.sh --embeddings # also nomic embeddings (needs Ollama; hours)
 #   ./build_indexes.sh --setup      # also run scripts/setup_paperlib.sh first (clone + lake)
+#   ./build_indexes.sh --papers     # also make the theorems of formal-papers-2024/25/26 searchable (~1.3 GB download, ~7.5 GB sources + ~5 GB index; with --embeddings also their embeddings)
 #
 # See README.md (Quick start) for times and sizes.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 AA="$(cd "$HERE/.." && pwd)/autoagent"
-DO_SETUP=0 DO_EMB=0
+DO_SETUP=0 DO_EMB=0 DO_PAPERS=0
 for a in "$@"; do
   case "$a" in
     --setup) DO_SETUP=1 ;;
     --embeddings|--emb) DO_EMB=1 ;;
-    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+    --papers) DO_PAPERS=1 ;;
+    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "unknown option $a" >&2; exit 1 ;;
   esac
 done
@@ -76,6 +78,11 @@ python3 "$HERE/build_declidx.py"
 echo "=== 6b. paper catalog + megatheorem dependency edges (paperidx.sqlite; for --paper; ~1 min, ~40 MB download, ~150 MB on disk, no Lean) ==="
 python3 "$HERE/build_paperidx.py"
 
+if [[ $DO_PAPERS -eq 1 ]]; then
+  echo "=== 6c. paper-repo theorems (papdecl.sqlite; downloads ~1.3 GB, needs ~13 GB disk; ~15 min) ==="
+  python3 "$HERE/build_paperdecls.py" --fetch
+fi
+
 if [[ $DO_EMB -eq 1 ]]; then
   if [[ ! -f "$AA/paperlib/pl_emb.py" ]]; then
     echo "autoagent embeddings scripts missing" >&2; exit 1
@@ -88,6 +95,10 @@ if [[ $DO_EMB -eq 1 ]]; then
   python3 "$AA/emb_build.py"
   echo "=== 10. PaperLib headline embeddings (optional, ~1–3 h, resumable) ==="
   python3 "$HERE/emb_headlines.py"
+  if [[ $DO_PAPERS -eq 1 ]]; then
+    echo "=== 11. paper-theorem headline embeddings (~200k texts, ~1-2 h on spark-2251, resumable) ==="
+    python3 "$HERE/emb_papers.py"
+  fi
 fi
 
 echo "indexes ready. Try: python3 verdict.py --help"

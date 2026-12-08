@@ -19,6 +19,8 @@ Environment variables (all optional):
   PAPERS_HOME                 Where build_paperidx.py keeps tree-only (sparse, blob-less) clones of google-deepmind/formal-papers-2024/2025/2026
                               (default $PAPERLIB_HOME/papers). Single papers are fetched lazily into them by paper.py (a few MB each).
   PAPERIDX_SQLITE             Paper catalog + megatheorem dependency edges (default $VERDICT_DATA/paperidx.sqlite).
+  PAPDECL_SQLITE              Theorems of the paper repos (build_paperdecls.py; for --lookup and verdict; default $VERDICT_DATA/papdecl.sqlite).
+  PAPER_EMB                   Embeddings of paper-theorem headlines (default $VERDICT_DATA/pemb).
   PAPER_YEARS                 Comma-separated paper-repo years to index (default 2024,2025,2026).
   PAPERLIB_SHA                formal-papers commit (default 73c76b4ba5589d4214cc55baeacc7d3984d29c86).
 """
@@ -86,6 +88,8 @@ IDX = os.environ.get("DECLIDX_SQLITE") or os.path.join(VERDICT_DATA, "declidx.sq
 DOCIDX = os.environ.get("PLDOC_SQLITE") or os.path.join(VERDICT_DATA, "pldoc.sqlite")
 PAPERS_HOME = _slash(os.environ.get("PAPERS_HOME") or os.path.join(PAPERLIB_HOME, "papers"))
 PAPERIDX = os.environ.get("PAPERIDX_SQLITE") or os.path.join(VERDICT_DATA, "paperidx.sqlite")
+PAPDECL = os.environ.get("PAPDECL_SQLITE") or os.path.join(VERDICT_DATA, "papdecl.sqlite")
+PAPEMB = _slash(os.environ.get("PAPER_EMB", os.path.join(VERDICT_DATA, "pemb")))
 PAPER_YEARS = [y.strip() for y in os.environ.get("PAPER_YEARS", "2024,2025,2026").split(",") if y.strip()]
 HEMB = _slash(os.environ.get("HEADLINE_EMB", os.path.join(VERDICT_DATA, "emb")))
 AEMB = _slash(os.environ.get("AUTOAGENT_EMB") or os.path.join(AUTOAGENT_DIR, "emb"))
@@ -121,6 +125,8 @@ def missing_indexes():
         ("paper catalog + dependency edges (PAPERIDX_SQLITE; for --paper)", PAPERIDX, False),
         ("PaperLib embeddings (PAPERLIB_EMB)", os.path.join(PLEMB, "vec_0.npy"), False),
         ("Mathlib embeddings (AUTOAGENT_EMB)", os.path.join(AEMB, "vec_0.npy"), False),
+        ("paper-repo theorems (PAPDECL_SQLITE; optional: ./build_indexes.sh --papers)", PAPDECL, False),
+        ("paper-theorem embeddings (PAPER_EMB; optional)", os.path.join(PAPEMB, "p_0.npy"), False),
         ("headline embeddings (HEADLINE_EMB)", os.path.join(HEMB, "h_0.npy"), False),
         ("Lean path file (LEANPATH_FILE)", LEANPATH_FILE, False),
     ]
