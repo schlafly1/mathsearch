@@ -73,6 +73,8 @@ echo "=== 5. Mathlib FTS (premises.sqlite) ==="
 python3 "$HERE/scripts/build_premises.py"
 echo "=== 6. decl side-index (declidx.sqlite) ==="
 python3 "$HERE/build_declidx.py"
+echo "=== 6b. paper catalog + megatheorem dependency edges (paperidx.sqlite; for --paper; ~1 min, ~40 MB download, ~150 MB on disk, no Lean) ==="
+python3 "$HERE/build_paperidx.py"
 
 if [[ $DO_EMB -eq 1 ]]; then
   if [[ ! -f "$AA/paperlib/pl_emb.py" ]]; then

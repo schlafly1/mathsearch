@@ -153,11 +153,21 @@ def to_md(r):
     tm = r["timing_s"]; o.append(f"\n_{r['n_candidates']} candidate groups; time {tm.get('total')} s (expand {tm.get('expand')}, retrieve {tm.get('retrieve')}, judge {tm.get('judge')}, confirm {tm.get('confirm')}, axioms {tm.get('axioms')}); model {r['model']}_")
     return "\n\n".join(o)
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("claim"); ap.add_argument("--arxiv"); ap.add_argument("--title")
-    ap.add_argument("--json"); ap.add_argument("--md"); ap.add_argument("--no-emb", action="store_true"); ap.add_argument("-q", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("claim", nargs="?"); ap.add_argument("--arxiv"); ap.add_argument("--title")
+    ap.add_argument("--lookup", action="store_true", help="fast lookup mode: ranked matches with axiom status, no LLM judge (see lookup.py)")
+    ap.add_argument("--paper", metavar="ID_OR_TITLE", help="arXiv paper search: formalization, main theorems, megatheorem dependencies (see paper.py)")
+    import lookup as _lk, paper as _pp; _lk.add_args(ap); _pp.add_args(ap)
+    ap.add_argument("--json", nargs="?", const="-", help="write JSON to this file; bare --json (or -) prints JSON on stdout"); ap.add_argument("--md"); ap.add_argument("--no-emb", action="store_true"); ap.add_argument("-q", action="store_true")
     a = ap.parse_args()
+    if a.paper:
+        return _pp.run_cli(a, a.paper)
+    if not a.claim: ap.error("give a claim (or --paper ID_OR_TITLE)")
+    if a.lookup:
+        return _lk.run_cli(a, a.claim)
     r = run(a.claim, a.arxiv, a.title, use_emb=not a.no_emb, log=(lambda *x: None) if a.q else (lambda *x: print("..", *x, file=sys.stderr)))
-    md = to_md(r); print(md)
-    if a.json: json.dump(r, open(a.json, "w"), indent=1, ensure_ascii=False)
-    if a.md: open(a.md, "w").write(md)
+    if a.json == "-": print(json.dumps(r, indent=1, ensure_ascii=False))
+    else:
+        md = to_md(r); print(md)
+        if a.json: json.dump(r, open(a.json, "w"), indent=1, ensure_ascii=False)
+    if a.md: open(a.md, "w").write(to_md(r))
 if __name__ == "__main__": main()

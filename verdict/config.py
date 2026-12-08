@@ -16,6 +16,10 @@ Environment variables (all optional):
   PAPERLIB_HOME               PaperLib data + Lake project root (default ~/paperlib).
   PAPERLIB_DB, PAPERLIB_EMB, PAPERLIB_PROJ
                               Overrides for paperlib.sqlite, PaperLib embeddings, and the Lake project.
+  PAPERS_HOME                 Where build_paperidx.py keeps tree-only (sparse, blob-less) clones of google-deepmind/formal-papers-2024/2025/2026
+                              (default $PAPERLIB_HOME/papers). Single papers are fetched lazily into them by paper.py (a few MB each).
+  PAPERIDX_SQLITE             Paper catalog + megatheorem dependency edges (default $VERDICT_DATA/paperidx.sqlite).
+  PAPER_YEARS                 Comma-separated paper-repo years to index (default 2024,2025,2026).
   PAPERLIB_SHA                formal-papers commit (default 73c76b4ba5589d4214cc55baeacc7d3984d29c86).
 """
 import os, sys
@@ -80,6 +84,9 @@ PAPERLIB_PROJ = _default_paperlib_proj()
 VERDICT_DATA = _slash(os.environ.get("VERDICT_DATA") or os.path.join(PAPERLIB_HOME, "verdict-data"))
 IDX = os.environ.get("DECLIDX_SQLITE") or os.path.join(VERDICT_DATA, "declidx.sqlite")
 DOCIDX = os.environ.get("PLDOC_SQLITE") or os.path.join(VERDICT_DATA, "pldoc.sqlite")
+PAPERS_HOME = _slash(os.environ.get("PAPERS_HOME") or os.path.join(PAPERLIB_HOME, "papers"))
+PAPERIDX = os.environ.get("PAPERIDX_SQLITE") or os.path.join(VERDICT_DATA, "paperidx.sqlite")
+PAPER_YEARS = [y.strip() for y in os.environ.get("PAPER_YEARS", "2024,2025,2026").split(",") if y.strip()]
 HEMB = _slash(os.environ.get("HEADLINE_EMB", os.path.join(VERDICT_DATA, "emb")))
 AEMB = _slash(os.environ.get("AUTOAGENT_EMB") or os.path.join(AUTOAGENT_DIR, "emb"))
 
@@ -111,6 +118,7 @@ def missing_indexes():
         ("declaration table (DECLS_SQLITE)", DECLS, False),
         ("PaperLib docstring FTS (PLDOC_SQLITE)", DOCIDX, False),
         ("decl side-index (DECLIDX_SQLITE)", IDX, False),
+        ("paper catalog + dependency edges (PAPERIDX_SQLITE; for --paper)", PAPERIDX, False),
         ("PaperLib embeddings (PAPERLIB_EMB)", os.path.join(PLEMB, "vec_0.npy"), False),
         ("Mathlib embeddings (AUTOAGENT_EMB)", os.path.join(AEMB, "vec_0.npy"), False),
         ("headline embeddings (HEADLINE_EMB)", os.path.join(HEMB, "h_0.npy"), False),

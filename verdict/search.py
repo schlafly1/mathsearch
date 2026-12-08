@@ -38,12 +38,13 @@ def _load(prefix_vec, prefix_meta, d, dtype=np.float16):
     for f in fs:
         k = re.findall(r"(\d+)\.npy$", f)[0]; ids += json.load(open(d + f"{prefix_meta}_{k}.json")); vs.append(np.load(f).astype(dtype))
     return np.array(ids, np.int64), (np.concatenate(vs) if vs else np.zeros((0, 768), dtype))
+EMB_DTYPE = np.float16   # lookup.py sets float32 (about 4x faster scoring, ~1.8 GB RAM) unless VERDICT_EMB_F16=1
 def emb_sets():
     with _lock:
         if not _C:
-            _C["pl"] = _load("vec", "meta", PLEMB); _C["mod"] = _load("mod", "mod", PLEMB); _C["a"] = _load("vec", "meta", AEMB)
+            _C["pl"] = _load("vec", "meta", PLEMB, EMB_DTYPE); _C["mod"] = _load("mod", "mod", PLEMB, EMB_DTYPE); _C["a"] = _load("vec", "meta", AEMB, EMB_DTYPE)
         n = len(glob.glob(HEMB + "h_*.npy"))
-        if _C.get("hn") != n: _C["h"] = _load("h", "h", HEMB); _C["hn"] = n   # headline embeddings (may still be growing)
+        if _C.get("hn") != n: _C["h"] = _load("h", "h", HEMB, EMB_DTYPE); _C["hn"] = n   # headline embeddings (may still be growing)
     return _C
 def toks(q): return [t for t in re.findall(r"[\w'₀-₉]+", re.sub(r"['’]s\b", "", q)) if len(t.strip("'")) > 1][:40]
 STOP = set("the a an of and or for to in on with by is are be that this any every all some each its it as at from let then if where which there such".split())
@@ -142,17 +143,17 @@ class Searcher:
     def pl_hemb(self, v, k=12):
         ids, V = emb_sets()["h"]
         if v is None or not len(ids): return []
-        s = (V @ v.astype(np.float16)).astype(np.float32)
+        s = (V @ v.astype(V.dtype)).astype(np.float32)
         return [h for h in (self.pl_hit(ids[j]) for j in np.argsort(-s)[:k * 2]) if h][:k]
     def pl_emb(self, v, k=6):
         ids, V = emb_sets()["pl"]
         if v is None or not len(ids): return []
-        s = (V @ v.astype(np.float16)).astype(np.float32)
+        s = (V @ v.astype(V.dtype)).astype(np.float32)
         return [h for h in (self.pl_hit(ids[j]) for j in np.argsort(-s)[:k * 2]) if h][:k]
     def pl_mod(self, q, v, k=10, nmod=25):
         mids, MV = emb_sets()["mod"]; f = self.fq_pl(q)
         if v is None or not len(mids) or not f: return []
-        s = (MV @ v.astype(np.float16)).astype(np.float32)
+        s = (MV @ v.astype(MV.dtype)).astype(np.float32)
         paths = [r[0] for r in (self.pl.execute("select path from moddoc where rowid=?", (int(mids[j]),)).fetchone() for j in np.argsort(-s)[:nmod]) if r]
         ph = ",".join("?" * len(paths)); out = []
         for (i,) in self.pl.execute(f"select rowid from p where p match ? and path in ({ph}) order by bm25(p, 3.0, 2.0, 1.0) limit 80", (f, *paths)):
@@ -174,7 +175,7 @@ class Searcher:
         if not self.dec: return []
         ids, V = emb_sets()["a"]
         if v is None or not len(ids): return []
-        s = (V @ v.astype(np.float16)).astype(np.float32); out = []
+        s = (V @ v.astype(V.dtype)).astype(np.float32); out = []
         for j in np.argsort(-s)[:k * 4]:
             r = self.dec.execute("select fullname, repo, path, line, stmt from decl where id=?", (int(ids[j]),)).fetchone()
             h = r and self.repo_hit(*r, did=int(ids[j]))

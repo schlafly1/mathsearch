@@ -42,7 +42,9 @@ cp env.example env.sh   # edit, then: source env.sh
 | `LEANMATCH_ROOT` | parent of `verdict/` if `autoagent/` is there | This checkout. |
 | `DECLS_SQLITE` | `$LEANMATCH_ROOT/reuse/data/decls.sqlite` if present, else `verdict/data/decls.sqlite` | Mathlib / other-repo declarations. |
 | `PREMISES_SQLITE` | similar, else `verdict/data/premises.sqlite` | FTS over those declarations. |
-| `VERDICT_DATA` | `$PAPERLIB_HOME/verdict-data` | `declidx.sqlite`, `pldoc.sqlite`, headline embeddings. |
+| `VERDICT_DATA` | `$PAPERLIB_HOME/verdict-data` | `declidx.sqlite`, `pldoc.sqlite`, `paperidx.sqlite`, headline embeddings. |
+| `PAPERS_HOME` | `$PAPERLIB_HOME/papers` | Sparse blob-less clones of formal-papers-2024/2025/2026 (for `--paper`). |
+| `PAPER_YEARS` | `2024,2025,2026` | Which paper repos `build_paperidx.py` indexes. |
 | `REPOS_META` | `verdict/data/repos_meta.tsv` | Repo name, GitHub URL, SHA (for links). |
 
 Check that Python can see the layout:
@@ -103,6 +105,14 @@ python3 build_declidx.py              # $VERDICT_DATA/declidx.sqlite
 
 The 30-repo corpus used in the published test (FLT, carleson, formal-conjectures, …) is **not** in this git repo. Mathlib alone is enough to try the tool. To add other repos later, clone them at the SHAs in `data/repos_meta.tsv` (or use `autoagent/clone.sh`) and pass `--repo NAME=PATH`.
 
+**C2. Paper catalog for `--paper`** (`build_paperidx.py`, also step 6b of `build_indexes.sh`) — about 1 min, about 40 MB download (about 150 MB on disk), needs only `git` and github.com access plus the PaperLib index from step B (no Lean, no Ollama):
+
+```sh
+python3 build_paperidx.py             # $VERDICT_DATA/paperidx.sqlite and $PAPERS_HOME/fp-2024..2026
+```
+
+If you already built the other indexes before this step existed, run just this command.
+
 **D. Lean path for axiom checks** — already done by `setup_paperlib.sh`. To refresh:
 
 ```sh
@@ -157,15 +167,58 @@ Why: matched by PaperLib.FourColor.IsWagnerPlanar.colorable_four, which depends 
 
 A true Mathlib theorem looks the same except the verdict is **PROVED** and the axiom list is only the three standard ones (for example `Finset.erdos_ko_rado` in Mathlib, or Lagrange’s four-square theorem as `Nat.sum_four_squares`).
 
+### 4b. Fast lookup (no LLM judge, seconds)
+
+`--lookup` runs only the retrieval stage (FTS5 BM25 over PaperLib and Mathlib/other repos, plus nomic-embed-text embeddings when the embedding indexes exist and Ollama is reachable). It never calls the judge model, so it needs Ollama only for the one query embedding (`--no-emb` skips even that). You read the matches and judge them yourself.
+
+```sh
+python3 verdict.py --lookup "Every 4-connected planar graph has a Hamiltonian cycle."          # top 10
+python3 verdict.py --lookup "..." -n 20 --json                    # JSON on stdout (or --json out.json)
+python3 verdict.py --lookup "..." --check-axioms --top-k 3        # also run #print axioms on the top 3
+python3 lookup.py "..."                                           # same thing, standalone
+```
+
+Each result shows the full name, source (`PaperLib`, `Mathlib`, or another indexed repo), the Lean statement (long binder lists are elided and the conclusion is kept), the docstring headline, a GitHub link to file and line at the pinned commit, and the axiom status:
+
+| Status | Meaning |
+|---|---|
+| `megatheorem` / `megatheorem corollary` | taken from the PaperLib index (no Lean run): an axiom-backed, unproved result, or something proved from one |
+| `sorry` | the declaration is an unfinished `sorry` (read from the index) |
+| `not checked` | nothing suspicious in the index, but `#print axioms` was not run; this is **not** a proof that it is axiom-clean |
+| `standard axioms only` / `non-standard axioms: ...` | from `--check-axioms` (kernel `#print axioms`, via `axioms.py`; the first check of a PaperLib module may take a minute while its oleans are fetched; results are cached in `cache/axioms.json`). Repos that are not built here show `not checked (...)` |
+
+The ranking is the same reciprocal-rank fusion as the full tool. Hits that are `sorry` exercises are listed after the others, and at least a third of the results come from PaperLib and a third from Mathlib/other repos when both have candidates. Typical time is about 5–6 s per query with embeddings on a warm box and under 1 s with `--no-emb`; the first query after the OS cache has been evicted can take 10–20 s while the indexes are read from disk (the embedding matrices, about 1.8 GB as float32, are loaded on every run; set `VERDICT_EMB_F16=1` to keep them as float16 and use less RAM, slower).
+
+### 4c. arXiv paper search
+
+`--paper` answers "has this paper been formalized, what are its main theorems, and which unproved megatheorems do they rest on?" It looks in the paper repos [formal-papers-2024](https://github.com/google-deepmind/formal-papers-2024), `-2025` and `-2026` (about 13,000 papers, one Lean project per paper) and in PaperLib module docstrings that cite the arXiv id.
+
+```sh
+python3 verdict.py --paper 2407.14091                       # by arXiv id
+python3 verdict.py --paper "d-degree Erdos-Ko-Rado theorem" # by title words
+python3 verdict.py --paper 2407.20023 --max-theorems 12 --json
+python3 paper.py 2407.20023                                 # same thing, standalone
+```
+
+What it prints: the paper's id, title, authors and a link to its directory; the **declared axioms** from the paper's `formalization.yaml` (`status.axioms`: this is the authoritative paper-wide summary, and it names every megatheorem the whole formalization depends on); notes from the README when the formalizers recorded discrepancies in the source paper; the main theorems (statement, link, and the megatheorems each one depends on, transitively through the paper's own lemmas and through PaperLib corollaries, each with its source link); and the PaperLib modules that cite the paper. If nothing is found it says so, and lists similar titles. A title that does not match the catalog well is mapped to an id with the public arXiv API (needs internet; `--online` forces this step).
+
+How it works: `build_paperidx.py` (run as step 6b of `build_indexes.sh`, about a minute, about 40 MB download (about 150 MB on disk), no Lean) makes blob-less sparse git clones of the three paper repos under `$PAPERS_HOME` (default `$PAPERLIB_HOME/papers`) and reads each paper's `formalization.yaml` into `$VERDICT_DATA/paperidx.sqlite` (title, authors, declared axioms, sorry count). It also records, from the PaperLib sources, which megatheorems each corollary refers to. The Lean files of a single paper are fetched the first time you ask for it (`git sparse-checkout add`, a few MB, a few seconds). Needs `git` and internet access to github.com on first use of each paper.
+
+To refresh the catalog later: `python3 build_paperidx.py --update`. To build only the new index: `python3 build_paperidx.py` (add `--skip-deps` to skip the PaperLib scan).
+
+Main theorems are chosen heuristically: public theorems in `Main*` modules, docstrings that say "Main Theorem", names the README mentions in backticks, then the rest. Treat the list as a starting point.
+
 ### 5. Known limits
 
 - **The test set is self-chosen** (26 claims I wrote, with expected verdicts). After a first run and a rerun of three failures, 25/26 were correct and 26/26 acceptable (see Results). That is not an independent eval.
 - **False claims are the weak point.** Direct negations (there are infinitely many primes; no positive solutions of x⁴+y⁴=z⁴) can work. Counterexamples that need an extra instantiation step (e.g. “every finite graph is 4-colourable”, via K₅) are usually reported as UNKNOWN. In an early run the tool also marked “the harmonic series converges” as PROVED, because the query rewrite quietly corrected the claim; that is fixed in the current judge prompt, but it is the kind of mistake to watch for.
-- **UNKNOWN = not found here.** Coverage is PaperLib @73c76b4, Mathlib v4.36.0, and whatever else you index. The formal-papers-2025/2026 *paper* repos are not indexed. A paper that is not in PaperLib tells you nothing.
+- **UNKNOWN = not found here.** Coverage is PaperLib @73c76b4, Mathlib v4.36.0, and whatever else you index. The formal-papers-2024/2025/2026 *paper* repos are only searched by `--paper` (by arXiv id or title); their theorems are not part of `--lookup` or the verdict search. A paper that is not in PaperLib tells you nothing.
 - **Other repos’ axioms are not kernel-checked.** Only PaperLib, Mathlib and Batteries are compiled here. A hit in FLT or carleson is reported CONDITIONAL with a note, even if its own proof has no `sorry`.
 - **The Lean statement can still be wrong.** A clean axiom check means the *proof* is fine; it does not mean the formal statement is what the informal claim intended. PaperLib is AI-generated and its authors say to expect mistakes. Read the Lean statement.
 - **Time:** typically **4–6 minutes per claim** (median 4.4 min in the test; range about 1.5–20 min), dominated by the thinking re-check of accepted matches. Search is 30–60 s once indexes are warm.
 - **The judge is a 35B local model**, not a formal checker of “same meaning”. The axiom step is exact; the match is not. Custom definitions (e.g. `IsWagnerPlanar`) are judged from names and docstrings.
+- **`--lookup`**: no judge, so a high rank only means similar wording or meaning; `not checked` is not a clean-axioms guarantee; the ranking favors PaperLib docstring matches.
+- **`--paper`**: megatheorem dependencies per theorem come from matching identifiers in the source text, not from the kernel. In a check against `#print axioms` on 8 PaperLib corollaries it found 7 of the 9 megatheorem dependencies and reported none that were wrong; a few dependencies that go through instances, `open` namespaces or macros are missed. The paper-level `declared axioms` line (from the paper's `formalization.yaml`) is more reliable. Main-theorem selection is a heuristic. Papers' own axioms are not re-checked with Lean here. Titles are matched against the catalog first; the arXiv API is only a fallback.
 - First axiom check of a new PaperLib module needs network (lazy cache). Section `variable`s are not shown to the judge.
 
 ## Results (qwen3.6:35b judge, one run per claim)
@@ -199,6 +252,6 @@ Misses of note: F2 (“the harmonic series converges”) was wrongly PROVED in r
 
 ## Files
 
-`verdict.py` (CLI) · `search.py` · `axioms.py` · `llm.py` · `config.py` · `testset.json` · `run_tests.py` · `summarize.py` · `recall.py` · `build_indexes.sh` · `build_docidx.py` · `build_declidx.py` · `emb_headlines.py` · `scripts/setup_paperlib.sh` · `scripts/build_mathlib_decls.py` · `scripts/build_premises.py` · `scripts/write_leanpath.py` · `scripts/lake-config.toml` · `env.example`.
+`verdict.py` (CLI) · `lookup.py` (fast lookup) · `paper.py` · `megadeps.py` · `build_paperidx.py` · `search.py` · `axioms.py` · `llm.py` · `config.py` · `testset.json` · `run_tests.py` · `summarize.py` · `recall.py` · `build_indexes.sh` · `build_docidx.py` · `build_declidx.py` · `emb_headlines.py` · `scripts/setup_paperlib.sh` · `scripts/build_mathlib_decls.py` · `scripts/build_premises.py` · `scripts/write_leanpath.py` · `scripts/lake-config.toml` · `env.example`.
 
 Large indexes and caches are not in git (see `.gitignore`).
