@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Build the indexes the verdict tool needs, in order. Heavy steps are opt-in.
+# Set up PaperLib / Lake, and get or build the indexes the verdict tool needs. Heavy steps are opt-in.
 #
 #   export PAPERLIB_HOME=$HOME/paperlib
 #   export OLLAMA_URL=http://localhost:11434     # Ollama server (or another host on your network)
 #   ./build_indexes.sh              # PaperLib extract + docstring FTS + Mathlib decls/FTS + declidx
 #   ./build_indexes.sh --embeddings # also nomic embeddings (needs Ollama; hours)
-#   ./build_indexes.sh --setup      # also run scripts/setup_paperlib.sh first (clone + lake)
+#   ./build_indexes.sh --setup      # ONLY clone formal-papers + set up the Lake project (scripts/setup_paperlib.sh), then stop
+#   ./build_indexes.sh --setup --build   # setup, then build the core indexes (--papers/--embeddings imply --build)
 #   ./build_indexes.sh --papers     # also make the theorems of formal-papers-2024/25/26 searchable (~1.3 GB download, ~7.5 GB sources + ~5 GB index; with --embeddings also their embeddings)
 #   ./build_indexes.sh --download-indexes [--parts core,emb,papers] [--force]
 #                                   # instead of building: download the prebuilt indexes (3.6 GB compressed, 15.5 GB unpacked)
@@ -14,12 +15,13 @@
 # See README.md (Quick start) for times and sizes.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-DO_SETUP=0 DO_EMB=0 DO_PAPERS=0 DO_DOWNLOAD=0 DL_ARGS=()
+DO_SETUP=0 DO_EMB=0 DO_PAPERS=0 DO_DOWNLOAD=0 DO_BUILD=0 DL_ARGS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --setup) DO_SETUP=1 ;;
-    --embeddings|--emb) DO_EMB=1 ;;
-    --papers) DO_PAPERS=1 ;;
+    --embeddings|--emb) DO_EMB=1; DO_BUILD=1 ;;
+    --papers) DO_PAPERS=1; DO_BUILD=1 ;;
+    --build) DO_BUILD=1 ;;
     --download-indexes) DO_DOWNLOAD=1 ;;
     --parts|--download-dir) DL_ARGS+=("$1" "${2:-}"); shift ;;
     --parts=*|--download-dir=*) DL_ARGS+=("$1") ;;
@@ -53,6 +55,11 @@ echo "OLLAMA_HOST=$OLLAMA_HOST"
 
 if [[ $DO_SETUP -eq 1 ]]; then
   "$HERE/scripts/setup_paperlib.sh"
+fi
+
+if [[ $DO_SETUP -eq 1 && $DO_BUILD -eq 0 && $DO_DOWNLOAD -eq 0 ]]; then
+  echo "setup done. Next: ./build_indexes.sh --download-indexes   (prebuilt indexes)   or   ./build_indexes.sh   (build them yourself)"
+  exit 0
 fi
 
 if [[ $DO_DOWNLOAD -eq 1 ]]; then

@@ -81,4 +81,4 @@ lake cache get --mappings-only --service tauceti --package TauCeti --repo TauCet
   || echo "warning: TauCeti mapping fetch failed (non-fatal)" >&2
 
 python3 "$HERE/write_leanpath.py"
-echo "done. source $PAPERLIB_HOME/env.sh before axiom checks."
+echo "done. (Optional: source $PAPERLIB_HOME/env.sh to run lake commands by hand; verdict itself does not need it.)"

@@ -175,6 +175,11 @@ def main():
             fz = formalize.run(a.claim, S=Searcher(use_emb=not a.no_emb), prove_secs=a.prove_secs, log=(lambda *x: None) if a.q else (lambda *x: print("..", *x, file=sys.stderr)))
             print("\n" + "\n".join(formalize.summary_lines(fz)))
         return
+    from search import ollama_up
+    from config import OLL
+    if not ollama_up():
+        sys.exit(f"error: the verdict judge needs an Ollama server, but none answers at {OLL}. Set OLLAMA_URL (see README Troubleshooting), "
+                 "or use --lookup (keyword search, no LLM; add --no-emb to skip embeddings too).")
     lg = (lambda *x: None) if a.q else (lambda *x: print("..", *x, file=sys.stderr)); S = Searcher(use_emb=not a.no_emb)
     r = run(a.claim, a.arxiv, a.title, use_emb=not a.no_emb, log=lg, S=S)
     if a.formalize:

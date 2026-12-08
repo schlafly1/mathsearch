@@ -70,7 +70,7 @@ def arxiv_api(title_words=None, arxiv_id=None, timeout=15):
 def ensure_source(p):
     """make sure the paper's directory is checked out in its (sparse, blob-less) clone; returns (dir, error)"""
     clone = os.path.join(PAPERS_HOME, p["repo"].replace("formal-papers-", "fp-"))
-    if not os.path.isdir(os.path.join(clone, ".git")): return None, f"paper repo clone not found at {clone}; run ./build_indexes.sh (or python3 build_paperidx.py)"
+    if not os.path.isdir(os.path.join(clone, ".git")): return None, f"paper repo clone not found at {clone}; run: python3 build_paperidx.py"
     d = os.path.join(clone, p["dir"])
     if not any(f.endswith(".lean") for _, _, fs in os.walk(d) for f in fs):
         git(clone, "sparse-checkout", "add", "/" + p["dir"] + "/")
@@ -221,7 +221,7 @@ def find(query, pl, idx, online=False):
 
 def paper_search(query, max_theorems=8, online=False):
     t0 = time.time(); pl = ro(PLDB); idx = ro(PAPERIDX)
-    if pl is None: raise FileNotFoundError(f"PaperLib index not found at {PLDB}")
+    if pl is None: raise FileNotFoundError(f"PaperLib index not found at {PLDB}. Get the indexes: ./build_indexes.sh --download-indexes (or ./build_indexes.sh to rebuild)")
     if idx is None: raise FileNotFoundError(f"paper index not found at {PAPERIDX}. Build it with: python3 build_paperidx.py (cheap, ~1 min)")
     p, cands, pid, notes = find(query, pl, idx, online)
     if p is None:

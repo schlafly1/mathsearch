@@ -6,6 +6,13 @@ import sqlite3, re, json, glob, threading, hashlib, numpy as np, sys, os, urllib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import (PLDB, PLEMB, FTS, DECLS, IDX, DOCIDX, HEMB, AEMB, FP_SHA, ML_SHA,
                     REPOS_META, OLL, PAPDECL, PAPEMB, PAPERIDX, EMBED_MODEL)
+_OLLAMA_UP = {}
+def ollama_up(timeout=5):
+    """True if the Ollama server at OLLAMA_URL answers /api/tags within `timeout` seconds (checked once per process)."""
+    if "v" not in _OLLAMA_UP:
+        try: urllib.request.urlopen(OLL + "/api/tags", timeout=timeout).read(); _OLLAMA_UP["v"] = True
+        except Exception as e: _OLLAMA_UP["v"] = False; _OLLAMA_UP["err"] = str(e)
+    return _OLLAMA_UP["v"]
 def _eq(q):
     """nomic-embed-text query embedding."""
     import time
@@ -104,7 +111,11 @@ class Searcher:
             return sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
         self.pl = ro(PLDB); self.fts = ro(FTS); self.dec = ro(DECLS); self.idx = ro(IDX); self.doc = ro(DOCIDX)
         if self.pl is None:
-            raise FileNotFoundError(f"PaperLib index not found at {PLDB}. Set PAPERLIB_DB or run build_indexes.sh (see README).")
+            raise FileNotFoundError(f"PaperLib index not found at {PLDB}. Set PAPERLIB_DB, or get the indexes: ./build_indexes.sh --download-indexes (prebuilt, from Hugging Face) or ./build_indexes.sh (rebuild). See README Quick start.")
+        if use_emb and not ollama_up():
+            print(f"warning: Ollama is not reachable at {OLL} ({_OLLAMA_UP.get('err')}); continuing with keyword (BM25) search only, as with --no-emb. "
+                  "Set OLLAMA_URL, or see README Troubleshooting.", file=sys.stderr)
+            use_emb = False
         self.use_emb = use_emb
         self.pap = ro(PAPDECL); self.paperinfo = {}; self.psha = {}
         if self.pap is not None:

@@ -29,45 +29,63 @@ This is a prototype. Read [Known limits](#known-limits) and [Evaluation](#evalua
 |---|---|
 | OS | Linux or WSL. |
 | Python | 3.10 or later. Only [numpy](https://numpy.org) is needed (`requirements.txt`). |
-| Lean | [elan](https://github.com/leanprover/elan) with Lean **v4.36.0**: `curl https://elan.lean-lang.org/elan-init.sh -sSf \| sh` then `elan default leanprover/lean4:v4.36.0`. Needed for axiom checks and `--formalize`. |
-| git, curl | To fetch formal-papers and the paper repos. |
+| Lean | [elan](https://github.com/leanprover/elan) with Lean **v4.36.0**: `curl https://elan.lean-lang.org/elan-init.sh -sSf \| sh -s -- -y --default-toolchain none`, then `source ~/.elan/env && elan default leanprover/lean4:v4.36.0`. Needed for axiom checks and `--formalize`. |
+| git, curl, zstd | To fetch formal-papers, the paper repos and the prebuilt indexes. `zstd` is only needed for the prebuilt-index download (`sudo apt install zstd`, `brew install zstd`). |
+| **Indexes** | **verdict needs search indexes (about 15 GB); they are not in this repository.** Either download the prebuilt ones from Hugging Face (3.6 GB download, 15.5 GB unpacked, a few minutes), or rebuild them yourself from the source libraries (hours; needs Ollama for embeddings). See [Quick start](#quick-start). |
 | Ollama on a GPU machine | A judge/translator model of about 35B parameters (default `qwen3.6:35b`, about 23 GB) and `nomic-embed-text` (about 274 MB). Optional: `hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M` for the `--formalize` prover step. Smaller judge models will run but were not evaluated. Use 1–2 concurrent request streams; more can stall a shared server. |
-| Disk | About **15–20 GB** for the PaperLib clone, Lake project (lazy cache) and the core indexes; about **15 GB more** if you also index the paper repos (step C3). Plan on 30–40 GB free for a comfortable install. |
+| Disk | Prebuilt route: about **16 GB** for the PaperLib clone and Lake project (`--setup`, 15.6 GB measured) plus about 3 GB for elan and the Lean toolchain plus **15.5 GB** of unpacked indexes (and 3.6 GB of archives while downloading): plan on **40 GB free**. Rebuild route: about 15–20 GB for the clone, Lake project and core indexes, and about 15 GB more for the paper repos (step C3): 40–50 GB. |
+
+Pull the models on the machine that runs Ollama (needed for the LLM modes and for embeddings; `--lookup --no-emb` needs neither):
+
+```sh
+ollama pull qwen3.6:35b          # judge / translator, about 23 GB
+ollama pull nomic-embed-text     # embeddings, about 274 MB
+ollama pull hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M   # optional, only for --formalize
+```
 
 **`num_ctx`:** every Ollama call from this tool sets `num_ctx` 32768. Newer Ollama versions otherwise default to the model's maximum context (262k), which can exhaust GPU memory and kill the server. Do the same in manual `curl` tests.
 
 
 ## Quick start
 
+**verdict needs indexes** (about 15 GB of SQLite files and embeddings) that are **not part of this repository**. There are two ways to get them:
+
+- **(a) Download the prebuilt indexes from Hugging Face** ([schlafly/verdict-indexes](https://huggingface.co/datasets/schlafly/verdict-indexes)): `./build_indexes.sh --download-indexes`. 3.6 GB download, 15.5 GB unpacked, a few minutes. This is the recommended route.
+- **(b) Rebuild them from downloads of the source libraries**: [PaperLib / formal-papers](https://github.com/google-deepmind/formal-papers), Mathlib (pulled in by PaperLib's Lake project), and optionally the paper repos formal-papers-2024, -2025 and -2026. Run `./build_indexes.sh` with `--papers` and `--embeddings` as needed. It takes several hours and needs Ollama with `nomic-embed-text` for the embeddings (see [Building the indexes](#building-the-indexes)).
+
+Either way, run `./build_indexes.sh --setup` as well: it clones formal-papers and sets up the Lake project that the `#print axioms` checks use. The index download does not include that.
+
+First, install the prerequisites in [Requirements](#requirements) (Python 3.10+, git, curl, zstd, elan with Lean v4.36.0, and an Ollama server with the models if you want the LLM modes). Then:
+
 ```sh
 git clone https://github.com/schlafly1/mathsearch.git
 cd mathsearch
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp env.example env.sh        # edit OLLAMA_URL / PAPERLIB_HOME if needed
+cp env.example env.sh        # edit OLLAMA_URL (default http://localhost:11434) and PAPERLIB_HOME (default ~/paperlib)
 source env.sh
+./build_indexes.sh --setup   # PaperLib clone + Lake project (needed for axiom checks); about 5 min, 16 GB. Stops after setup.
 ```
 
-**Fast path: download the prebuilt indexes** (3.6 GB download, 15.5 GB unpacked, a few minutes):
+**(a) Fast path: download the prebuilt indexes** (a few minutes):
 
 ```sh
-./build_indexes.sh --setup              # PaperLib clone + Lake project (needed for axiom checks)
-./build_indexes.sh --download-indexes   # prebuilt indexes from https://huggingface.co/datasets/schlafly/verdict-indexes
-python3 build_paperidx.py               # optional, ~1 min: sparse paper-repo clones, used by --paper to list a paper's Lean sources
+./build_indexes.sh --download-indexes   # from https://huggingface.co/datasets/schlafly/verdict-indexes
+python3 build_paperidx.py               # ~20 s, recommended: sparse paper-repo clones, used by --paper to list a paper's Lean sources
 ```
 
-`--download-indexes` needs the `zstd` program (`sudo apt install zstd`, `brew install zstd`). It downloads the three parts
+`--download-indexes` needs the `zstd` program. It downloads the three parts
 (`core`, `emb`, `papers`), checks their sha256, and unpacks them into `$PAPERLIB_HOME` and `$VERDICT_DATA`. Use
 `--parts core,emb` to skip the paper-repo theorems, and `--force` to replace index files that already exist.
 Existing files are otherwise kept. See [Prebuilt indexes](#prebuilt-indexes).
 
-**Or build everything yourself** (PaperLib clone and Lake project, all core indexes, the paper repos, and embeddings; several hours):
+**(b) Or build the indexes yourself** from the source libraries (PaperLib clone and Lake project, all core indexes, the paper repos, and embeddings; several hours, needs Ollama):
 
 ```sh
 ./build_indexes.sh --setup --papers --embeddings
 ```
 
-Or step by step: `./build_indexes.sh --setup` (clone + Lake), then `./build_indexes.sh` (indexes), then add `--papers` and/or `--embeddings`. Details, times and sizes are in [Building the indexes](#building-the-indexes).
+Or step by step: `./build_indexes.sh --setup` (clone + Lake, stops), then `./build_indexes.sh` (core indexes), then add `--papers` and/or `--embeddings`. Details, times and sizes are in [Building the indexes](#building-the-indexes).
 
 Check what the tool sees:
 
@@ -80,7 +98,8 @@ Example queries:
 
 ```sh
 python3 verdict.py --lookup --no-emb "Erdos-Ko-Rado theorem" -n 5
-python3 verdict.py --paper 2407.14091
+python3 verdict.py --lookup --no-emb --check-axioms --top-k 1 "Erdos-Ko-Rado theorem" -n 2   # runs Lean on the top hit
+python3 verdict.py --paper 2407.14091                 # needs build_paperidx.py (above) to list the paper's Lean sources
 python3 verdict.py "Lagrange's four-square theorem: every natural number is the sum of four squares."
 ```
 
@@ -333,6 +352,31 @@ python3 verdict.py --lookup --formalize "..."           # fast lookup + formal s
 ```
 
 On the 26-claim test set it moved 23 → 24 correct (25 → 26 acceptable); the change is M3, UNKNOWN → PROVED. It adds a median 279 s per claim.
+## Troubleshooting
+
+**`error: to use `cache get` with a custom endpoint, the `--scope` or `--repo` option must be set`** (during `--setup`). Newer Lake versions need `--repo` for a custom cache endpoint. `scripts/setup_paperlib.sh` already passes it; if you see this error you are on an old checkout: `git pull`, then rerun `./build_indexes.sh --setup`. The step is safe to rerun.
+
+**`PaperLib index not found at ...`, `paper index not found`, `paper repo clone not found`, or `missing` lines in `python3 config.py`.** The indexes are not in place. Run `python3 config.py` to see which are missing and where verdict looks, then:
+
+| Missing | Run |
+|---|---|
+| `PaperLib sqlite`, `FTS`, `declaration table`, `docstring FTS`, `decl side-index`, `paper catalog` (core indexes) | `./build_indexes.sh --download-indexes` (prebuilt), or `./build_indexes.sh` (rebuild, hours) |
+| `PaperLib embeddings`, `Mathlib/repo embeddings`, `headline embeddings` | `./build_indexes.sh --download-indexes --parts emb`, or rebuild with `./build_indexes.sh --embeddings` (needs Ollama) |
+| `paper-repo theorems`, `paper-theorem embeddings` (optional) | `./build_indexes.sh --download-indexes --parts papers`, or `./build_indexes.sh --papers [--embeddings]` |
+| `paper repo clone not found` (`--paper` lists no Lean sources) | `python3 build_paperidx.py` |
+| `Lean path file` | `./build_indexes.sh --setup` (or `python3 scripts/write_leanpath.py` if the Lake project exists) |
+
+If you set `PAPERLIB_HOME` or `VERDICT_DATA` differently when downloading than when running, the tool looks in the wrong place: `source env.sh` in every shell. `--download-indexes` also needs `zstd`.
+
+**Ollama is unreachable** (`warning: Ollama is not reachable at ...`, or `error: the verdict judge needs an Ollama server`). Check `echo $OLLAMA_URL` and `curl -m 5 $OLLAMA_URL/api/tags`. If Ollama runs on another machine, start it with `OLLAMA_HOST=0.0.0.0` and use that machine's address (a firewall or Tailscale may be in the way). Without Ollama, `--lookup` falls back to keyword (BM25) search automatically, `--lookup --no-emb` never contacts it, and `--paper` does not need it; the full verdict and `--formalize` do need it. Make sure the models are pulled (see [Requirements](#requirements)): `curl $OLLAMA_URL/api/tags` should list `qwen3.6:35b` and `nomic-embed-text`.
+
+**Out of GPU memory, a stalled or crashed Ollama server, or very slow answers.** Always set `num_ctx` (32768 or less): without it, current Ollama defaults to the model's full context (262k for qwen3.6), which can exhaust GPU memory and kill the server. This tool sets it on every call; do the same in manual `curl` tests, e.g. `"options": {"num_ctx": 32768}`. Use at most 1–2 concurrent requests (e.g. one `run_tests.py` at a time). If the 23 GB judge does not fit your GPU, set `VERDICT_MODEL` to a smaller model (quality was not evaluated). Embeddings alone need only `nomic-embed-text` (about 274 MB).
+
+**The first `--check-axioms` on a new PaperLib module takes seconds or fails offline.** `--setup` fetches only the Lake cache index (`--mappings-only`); each module's compiled `.olean` is downloaded the first time it is checked. Needs network access to the Lake cache. A full `lake exe cache get` (about 11.6 GB) avoids that. If `lean` is not found, install elan and run `source ~/.elan/env`.
+
+**Lean/elan warnings such as `$HOME differs from euid-obtained home directory`** are harmless when you run under a different `HOME` (for example in a container or test sandbox).
+
+
 ## Known limits
 
 - **The test set is self-chosen** (26 claims written by the author, with expected verdicts). After a first run and a rerun of three failures, 25/26 were correct and 26/26 acceptable (see Results). That is not an independent eval.
