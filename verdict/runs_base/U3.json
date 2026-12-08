@@ -1,0 +1,142 @@
+{
+ "claim": "The McKay conjecture: for every finite group G and prime p, the number of irreducible complex characters of G of degree not divisible by p equals the corresponding number for the normalizer of a Sylow p-subgroup of G.",
+ "verdict": "UNKNOWN",
+ "why": "no faithful match found among the candidates.",
+ "warnings": [],
+ "evidence": [],
+ "rejected_candidates": [
+  {
+   "name": "Sylow.normalizer_le_normalizer_center",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.FarrellCohomology.PNormal",
+   "file": "PaperLib/GroupTheory/FarrellCohomology/PNormal.lean:165",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/FarrellCohomology/PNormal.lean#L165",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem normalizer_le_normalizer_center (P : Sylow p G) : Subgroup.normalizer (P : Set G) ≤ Subgroup.normalizer (((Subgroup.center (P : Subgroup G)).map (P : Subgroup G).subtype : Subgroup G) : Set G)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem states an inclusion relationship between the normalizer of a Sylow subgroup and the normalizer of its center. It is a structural group theory lemma, not a statement about character counts or the McKay conjecture.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Group.IsSolvable.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Finite.Formation.CoreSolvability",
+   "file": "PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean:187",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean#L187",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Group.IsSolvable.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent {G : Type u} [Group G] [Finite G] [Group.IsSolvable G] (h : ∀ (p : ℕ) [Fact p.Prime], p ∣ Nat.card G → ∀ P : Sylow p G, Group.IsNilpotent ↥(Subgroup.normalizer ((P : Subgroup G) : Set G))) : Group.IsNilpotent G",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem provides a criterion for a finite solvable group to be nilpotent based on its Sylow normalizers. It does not address the equality of character counts asserted by the McKay conjecture.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Group.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Finite.Formation.CoreSolvability",
+   "file": "PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean:218",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean#L218",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem Group.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent {G : Type u} [Group G] [Finite G] (h : ∀ (p : ℕ) [Fact p.Prime], p ∣ Nat.card G → ∀ P : Sylow p G, Group.IsNilpotent ↥(Subgroup.normalizer ((P : Subgroup G) : Set G))) : Group.IsNilpotent G",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "Similar to candidate 2, this is a theorem about nilpotency conditions for finite groups (without the solvability assumption). It is unrelated to the character-theoretic statement of the McKay conjecture.",
+   "axioms": null
+  },
+  {
+   "name": "Sylow.le_normalizer_center",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.FarrellCohomology.PNormal",
+   "file": "PaperLib/GroupTheory/FarrellCohomology/PNormal.lean:157",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/FarrellCohomology/PNormal.lean#L157",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem le_normalizer_center (P : Sylow p G) : (P : Subgroup G) ≤ Subgroup.normalizer (((Subgroup.center (P : Subgroup G)).map (P : Subgroup G).subtype : Subgroup G) : Set G)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem states that a Sylow p-subgroup is contained in the normalizer of its center. This is a basic property of Sylow subgroups and centers, not the McKay conjecture.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Group.isNilpotent_iff_forall_prime_dvd_sylow_normalizer_isNilpotent",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Finite.Formation.CoreSolvability",
+   "file": "PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean:227",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean#L227",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Group.isNilpotent_iff_forall_prime_dvd_sylow_normalizer_isNilpotent {G : Type u} [Group G] [Finite G] : Group.IsNilpotent G ↔ ∀ (p : ℕ) [Fact p.Prime], p ∣ Nat.card G → ∀ P : Sylow p G, Group.IsNilpotent ↥(Subgroup.normalizer ((P : Subgroup G) : Set G))",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem characterizes nilpotent groups via their Sylow normalizers. While it involves Sylow normalizers, it concerns group structure (nilpotency) rather than the equality of character counts central to the McKay conjecture.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.GroupTheory.SylowSmithArtin.sylow_normalizer_self_normalizing",
+   "source": "PaperLib",
+   "module": "PaperLib.GroupTheory.Sylow.FrattiniBurnsideHall.FrattiniHallSolvable",
+   "file": "PaperLib/GroupTheory/Sylow/FrattiniBurnsideHall/FrattiniHallSolvable.lean:208",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/GroupTheory/Sylow/FrattiniBurnsideHall/FrattiniHallSolvable.lean#L208",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem sylow_normalizer_self_normalizing {G : Type*} [Group G] [Finite G] {p : ℕ} [Fact p.Prime] (P : Sylow p G) : Subgroup.normalizer (Subgroup.normalizer (P : Set G) : Set G) = Subgroup.normalizer (P : Set G)",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem states that the normalizer of a Sylow p-subgroup is self-normalizing ($N_G(N_G(P)) = N_G(P)$). This is a standard group-theoretic fact, distinct from the McKay conjecture.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let G be a finite group and p be a prime number. Let N_G(P) be the normalizer in G of a Sylow p-subgroup P of G. The number of irreducible complex characters of G whose degree is not divisible by p is equal to the number of irreducible complex characters of N_G(P) whose degree is not divisible by p.",
+  "queries": [
+   "McKay conjecture finite group Sylow normalizer character degrees",
+   "irreducible characters degree not divisible by p normalizer Sylow subgroup",
+   "Group.card_irreducible_characters_not_divisible_by_p Normalizer Sylow p-subgroup",
+   "**McKayConjecture**: For any finite group G and prime p, the number of irreducible complex characters of G with degree not divisible by p equals the corresponding count for the normalizer of a Sylow p-subgroup of G.",
+   "McKay conjecture"
+  ],
+  "lean_names": [
+   "mckay_conjecture",
+   "card_irreducible_characters_not_divisible_by_p",
+   "sylow_normalizer_character_count_eq",
+   "mckay_conjecture_sylow_normalizer"
+  ],
+  "negation": "There exists a finite group G and a prime p such that the number of irreducible complex characters of G whose degree is not divisible by p is not equal to the number of irreducible complex characters of the normalizer of a Sylow p-subgroup of G whose degree is not divisible by p.",
+  "negation_queries": [
+   "counterexample McKay conjecture finite group",
+   "Group.card_irreducible_characters_not_divisible_by_p_ne_normalizer"
+  ]
+ },
+ "n_candidates": 32,
+ "timing_s": {
+  "expand": 6.4,
+  "retrieve": 44.1,
+  "judge": 52.6,
+  "confirm": 0.0,
+  "axioms": 0.0,
+  "total": 103.1
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 2842,
+  "secs": 59.0
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "U3",
+  "cls": "unknown",
+  "expected": "UNKNOWN",
+  "claim": "The McKay conjecture: for every finite group G and prime p, the number of irreducible complex characters of G of degree not divisible by p equals the corresponding number for the normalizer of a Sylow p-subgroup of G.",
+  "why": "Proved 2024 (Cabanes–Späth); not formalized in any indexed repo."
+ }
+}

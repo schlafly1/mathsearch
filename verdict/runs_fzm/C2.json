@@ -1,0 +1,772 @@
+{
+ "claim": "For every decimal digit d, there are infinitely many primes whose base-10 expansion does not contain the digit d (Maynard).",
+ "verdict": "CONDITIONAL",
+ "why": "matched by Nat.maynard_infinite_primes_omitting_decimal_digit, which depends on unproved megatheorem(s): Nat.maynard_infinite_primes_omitting_decimal_digit",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:54",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L54",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem maynard_infinite_primes_omitting_decimal_digit {d : ℕ} (hd : d < 10) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement precisely captures the claim by quantifying over all natural numbers d < 10 (decimal digits) and asserting the infinitude of primes whose base-10 digit representation omits d.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+    ],
+    "megatheorems": [
+     "Nat.maynard_infinite_primes_omitting_decimal_digit"
+    ],
+    "other": [],
+    "secs": 8.0,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "Nat.exists_prime_gt_notMem_digits_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:98",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L98",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_prime_gt_notMem_digits_ten (d N : ℕ) : ∃ p : ℕ, N < p ∧ p.Prime ∧ d ∉ Nat.digits 10 p",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement's quantification over d and N with an existential prime p > N exactly captures the claim's 'for every digit' and 'infinitely many primes', while d ∉ Nat.digits 10 p correctly formalizes the base-10 expansion condition.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+    ],
+    "megatheorems": [
+     "Nat.maynard_infinite_primes_omitting_decimal_digit"
+    ],
+    "other": [],
+    "secs": 4.4,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "Nat.exists_prime_ge_notMem_digits_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:90",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L90",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_prime_ge_notMem_digits_ten (d N : ℕ) : ∃ p : ℕ, N ≤ p ∧ p.Prime ∧ d ∉ Nat.digits 10 p",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement correctly formalizes 'infinitely many' via a cofinal lower bound and accurately captures the condition that the base-10 expansion omits digit d, matching the claim exactly.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+    ],
+    "megatheorems": [
+     "Nat.maynard_infinite_primes_omitting_decimal_digit"
+    ],
+    "other": [],
+    "secs": 3.6,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "Nat.frequently_prime_and_notMem_digits_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:76",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L76",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem frequently_prime_and_notMem_digits_ten (d : ℕ) : ∃ᶠ p in Filter.atTop, p.Prime ∧ d ∉ Nat.digits 10 p",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement correctly captures 'infinitely many' via `∃ᶠ ... in Filter.atTop` and the digit condition matches the claim; quantifying over all naturals for `d` is harmless since digits are inherently 0-9.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+    ],
+    "megatheorems": [
+     "Nat.maynard_infinite_primes_omitting_decimal_digit"
+    ],
+    "other": [],
+    "secs": 4.2,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:69",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L69",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten (d : ℕ) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The Lean statement quantifies over all natural numbers d instead of restricting to decimal digits, making it strictly more general.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+    ],
+    "megatheorems": [
+     "Nat.maynard_infinite_primes_omitting_decimal_digit"
+    ],
+    "other": [],
+    "secs": 3.7,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Nat.infinite_primes_omitsDigit_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:60",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L60",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_omitsDigit_ten (d : ℕ) : {p : ℕ | p.Prime ∧ OmitsDigit 10 d p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Similar to candidate [4], this theorem quantifies over all `d : ℕ` (including those >= 10) and asserts the infinitude of primes omitting digit `d`. The claim is restricted to decimal digits (`d < 10`). Therefore, the Lean statement implies the claim but covers a broader domain, making it stronger.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_seven",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:106",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L106",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_seven : {p : ℕ | p.Prime ∧ 7 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only addresses the specific case where the omitted digit is 7. The claim requires the property to hold for *every* decimal digit. Thus, the Lean statement is a special case (a consequence) of the claim, making it weaker.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:113",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L113",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_zero : {p : ℕ | p.Prime ∧ 0 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to candidate [2], this theorem only addresses the specific case where the omitted digit is 0. It does not cover all digits as required by the universal quantifier in the claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.RestrictedDigits.AlmostPrimes.infinite_almostPrimes_omitsDigit_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.DigitAlmostPrimes",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean:256",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean#L256",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_almostPrimes_omitsDigit_zero : ∃ r₀ : ℕ, 1 ≤ r₀ ∧ {n : ℕ | 2 ≤ n ∧ n.primeFactorsList.length ≤ r₀ ∧ 0 ∉ Nat.digits 10 n}.Infinite",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem only addresses the specific case d=0 and concerns 'almost-primes' (numbers with bounded prime factors) rather than primes themselves. It does not cover all digits nor the exact object (primes) of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.RestrictedDigits.AlmostPrimes.exists_uniform_almostPrime_rank_omitsDigit_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.DigitAlmostPrimes",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean:233",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean#L233",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_uniform_almostPrime_rank_omitsDigit_ten : ∃ R₀ : ℕ, 1 ≤ R₀ ∧ ∀ d : ℕ, d < 10 → {n : ℕ | 2 ≤ n ∧ n.primeFactorsList.length ≤ R₀ ∧ d ∉ Nat.digits 10 n}.Infinite",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem concerns 'almost-primes' (bounded number of prime factors) rather than primes. While it covers all digits uniformly, the object of study is different and weaker than the set of primes.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_coprime_ten_omitsDigit",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Basic",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Basic.lean:462",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Basic.lean#L462",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_coprime_ten_omitsDigit {d : ℕ} (hd : d < 10) : {n : ℕ | n.Coprime 10 ∧ OmitsDigit 10 d n}.Infinite",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem asserts the infinitude of numbers coprime to 10 omitting digit d. While primes (except 2 and 5) are coprime to 10, this statement includes composite numbers and excludes 2 and 5. It does not directly assert the infinitude of *primes* omitting d, although it is a related result. More strictly, it is a different set.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For every digit $d \\in \\{0, 1, \\dots, 9\\}$, the set of prime numbers whose decimal representation does not contain the digit $d$ is infinite.",
+  "queries": [
+   "Maynard theorem primes missing digit d infinite set",
+   "primes decimal expansion no digit d infinite",
+   "Nat.Prime missing_digit infinite_set Maynard",
+   "**Name**: For every digit d, there exist infinitely many primes whose base-10 representation does not contain d.",
+   "Maynard's theorem on primes with missing digits",
+   "primes avoiding a specific digit"
+  ],
+  "lean_names": [
+   "maynard_primes_missing_digit_infinite",
+   "exists_infinite_primes_avoiding_digit",
+   "primes_without_digit_d_infinite",
+   "Nat.prime_missing_digit_set_infinite"
+  ],
+  "negation": "There exists a digit $d \\in \\{0, 1, \\dots, 9\\}$ such that the set of prime numbers whose decimal representation does not contain the digit $d$ is finite.",
+  "negation_queries": [
+   "primes containing all digits finite",
+   "Nat.finite_set_primes_missing_digit"
+  ]
+ },
+ "n_candidates": 26,
+ "timing_s": {
+  "expand": 4.9,
+  "retrieve": 59.4,
+  "judge": 104.4,
+  "confirm": 230.0,
+  "axioms": 24.4,
+  "total": 1043.3,
+  "formalize": 620.3
+ },
+ "llm": {
+  "calls": 11,
+  "tokens": 15991,
+  "secs": 339.2
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "C2",
+  "cls": "conditional",
+  "expected": "CONDITIONAL",
+  "claim": "For every decimal digit d, there are infinitely many primes whose base-10 expansion does not contain the digit d (Maynard).",
+  "why": "PaperLib megatheorem Nat.maynard_infinite_primes_omitting_decimal_digit."
+ },
+ "formal": {
+  "claim": "For every decimal digit d, there are infinitely many primes whose base-10 expansion does not contain the digit d (Maynard).",
+  "believed_true": "yes",
+  "formal_verdict": "CONDITIONAL",
+  "evidence": [
+   {
+    "goal": "statement",
+    "method": "closer",
+    "using": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+    "proof": "first | exact Nat.maynard_infinite_primes_omitting_decimal_digit | simpa using Nat.maynard_infinite_primes_omitting_decimal_digit | ...",
+    "axioms": {
+     "status": "megatheorem",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+     ],
+     "megatheorems": [
+      "Nat.maynard_infinite_primes_omitting_decimal_digit"
+     ],
+     "other": []
+    },
+    "decl": {
+     "source": "PaperLib",
+     "fullname": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+     "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+     "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L54",
+     "mega": true
+    },
+    "candidate": 0
+   },
+   {
+    "goal": "statement",
+    "method": "closer",
+    "using": "Nat.infinite_primes_notMem_digits_ten",
+    "proof": "first | exact Nat.infinite_primes_notMem_digits_ten | simpa using Nat.infinite_primes_notMem_digits_ten | ...",
+    "axioms": {
+     "status": "megatheorem",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+     ],
+     "megatheorems": [
+      "Nat.maynard_infinite_primes_omitting_decimal_digit"
+     ],
+     "other": []
+    },
+    "decl": {
+     "source": "PaperLib",
+     "fullname": "Nat.infinite_primes_notMem_digits_ten",
+     "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+     "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L69",
+     "mega": false
+    },
+    "candidate": 0
+   },
+   {
+    "goal": "statement",
+    "method": "closer",
+    "using": "Nat.exists_prime_gt_notMem_digits_ten",
+    "proof": "first | exact Nat.exists_prime_gt_notMem_digits_ten | simpa using Nat.exists_prime_gt_notMem_digits_ten | ...",
+    "axioms": {
+     "status": "megatheorem",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+     ],
+     "megatheorems": [
+      "Nat.maynard_infinite_primes_omitting_decimal_digit"
+     ],
+     "other": []
+    },
+    "decl": {
+     "source": "PaperLib",
+     "fullname": "Nat.exists_prime_gt_notMem_digits_ten",
+     "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+     "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L98",
+     "mega": false
+    },
+    "candidate": 1
+   }
+  ],
+  "warnings": [],
+  "proofs": [
+   {
+    "goal": "statement",
+    "method": "closer",
+    "using": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+    "proof": "first | exact Nat.maynard_infinite_primes_omitting_decimal_digit | simpa using Nat.maynard_infinite_primes_omitting_decimal_digit | ...",
+    "axioms": {
+     "status": "megatheorem",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+     ],
+     "megatheorems": [
+      "Nat.maynard_infinite_primes_omitting_decimal_digit"
+     ],
+     "other": []
+    },
+    "decl": {
+     "source": "PaperLib",
+     "fullname": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+     "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+     "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L54",
+     "mega": true
+    },
+    "candidate": 0
+   },
+   {
+    "goal": "statement",
+    "method": "closer",
+    "using": "Nat.infinite_primes_notMem_digits_ten",
+    "proof": "first | exact Nat.infinite_primes_notMem_digits_ten | simpa using Nat.infinite_primes_notMem_digits_ten | ...",
+    "axioms": {
+     "status": "megatheorem",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+     ],
+     "megatheorems": [
+      "Nat.maynard_infinite_primes_omitting_decimal_digit"
+     ],
+     "other": []
+    },
+    "decl": {
+     "source": "PaperLib",
+     "fullname": "Nat.infinite_primes_notMem_digits_ten",
+     "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+     "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L69",
+     "mega": false
+    },
+    "candidate": 0
+   },
+   {
+    "goal": "statement",
+    "method": "closer",
+    "using": "Nat.exists_prime_gt_notMem_digits_ten",
+    "proof": "first | exact Nat.exists_prime_gt_notMem_digits_ten | simpa using Nat.exists_prime_gt_notMem_digits_ten | ...",
+    "axioms": {
+     "status": "megatheorem",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "Nat.maynard_infinite_primes_omitting_decimal_digit.megatheoremAx"
+     ],
+     "megatheorems": [
+      "Nat.maynard_infinite_primes_omitting_decimal_digit"
+     ],
+     "other": []
+    },
+    "decl": {
+     "source": "PaperLib",
+     "fullname": "Nat.exists_prime_gt_notMem_digits_ten",
+     "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+     "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L98",
+     "mega": false
+    },
+    "candidate": 1
+   }
+  ],
+  "candidates": [
+   {
+    "lean": "∀ (d : ℕ), d < 10 → {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+    "pp": "∀ d < 10, {p : ℕ | Nat.Prime p ∧ d ∉ Nat.digits 10 p}.Infinite",
+    "imports": [],
+    "encoding_note": "Uses Set.Infinite to express that the collection of such primes forms an infinite set.",
+    "back": "For every natural number $d$ strictly less than 10, the set of prime numbers whose decimal representation does not contain the digit $d$ is infinite.",
+    "fidelity": "match",
+    "fidelity_reason": "The Lean statement uses the predicate `Infinite` on a set, which is mathematically equivalent to saying there are infinitely many such primes. The quantification over `d < 10` correctly captures decimal digits.",
+    "consts": [
+     "Nat",
+     "LT.lt",
+     "instLTNat",
+     "OfNat.ofNat",
+     "instOfNatNat",
+     "Set.Infinite",
+     "Set.ofPred",
+     "And",
+     "Nat.Prime",
+     "Not",
+     "Membership.mem",
+     "List",
+     "List.instMembership",
+     "Nat.digits"
+    ]
+   },
+   {
+    "lean": "∀ (d : ℕ), d < 10 → ∀ (N : ℕ), ∃ (p : ℕ), N < p ∧ p.Prime ∧ d ∉ Nat.digits 10 p",
+    "pp": "∀ d < 10, ∀ (N : ℕ), ∃ (p : ℕ), N < p ∧ Nat.Prime p ∧ d ∉ Nat.digits 10 p",
+    "imports": [],
+    "encoding_note": "Uses unbounded quantification (∀∃) to express that there are arbitrarily large such primes.",
+    "back": "For every natural number $d$ strictly less than 10 and for every natural number $N$, there exists a prime number $p$ such that $p > N$ and the decimal representation of $p$ does not contain the digit $d$. (Note: In Lean, $d < 10$ implies $d \\in \\{0, 1, \\dots, 9\\}$ because $d$ is a natural number. The predicate `Nat.digits 10 p` returns the list of digits in base 10. The condition `d ∉ Nat.digits 10 p` means the digit $d$ does not appear in this list.)",
+    "fidelity": "match",
+    "fidelity_reason": "The statement explicitly defines 'infinitely many' by asserting that for any bound N, there exists a prime larger than N satisfying the condition. This is the standard definition of an infinite set of natural numbers and is logically equivalent to candidate [1].",
+    "consts": [
+     "Nat",
+     "LT.lt",
+     "instLTNat",
+     "OfNat.ofNat",
+     "instOfNatNat",
+     "Exists",
+     "And",
+     "Nat.Prime",
+     "Not",
+     "Membership.mem",
+     "List",
+     "List.instMembership",
+     "Nat.digits"
+    ]
+   },
+   {
+    "lean": "∀ (d : ℕ), d < 10 → ∀ (s : Finset ℕ), ∃ (p : ℕ), p ∉ s ∧ p.Prime ∧ d ∉ Nat.digits 10 p",
+    "pp": "∀ d < 10, ∀ (s : Finset ℕ), ∃ p ∉ s, Nat.Prime p ∧ d ∉ Nat.digits 10 p",
+    "imports": [],
+    "encoding_note": "Uses Finset complement to express that the collection of such primes cannot be covered by any finite set.",
+    "back": "For every natural number $d$ strictly less than 10 and for every finite set of natural numbers $s$, there exists a prime number $p$ such that $p$ is not an element of $s$ and the decimal representation of $p$ does not contain the digit $d$.",
+    "fidelity": "match",
+    "fidelity_reason": "The statement asserts that for any finite set `s`, there is a prime outside `s` satisfying the condition. This is another standard characterization of an infinite set (a set is infinite if and only if it is not contained in any finite set). It is logically equivalent to candidates [1] and [2].",
+    "consts": [
+     "Nat",
+     "LT.lt",
+     "instLTNat",
+     "OfNat.ofNat",
+     "instOfNatNat",
+     "Finset",
+     "Exists",
+     "And",
+     "Not",
+     "Membership.mem",
+     "SetLike.instMembership",
+     "Finset.instSetLike",
+     "Nat.Prime",
+     "List",
+     "List.instMembership",
+     "Nat.digits"
+    ]
+   }
+  ],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∀ (d : ℕ), d < 10 → {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+     "∀ (d : ℕ), d < 10 → ∀ (N : ℕ), ∃ (p : ℕ), N < p ∧ p.Prime ∧ d ∉ Nat.digits 10 p",
+     "∀ (d : ℕ), d < 10 → ∀ (s : Finset ℕ), ∃ (p : ℕ), p ∉ s ∧ p.Prime ∧ d ∉ Nat.digits 10 p"
+    ],
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "compile_secs": 4.2
+   }
+  ],
+  "type_steps": {
+   "0": {
+    "type_hits": [
+     {
+      "source": "PaperLib",
+      "name": "Nat.RestrictedDigits.HarmanSieve.infinite_primes_omitsDigit_ten_of_harmanBalance",
+      "module": "PaperLib.NumberTheory.RestrictedDigits.DigitHarmanSieve",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/DigitHarmanSieve.lean#L1319",
+      "mega": false,
+      "stmt": "theorem infinite_primes_omitsDigit_ten_of_harmanBalance {d : ℕ} (hd : d < 10) (hbal : HasMaynardTypeIIHarmanBalance d) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Nat.RestrictedDigits.AlmostPrimes.exists_uniform_almostPrime_rank_omitsDigit_ten",
+      "module": "PaperLib.NumberTheory.RestrictedDigits.DigitAlmostPrimes",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean#L233",
+      "mega": false,
+      "stmt": "theorem exists_uniform_almostPrime_rank_omitsDigit_ten : ∃ R₀ : ℕ, 1 ≤ R₀ ∧ ∀ d : ℕ, d < 10 → {n : ℕ | 2 ≤ n ∧ n.primeFactorsList.length ≤ R₀ ∧ d ∉ Nat.digits 10 n}.Infinite"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.ofDigits_div_eq_ofDigits_tail",
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Defs.lean#L432",
+      "mega": false,
+      "stmt": "lemma Nat.ofDigits_div_eq_ofDigits_tail {p : ℕ} (hpos : 0 < p) (digits : List ℕ) (w₁ : ∀ l ∈ digits, l < p) : ofDigits p digits / p = ofDigits p digits.tail"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.ofDigits_div_pow_eq_ofDigits_drop",
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Defs.lean#L442",
+      "mega": false,
+      "stmt": "lemma Nat.ofDigits_div_pow_eq_ofDigits_drop {p : ℕ} (i : ℕ) (hpos : 0 < p) (digits : List ℕ) (w₁ : ∀ l ∈ digits, l < p) : ofDigits p digits / p ^ i = ofDigits p (digits.drop i)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.ofDigits_mod_pow_eq_ofDigits_take",
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Defs.lean#L463",
+      "mega": false,
+      "stmt": "lemma Nat.ofDigits_mod_pow_eq_ofDigits_take {p : ℕ} (i : ℕ) (hpos : 0 < p) (digits : List ℕ) (w₁ : ∀ l ∈ digits, l < p) : ofDigits p digits % p ^ i = ofDigits p (digits.take i)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.digits_append_zeroes_append_digits",
+      "module": "Mathlib.Data.Nat.Digits.Lemmas",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Lemmas.lean#L116",
+      "mega": false,
+      "stmt": "theorem Nat.digits_append_zeroes_append_digits {b k m n : ℕ} (hb : 1 < b) (hm : 0 < m) : digits b n ++ List.replicate k 0 ++ digits b m = digits b (n + b ^ ((digits b n).length + k) * m)"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Nat.infinite_even_perfectPower_four_binary_digits",
+      "module": "PaperLib.NumberTheory.Diophantine.SparseBinaryPower",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Diophantine/SparseBinaryPower.lean#L936",
+      "mega": false,
+      "stmt": "theorem infinite_even_perfectPower_four_binary_digits : {n : ℕ | (∃ y d : ℕ, 2 ≤ d ∧ y ^ d = n) ∧ (Nat.digits 2 n).countP (· ≠ 0) = 4}.Infinite"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Nat.infinite_not_dvd_cube_four_digits_of_three_le",
+      "module": "PaperLib.NumberTheory.Diophantine.SparseBinaryPower",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Diophantine/SparseBinaryPower.lean#L996",
+      "mega": false,
+      "stmt": "theorem infinite_not_dvd_cube_four_digits_of_three_le {b : ℕ} (hb : 3 ≤ b) : {n : ℕ | ¬ b ∣ n ∧ (∃ y : ℕ, y ^ 3 = n) ∧ (Nat.digits b n).countP (· ≠ 0) = 4}.Infinite"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Nat.RestrictedDigits.AlmostPrimes.infinite_almostPrimes_omitsDigit_seven",
+      "module": "PaperLib.NumberTheory.RestrictedDigits.DigitAlmostPrimes",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean#L249",
+      "mega": false,
+      "stmt": "theorem infinite_almostPrimes_omitsDigit_seven : ∃ r₀ : ℕ, 1 ≤ r₀ ∧ {n : ℕ | 2 ≤ n ∧ n.primeFactorsList.length ≤ r₀ ∧ 7 ∉ Nat.digits 10 n}.Infinite"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Nat.RestrictedDigits.AlmostPrimes.infinite_almostPrimes_omitsDigit_zero",
+      "module": "PaperLib.NumberTheory.RestrictedDigits.DigitAlmostPrimes",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/DigitAlmostPrimes.lean#L256",
+      "mega": false,
+      "stmt": "theorem infinite_almostPrimes_omitsDigit_zero : ∃ r₀ : ℕ, 1 ≤ r₀ ∧ {n : ℕ | 2 ≤ n ∧ n.primeFactorsList.length ≤ r₀ ∧ 0 ∉ Nat.digits 10 n}.Infinite"
+     }
+    ],
+    "secs": 55.2,
+    "exact_secs": 45.0,
+    "closer_secs": 37.8
+   },
+   "1": {
+    "type_hits": [
+     {
+      "source": "Mathlib",
+      "name": "Nat.sub_one_mul_factorization_factorial",
+      "module": "Mathlib.Data.Nat.Choose.Factorization",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Choose/Factorization.lean#L60",
+      "mega": false,
+      "stmt": "theorem Nat.sub_one_mul_factorization_factorial {n p : ℕ} (hp : p.Prime) : (p - 1) * (n)!.factorization p = n - (p.digits n).sum"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.Prime.sub_one_mul_multiplicity_factorial",
+      "module": "Mathlib.Data.Nat.Multiplicity",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Multiplicity.lean#L115",
+      "mega": false,
+      "stmt": "theorem Nat.Prime.sub_one_mul_multiplicity_factorial {n p : ℕ} (hp : p.Prime) : (p - 1) * multiplicity p n ! = n - (p.digits n).sum"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.ofDigits_div_eq_ofDigits_tail",
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Defs.lean#L432",
+      "mega": false,
+      "stmt": "lemma Nat.ofDigits_div_eq_ofDigits_tail {p : ℕ} (hpos : 0 < p) (digits : List ℕ) (w₁ : ∀ l ∈ digits, l < p) : ofDigits p digits / p = ofDigits p digits.tail"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.ofDigits_div_pow_eq_ofDigits_drop",
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Defs.lean#L442",
+      "mega": false,
+      "stmt": "lemma Nat.ofDigits_div_pow_eq_ofDigits_drop {p : ℕ} (i : ℕ) (hpos : 0 < p) (digits : List ℕ) (w₁ : ∀ l ∈ digits, l < p) : ofDigits p digits / p ^ i = ofDigits p (digits.drop i)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.ofDigits_mod_pow_eq_ofDigits_take",
+      "module": "Mathlib.Data.Nat.Digits.Defs",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Defs.lean#L463",
+      "mega": false,
+      "stmt": "lemma Nat.ofDigits_mod_pow_eq_ofDigits_take {p : ℕ} (i : ℕ) (hpos : 0 < p) (digits : List ℕ) (w₁ : ∀ l ∈ digits, l < p) : ofDigits p digits % p ^ i = ofDigits p (digits.take i)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Nat.digits_append_zeroes_append_digits",
+      "module": "Mathlib.Data.Nat.Digits.Lemmas",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Digits/Lemmas.lean#L116",
+      "mega": false,
+      "stmt": "theorem Nat.digits_append_zeroes_append_digits {b k m n : ℕ} (hb : 1 < b) (hm : 0 < m) : digits b n ++ List.replicate k 0 ++ digits b m = digits b (n + b ^ ((digits b n).length + k) * m)"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Arakelov.JetFiltrationSlope.digitSum_mul_prime",
+      "module": "PaperLib.AlgebraicGeometry.Arakelov.JetFiltrationSlope.PadicJetRadius",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/Arakelov/JetFiltrationSlope/PadicJetRadius.lean#L136",
+      "mega": false,
+      "stmt": "theorem digitSum_mul_prime {p a : ℕ} (hp : p.Prime) : (Nat.digits p (p * a)).sum = (Nat.digits p a).sum"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Arakelov.JetFiltrationSlope.digitSum_mul_prime_pow",
+      "module": "PaperLib.AlgebraicGeometry.Arakelov.JetFiltrationSlope.PadicJetRadius",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/Arakelov/JetFiltrationSlope/PadicJetRadius.lean#L145",
+      "mega": false,
+      "stmt": "theorem digitSum_mul_prime_pow {p a : ℕ} (hp : p.Prime) (m : ℕ) : (Nat.digits p (a * p ^ m)).sum = (Nat.digits p a).sum"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Arakelov.JetFiltrationSlope.sub_one_mul_padicValNat_factorial_add_digits_sum",
+      "module": "PaperLib.AlgebraicGeometry.Arakelov.JetFiltrationSlope.PadicJetRadius",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/Arakelov/JetFiltrationSlope/PadicJetRadius.lean#L169",
+      "mega": false,
+      "stmt": "theorem sub_one_mul_padicValNat_factorial_add_digits_sum {p : ℕ} (hp : p.Prime) (n : ℕ) : (p - 1) * padicValNat p n.factorial + (Nat.digits p n).sum = n"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Arakelov.JetFiltrationSlope.digitSum_prime_pow",
+      "module": "PaperLib.AlgebraicGeometry.Arakelov.JetFiltrationSlope.PadicJetRadius",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/Arakelov/JetFiltrationSlope/PadicJetRadius.lean#L154",
+      "mega": false,
+      "stmt": "theorem digitSum_prime_pow {p : ℕ} (hp : p.Prime) (m : ℕ) : (Nat.digits p (p ^ m)).sum = 1"
+     }
+    ],
+    "secs": 21.3,
+    "exact_secs": 17.7,
+    "closer_secs": 11.6
+   }
+  },
+  "goedel": [
+   {
+    "goal": "statement",
+    "method": "goedel",
+    "failed": true,
+    "tries": [
+     {
+      "round": 0,
+      "ok": false,
+      "compile_secs": 29.6,
+      "errors": [
+       "unsolved goals\nd : ℕ\nhd h₁ : d < 10\nh₄ : {p | Nat.Prime p}.Infinite\nn : ℕ\n⊢ ∃ p, Nat.Prime p ∧ d ∉ Nat.digits 10 p ∧ p ≥ n",
+       "unsolved goals\nd : ℕ\nhd h₁ : d < 10\nh₄ : {p | Nat.Prime p}.Infinite\nh₆ : ∀ (n : ℕ), ∃ p, Nat.Prime p ∧ d ∉ Nat.digits 10 p ∧ p ≥ n\n⊢ {p | Nat.Prime p ∧ d ∉ Nat.digits 10 p}.Infinite"
+      ]
+     }
+    ],
+    "secs": 309.5,
+    "candidate": 0
+   },
+   {
+    "goal": "negation",
+    "method": "goedel",
+    "failed": true,
+    "tries": [],
+    "secs": 0.0,
+    "candidate": 0
+   }
+  ],
+  "timing_s": {
+   "translate": 77.7,
+   "fidelity": 156.5,
+   "type_search": 76.5,
+   "prove": 309.5,
+   "total": 620.3
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "CONDITIONAL"
+}

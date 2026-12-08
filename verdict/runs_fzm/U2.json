@@ -1,0 +1,230 @@
+{
+ "claim": "The bunkbed conjecture is false: there is a finite graph G, vertices u, v and p in (0,1) such that, under independent bond percolation with parameter p on the bunkbed graph of G, the probability that u in the bottom copy reaches v in the top copy exceeds the probability that it reaches v in the bottom copy (Gladkov–Pak–Zimin, 2024).",
+ "verdict": "UNKNOWN",
+ "why": "no faithful match found among the candidates.",
+ "warnings": [
+  "no candidate formalization elaborated in Lean."
+ ],
+ "evidence": [],
+ "rejected_candidates": [
+  {
+   "name": "SimpleGraph.bunkbedProb_zero_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Probability.Percolation.BunkbedConjecture",
+   "file": "PaperLib/Probability/Percolation/BunkbedConjecture.lean:284",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/Percolation/BunkbedConjecture.lean#L284",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem bunkbedProb_zero_le {V : Type*} [Countable V] (G : SimpleGraph V) (H : Set V) (u v : V) : G.bunkbedProb H 0 u v true false ≤ G.bunkbedProb H 0 u v true true",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem asserts the bunkbed inequality holds for the specific boundary case p=0. The claim is that the conjecture is false (i.e., there exists a counterexample for some p in (0,1)). While the claim implies that the inequality fails somewhere, this Lean statement only confirms it holds at p=0. It is a special case consistent with the negation of the conjecture but does not capture the existence of a counterexample in (0,1). More precisely, the claim asserts `¬(∀p, Inequality)`, while this theorem asserts `Inequality(p=0)`. The Lean statement is a consequence of the *negation* of the claim being false? No. The claim says the conjecture is false. The conjecture usually includes p=0 or is stated for all p. If the conjecture is defined as holding for all p, then the claim is `∃p, ¬Inequality`. This theorem is `Inequality(0)`. This is just one instance where the inequality holds. It doesn't prove the claim (which requires a violation). It is not stronger. It is not exact. It is 'different' in intent but logically 'weaker' in the sense that it provides no evidence for the existence of a counterexample, nor does it contradict it. However, strictly speaking, it is just a true statement about p=0. The claim is about the falsity of the universal statement. This theorem is consistent with both the truth and falsity of the conjecture (if the conjecture holds everywhere, this is true; if it fails at p=0.5, this is still true). Thus it is logically independent/neutral regarding the specific existential claim of a counterexample, but in the context of 'supporting' or 'matching' the claim, it is not a match. Let's look at the definitions again. 'Weaker': Claim implies Lean? If there is a counterexample at p=0.5, does that imply Inequality(0)? No. Does Inequality(0) imply there is a counterexample? No. They are independent. So 'different' is the best fit. Wait, if the conjecture is defined as `∀p, ...`, then the claim is `¬∀p`. This theorem is `P(0)`. `¬∀p` does not imply `P(0)` (if the domain was empty, but it's not). `P(0)` does not imply `¬∀p`. They are logically independent. So 'different'.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.bunkbedProb_eq_inhomBondMeasure",
+   "source": "PaperLib",
+   "module": "PaperLib.Probability.Percolation.BunkbedConjecture",
+   "file": "PaperLib/Probability/Percolation/BunkbedConjecture.lean:141",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/Percolation/BunkbedConjecture.lean#L141",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem bunkbedProb_eq_inhomBondMeasure {V : Type*} (G : SimpleGraph V) (H : Set V) (p : unitInterval) (u v : V) (b₁ b₂ : Bool) : G.bunkbedProb H p u v b₁ b₂ = (bernoulliProdMeasure (G.bunkbedEdgeProb H p)).real ((G.bunkbedGraph H).bondConnEvent (u, b₁) (v, b₂))",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem provides an equivalence between a specific bunkbed probability and an inhomogeneous bond measure. It is a technical lemma defining or relating the quantities involved, but it does not assert the existence of a counterexample to the conjecture.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.formerBunkbedConjecture_iff_forall_finite",
+   "source": "PaperLib",
+   "module": "PaperLib.Probability.Percolation.BunkbedConjecture",
+   "file": "PaperLib/Probability/Percolation/BunkbedConjecture.lean:379",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/Percolation/BunkbedConjecture.lean#L379",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem formerBunkbedConjecture_iff_forall_finite : FormerBunkbedConjecture ↔ ∀ {V : Type*} [Finite V] (G : SimpleGraph V), G.HasBunkbedInequality",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem states an equivalence between the 'FormerBunkbedConjecture' (which asserts the inequality holds for all graphs) and a universal property. It does not itself assert that the conjecture is false; rather, it defines what it means for the conjecture to be true in this formalization. The claim requires proving the negation of this statement.",
+   "axioms": null
+  },
+  {
+   "name": "ProbabilityTheory.hilario_sa_sanchis_teixeira_geometric_defects",
+   "source": "PaperLib",
+   "module": "PaperLib.Probability.OrientedPercolation.Pillars",
+   "file": "PaperLib/Probability/OrientedPercolation/Pillars.lean:93",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/OrientedPercolation/Pillars.lean#L93",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem hilario_sa_sanchis_teixeira_geometric_defects : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ (p : unitInterval) (θ : ℝ), 0 < θ → θ ≤ c → 1 - c ≤ (p : ℝ) → ∀ᵐ ζ ∂geometricDefectMeasure θ, 0 < (quenchedDefectBondMeasure p ζ).real {ω | HasInfiniteOrientedBondRay ω originEvenSite}",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem concerns 'geometric defects' and 'oriented bond percolation', which is a different model from the standard bunkbed graph problem described in the claim. It does not address the specific inequality between bottom-to-top and bottom-to-bottom connectivity probabilities in the bunkbed graph.",
+   "axioms": null
+  },
+  {
+   "name": "ProbabilityTheory.bondTheta_le_gilbertPercolationProb",
+   "source": "PaperLib",
+   "module": "PaperLib.Probability.StochasticGeometry.BooleanPercolation.PhaseTransition",
+   "file": "PaperLib/Probability/StochasticGeometry/BooleanPercolation/PhaseTransition.lean:704",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/StochasticGeometry/BooleanPercolation/PhaseTransition.lean#L704",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem bondTheta_le_gilbertPercolationProb {d : ℕ} (hd : 2 ≤ d) (z : ℝ≥0) : ENNReal.ofReal (gridGraphZ2.bondTheta (edgeOpenProb d z) (0, 0)) ≤ gilbertPercolationProb d z 1",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem compares bond percolation on a grid graph to Gilbert percolation probability. It is unrelated to the bunkbed conjecture or the specific inequality between connectivity probabilities in bunkbed graphs.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.bunkbedProb_nonneg",
+   "source": "PaperLib",
+   "module": "PaperLib.Probability.Percolation.BunkbedPercolation",
+   "file": "PaperLib/Probability/Percolation/BunkbedPercolation.lean:437",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/Percolation/BunkbedPercolation.lean#L437",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem bunkbedProb_nonneg {V : Type*} (G : SimpleGraph V) (H : Set V) (p : unitInterval) (u v : V) (b₁ b₂ : Bool) : 0 ≤ G.bunkbedProb H p u v b₁ b₂",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem simply states that bunkbed probabilities are non-negative. This is a basic property of probabilities and does not address the core inequality of the bunkbed conjecture.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "There exists a finite graph $G$, two vertices $u$ and $v$ in $G$, and a probability parameter $p \\in (0,1)$ such that under independent bond percolation with parameter $p$ on the bunkbed graph of $G$ (which consists of two copies of $G$, denoted bottom and top, with vertical edges connecting corresponding vertices), the probability that there is an open path from $u$ in the bottom copy to $v$ in the top copy is strictly greater than the probability that there is an open path from $u$ in the bottom copy to $v$ in the bottom copy.",
+  "queries": [
+   "Gladkov Pak Zimin bunkbed conjecture counterexample finite graph",
+   "bond percolation bunkbed graph probability u_bottom_to_v_top > u_bottom_to_v_bottom",
+   "BunkbedConjecture counterexample GladkovPakZimin PercolationProbability",
+   "**Name**: The bunkbed conjecture is false; there exists a finite graph G and vertices u, v such that the percolation probability from u in the bottom copy to v in the top copy exceeds that to v in the bottom copy.",
+   "Bunkbed Conjecture",
+   "Gladkov–Pak–Zimin counterexample"
+  ],
+  "lean_names": [
+   "bunkbed_conjecture_false",
+   "gladkov_pak_zimin_counterexample",
+   "percolation_bunkbed_path_probability_strict_inequality",
+   "exists_graph_bunkbed_conjecture_violation",
+   "bond_percolation_top_copy_reachability_higher"
+  ],
+  "negation": "For all finite graphs $G$, for all vertices $u, v$ in $G$, and for all $p \\in (0,1)$, under independent bond percolation with parameter $p$ on the bunkbed graph of $G$, the probability that $u$ in the bottom copy reaches $v$ in the top copy is less than or equal to the probability that $u$ in the bottom copy reaches $v$ in the bottom copy.",
+  "negation_queries": [
+   "bunkbed conjecture proof finite graph percolation",
+   "BunkbedConjecture true path_probability_leq"
+  ]
+ },
+ "n_candidates": 28,
+ "timing_s": {
+  "expand": 10.2,
+  "retrieve": 17.6,
+  "judge": 55.4,
+  "confirm": 0.0,
+  "axioms": 0.0,
+  "total": 224.8,
+  "formalize": 141.5
+ },
+ "llm": {
+  "calls": 5,
+  "tokens": 3279,
+  "secs": 65.6
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "U2",
+  "cls": "unknown",
+  "expected": "UNKNOWN",
+  "claim": "The bunkbed conjecture is false: there is a finite graph G, vertices u, v and p in (0,1) such that, under independent bond percolation with parameter p on the bunkbed graph of G, the probability that u in the bottom copy reaches v in the top copy exceeds the probability that it reaches v in the bottom copy (Gladkov–Pak–Zimin, 2024).",
+  "why": "PaperLib defines FormerBunkbedConjecture and proves small cases, but no proof of the counterexample."
+ },
+ "formal": {
+  "claim": "The bunkbed conjecture is false: there is a finite graph G, vertices u, v and p in (0,1) such that, under independent bond percolation with parameter p on the bunkbed graph of G, the probability that u in the bottom copy reaches v in the top copy exceeds the probability that it reaches v in the bottom copy (Gladkov–Pak–Zimin, 2024).",
+  "believed_true": "unsure",
+  "formal_verdict": null,
+  "evidence": [],
+  "warnings": [
+   "no candidate formalization elaborated in Lean."
+  ],
+  "proofs": [],
+  "candidates": [],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∃ (V : Type) [Fintype V] (G : SimpleGraph V) (u v : V) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ (↑p) u v false true > G.bunkbedProb Set.univ (↑p) u v false false",
+     "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (u v : Fin n) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ (↑p) u v false true > G.bunkbedProb Set.univ (↑p) u v false false",
+     "∃ (V : Type) [Fintype V] (G : SimpleGraph V) (u v : V) (p : unitInterval), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 5.3
+   },
+   {
+    "round": 1,
+    "candidates": [
+     "∃ (V : Type) [_inst_1 : Fintype V] (G : SimpleGraph V) (u v : V) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false",
+     "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (u v : Fin n) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false",
+     "∃ (V : Type) [_inst_1 : Fintype V] (G : SimpleGraph V) (u v : V) (p : unitInterval), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 4.4
+   },
+   {
+    "round": 2,
+    "candidates": [
+     "∃ (V : Type) [_inst_1 : Fintype V] (G : SimpleGraph V) (u v : V) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false",
+     "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (u v : Fin n) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false",
+     "∃ (V : Type) [_inst_1 : Fintype V] (G : SimpleGraph V) (u v : V) (p : unitInterval), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 3.9
+   },
+   {
+    "round": 3,
+    "candidates": [
+     "∃ (V : Type) [_inst_1 : Fintype V] (G : SimpleGraph V) (u v : V) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false",
+     "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (u v : Fin n) (p : ℝ), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false",
+     "∃ (V : Type) [_inst_1 : Fintype V] (G : SimpleGraph V) (u v : V) (p : unitInterval), 0 < p ∧ p < 1 ∧ G.bunkbedProb Set.univ p u v false true > G.bunkbedProb Set.univ p u v false false"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 3.7
+   }
+  ],
+  "type_steps": {},
+  "goedel": [],
+  "timing_s": {
+   "translate": 141.5,
+   "fidelity": 0.0,
+   "type_search": 0.0,
+   "prove": 0.0,
+   "total": 141.5
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "UNKNOWN"
+}

@@ -1,0 +1,348 @@
+{
+ "claim": "There are only finitely many prime numbers.",
+ "verdict": "FALSE",
+ "why": "Mathlib declaration Nat.exists_infinite_primes proves the negation with standard axioms only.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Nat.exists_infinite_primes",
+   "source": "Mathlib",
+   "module": "Mathlib.Data.Nat.Prime.Infinite",
+   "file": "Data/Nat/Prime/Infinite.lean:35",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Infinite.lean#L35",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The claim asserts finiteness of primes, while the Lean theorem proves unboundedness (infinitude) of primes, directly contradicting the claim.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 3.3,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Nat.HasPosPrimeDensity.infinite",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Cyclotomic.ArtinPrimitiveRoot",
+   "file": "PaperLib/NumberTheory/Cyclotomic/ArtinPrimitiveRoot.lean:770",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Cyclotomic/ArtinPrimitiveRoot.lean#L770",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem HasPosPrimeDensity.infinite {S : Set ℕ} (h : HasPosPrimeDensity S) : {p : ℕ | p.Prime ∧ p ∈ S}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim is that the set of all primes is infinite. Candidate 1 proves that any set with positive prime density contains infinitely many primes. Since the set of all primes has positive density (density 1), this theorem implies the infinitude of primes, but it is a more general statement about subsets S.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_seven",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:106",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L106",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_seven : {p : ℕ | p.Prime ∧ 7 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim is that the set of all primes is infinite. Candidate 2 proves that a specific subset of primes (those omitting digit 7) is infinite. Since any subset being infinite implies the superset is infinite, this logically implies the claim, but it is a stronger/more specific result.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_omitsDigit_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:60",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L60",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_omitsDigit_ten (d : ℕ) : {p : ℕ | p.Prime ∧ OmitsDigit 10 d p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Similar to Candidate 2, this proves that for any digit d, there are infinitely many primes omitting d. This implies the set of all primes is infinite (as it contains these infinite subsets), making it a stronger statement than the simple infinitude of primes.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:69",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L69",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten (d : ℕ) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This states that for any natural number d (interpreted as a digit pattern or value), there are infinitely many primes omitting it. This implies the infinitude of primes, but is a much stronger and more specific theorem.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:113",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L113",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_zero : {p : ℕ | p.Prime ∧ 0 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Proves that primes omitting digit 0 are infinite. This implies the set of all primes is infinite, but is a specific case (subset) rather than the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:54",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L54",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem maynard_infinite_primes_omitting_decimal_digit {d : ℕ} (hd : d < 10) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Proves Maynard's theorem for restricted digits. Like candidates 2-5, proving a subset of primes is infinite implies the whole set is infinite. It is a stronger mathematical statement.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "The set of prime numbers is finite.",
+  "queries": [
+   "Euclid's theorem proof that there are infinitely many primes",
+   "infinitude of primes set finite infinite",
+   "Nat.Prime Set.Infinite exists_infinite_primes",
+   "**Name**: The set of prime numbers is infinite.",
+   "Euclid's theorem on the infinitude of primes"
+  ],
+  "lean_names": [
+   "exists_infinite_primes",
+   "Set.infinite_range_prime",
+   "prime.infinite",
+   "nat.prime.exists_gt",
+   "infinite_primes"
+  ],
+  "negation": "The set of prime numbers is finite.",
+  "negation_queries": [
+   "proof that there are only finitely many primes",
+   "Set.finite_prime counterexample"
+  ]
+ },
+ "n_candidates": 29,
+ "timing_s": {
+  "expand": 4.8,
+  "retrieve": 112.3,
+  "judge": 54.6,
+  "confirm": 27.6,
+  "axioms": 3.3,
+  "total": 312.5,
+  "formalize": 109.9
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 4330,
+  "secs": 87.0
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "F1",
+  "cls": "false",
+  "expected": "FALSE",
+  "claim": "There are only finitely many prime numbers.",
+  "why": "Negation is Mathlib Nat.exists_infinite_primes / Nat.infinite_setOf_prime."
+ },
+ "formal": {
+  "claim": "There are only finitely many prime numbers.",
+  "believed_true": "no",
+  "formal_verdict": null,
+  "evidence": [],
+  "warnings": [],
+  "proofs": [],
+  "candidates": [
+   {
+    "lean": "Set.Finite {p : ℕ | Nat.Prime p}",
+    "pp": "{p : ℕ | Nat.Prime p}.Finite",
+    "imports": [],
+    "encoding_note": "Direct translation using the Set.Finite predicate on the set of primes.",
+    "back": "The set of natural numbers $p$ such that $p$ is prime is finite.",
+    "fidelity": "match",
+    "fidelity_reason": "Directly asserts the set of primes is finite, exactly matching the claim.",
+    "consts": [
+     "Set.Finite",
+     "Nat",
+     "Set.ofPred",
+     "Nat.Prime"
+    ]
+   },
+   {
+    "lean": "∃ (s : Finset ℕ), ∀ (p : ℕ), Nat.Prime p → p ∈ s",
+    "pp": "∃ (s : Finset ℕ), ∀ (p : ℕ), Nat.Prime p → p ∈ s",
+    "imports": [],
+    "encoding_note": "Translation asserting the existence of a finite set containing all primes.",
+    "back": "There exists a finite set of natural numbers $s$ such that for every natural number $p$, if $p$ is prime, then $p$ is an element of $s$. (Note: This asserts the existence of a finite superset of the primes within the type `Finset ℕ`, which implies the primes are bounded and finite in this context, or rather, it is logically equivalent to saying the set of primes is finite because any subset of a finite set is finite. However, strictly speaking, `Finset` represents a finite collection. The statement asserts that there is a specific finite list of numbers that contains all prime numbers.)",
+    "fidelity": "match",
+    "fidelity_reason": "Asserts existence of a finite Finset containing all primes, which is logically equivalent to the set being finite in Lean.",
+    "consts": [
+     "Exists",
+     "Finset",
+     "Nat",
+     "Nat.Prime",
+     "Membership.mem",
+     "SetLike.instMembership",
+     "Finset.instSetLike"
+    ]
+   },
+   {
+    "lean": "∃ (n : ℕ), ∀ (p : ℕ), Nat.Prime p → p ≤ n",
+    "pp": "∃ (n : ℕ), ∀ (p : ℕ), Nat.Prime p → p ≤ n",
+    "imports": [],
+    "encoding_note": "Translation asserting that the set of primes is bounded above in ℕ.",
+    "back": "There exists a natural number $n$ such that for every natural number $p$, if $p$ is prime, then $p$ is less than or equal to $n$. (This states that the set of prime numbers is bounded above in $\u0000\\mathbb{N}$.)",
+    "fidelity": "match",
+    "fidelity_reason": "States primes are bounded above in ℕ, which in the natural numbers is equivalent to finiteness.",
+    "consts": [
+     "Exists",
+     "Nat",
+     "Nat.Prime",
+     "LE.le",
+     "instLENat"
+    ]
+   }
+  ],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "Set.Finite {p : ℕ | Nat.Prime p}",
+     "∃ (s : Finset ℕ), ∀ (p : ℕ), Nat.Prime p → p ∈ s",
+     "∃ (n : ℕ), ∀ (p : ℕ), Nat.Prime p → p ≤ n"
+    ],
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "compile_secs": 8.7
+   }
+  ],
+  "type_steps": {
+   "0": {
+    "type_hits": [
+     {
+      "source": "Mathlib",
+      "name": "not_dvd_card_sylow",
+      "module": "Mathlib.GroupTheory.Sylow",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Sylow.lean#L387",
+      "mega": false,
+      "stmt": "theorem not_dvd_card_sylow [hp : Fact p.Prime] [Finite (Sylow p G)] : ¬p ∣ Nat.card (Sylow p G)"
+     },
+     {
+      "source": "PaperLib",
+      "name": "AlgebraicGeometry.prime_ringChar_of_finite_field",
+      "module": "PaperLib.AlgebraicGeometry.Cohomology.ClosedPointReduction",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/Cohomology/ClosedPointReduction.lean#L150",
+      "mega": false,
+      "stmt": "theorem prime_ringChar_of_finite_field (κ : Type*) [Field κ] [Finite κ] : Nat.Prime (ringChar κ)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "IsPGroup.iff_card",
+      "module": "Mathlib.GroupTheory.PGroup",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/PGroup.lean#L176",
+      "mega": false,
+      "stmt": "theorem IsPGroup.iff_card [Fact p.Prime] [Finite G] : IsPGroup p G ↔ ∃ n : ℕ, Nat.card G = p ^ n"
+     },
+     {
+      "source": "Mathlib",
+      "name": "card_sylow_modEq_one",
+      "module": "Mathlib.GroupTheory.Sylow",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Sylow.lean#L375",
+      "mega": false,
+      "stmt": "theorem card_sylow_modEq_one [Fact p.Prime] [Finite (Sylow p G)] : Nat.card (Sylow p G) ≡ 1 [MOD p]"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Sylow.card_dvd_index",
+      "module": "Mathlib.GroupTheory.Sylow",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Sylow.lean#L459",
+      "mega": false,
+      "stmt": "theorem Sylow.card_dvd_index [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G) : Nat.card (Sylow p G) ∣ P.index"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Sylow.card_eq_card_quotient_normalizer",
+      "module": "Mathlib.GroupTheory.Sylow",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Sylow.lean#L451",
+      "mega": false,
+      "stmt": "theorem Sylow.card_eq_card_quotient_normalizer [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G) : Nat.card (Sylow p G) = Nat.card (G ⧸ normalizer P)"
+     },
+     {
+      "source": "PaperLib",
+      "name": "SkewLeftBrace.IsSimple.prime_natCard_of_isSolvable",
+      "module": "PaperLib.Algebra.SkewBrace.Solvable",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Algebra/SkewBrace/Solvable.lean#L675",
+      "mega": false,
+      "stmt": "theorem IsSimple.prime_natCard_of_isSolvable [Finite A] [IsSolvable A] (hS : IsSimple A) : (Nat.card A).Prime"
+     },
+     {
+      "source": "PaperLib",
+      "name": "Loop.natCard_centerTorsion_eq_prime_pow",
+      "module": "PaperLib.Algebra.Loop.Nilpotent",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Algebra/Loop/Nilpotent.lean#L239",
+      "mega": false,
+      "stmt": "theorem natCard_centerTorsion_eq_prime_pow {p : ℕ} [Fact p.Prime] [Finite (centerTorsion L p)] : ∃ d : ℕ, Nat.card (centerTorsion L p) = p ^ d"
+     },
+     {
+      "source": "Mathlib",
+      "name": "IsPGroup.isNilpotent",
+      "module": "Mathlib.GroupTheory.Nilpotent",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Nilpotent.lean#L1077",
+      "mega": false,
+      "stmt": "theorem IsPGroup.isNilpotent [Finite G] {p : ℕ} [hp : Fact (Nat.Prime p)] (h : IsPGroup p G) : IsNilpotent G"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Sylow.card_eq_multiplicity",
+      "module": "Mathlib.GroupTheory.Sylow",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/GroupTheory/Sylow.lean#L842",
+      "mega": false,
+      "stmt": "theorem Sylow.card_eq_multiplicity [Finite G] {p : ℕ} [hp : Fact p.Prime] (P : Sylow p G) : Nat.card P = p ^ Nat.factorization (Nat.card G) p"
+     }
+    ],
+    "secs": 18.8,
+    "exact_secs": 12.7,
+    "closer_secs": 3.5
+   }
+  },
+  "goedel": [],
+  "timing_s": {
+   "translate": 56.5,
+   "fidelity": 34.5,
+   "type_search": 18.8,
+   "prove": 0.0,
+   "total": 109.9
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "FALSE"
+}

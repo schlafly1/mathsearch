@@ -237,6 +237,22 @@ Main theorems are chosen heuristically: public theorems in `Main*` modules, docs
 
 With embeddings the paper theorem is the top result for two of the eight (E5: tower bound for semialgebraic hypergraphs, arXiv:2602.18316; E8: column-stochastic aggregated matrix, arXiv:2412.13564). For the 26 test-set claims, which are almost all PaperLib/Mathlib results, the gain is smaller. The one loss is P5 (Brooks' theorem) with embeddings: the expected PaperLib name `chromaticNumber_eq_maxDegree_add_one_iff` was at rank 7 before and was pushed out of the top 10 by two paper theorems. One of them is Brooks' theorem itself (`Papers.arxiv_2411_14889.thm_brooks_colorable`, rank 7), and the top result both before and after is the PaperLib statement of Brooks' theorem `SimpleGraph.colorable_maxDegree_of_connected_of_not_complete_of_not_oddCycle`. The name-based scoring does not count this as found.
 
+### 4e. Formalize: translate the claim into Lean (`--formalize`)
+
+`--formalize` writes the claim as 1–3 Lean 4 propositions (qwen, compile-and-fix loop, told never to "correct" the claim), back-translates
+each to English and checks that it matches the claim, then tries to prove the statement or its negation: `exact?`, a type-shape search over
+Mathlib/PaperLib statements by the statement's head constants, trying the top hits as closers, and a short Goedel-Prover-V2 attempt. Closed
+proofs get `#print axioms`. Only proofs of candidates judged a faithful match count. A formal PROVED/FALSE overrides a judge UNKNOWN or
+CONDITIONAL; a contradiction keeps the judge verdict with a CONFLICT warning. Details and results: `FORMALIZE.md`.
+
+```sh
+python3 verdict.py --formalize "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial."
+python3 verdict.py --formalize --prove-secs 0 "..."     # without the Goedel prover
+python3 verdict.py --lookup --formalize "..."           # fast lookup + formal step, no judge
+```
+
+On the 26-claim test set it moved 23 → 24 correct (25 → 26 acceptable); the change is M3, UNKNOWN → PROVED. It adds a median 279 s per claim.
+
 ### 5. Known limits
 
 - **The test set is self-chosen** (26 claims I wrote, with expected verdicts). After a first run and a rerun of three failures, 25/26 were correct and 26/26 acceptable (see Results). That is not an independent eval.

@@ -1,0 +1,419 @@
+{
+ "claim": "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial.",
+ "verdict": "PROVED",
+ "why": "a faithful Lean formalization (the statement) was proved by exact?; axioms: standard. (judge alone: UNKNOWN)",
+ "warnings": [],
+ "evidence": [],
+ "rejected_candidates": [
+  {
+   "name": "Matrix.two_by_two_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.Geometry.PseudoRiemannian.StressEnergy",
+   "file": "PaperLib/Geometry/PseudoRiemannian/StressEnergy.lean:357",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Geometry/PseudoRiemannian/StressEnergy.lean#L357",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem two_by_two_cayley_hamilton (M : Matrix (Fin 2) (Fin 2) R) : M ^ 2 - M.trace • M + M.det • (1 : Matrix (Fin 2) (Fin 2) R) = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This statement is restricted to $2 \times 2$ matrices (Fin 2), whereas the claim applies to square matrices of any size $n$.",
+   "axioms": null
+  },
+  {
+   "name": "PolynomialLaw.DeterminantLaw.IsCayleyHamilton.aeval_charpoly_eq_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.CayleyHamiltonPseudorepGMA.CayleyHamiltonQuotient",
+   "file": "PaperLib/NumberTheory/CayleyHamiltonPseudorepGMA/CayleyHamiltonQuotient.lean:592",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/CayleyHamiltonPseudorepGMA/CayleyHamiltonQuotient.lean#L592",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsCayleyHamilton.aeval_charpoly_eq_zero {D : DeterminantLaw A R d} (hCH : D.IsCayleyHamilton) (r : R) : aeval r (D.charpoly r) = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem states that *if* an algebra satisfies the Cayley-Hamilton property (`IsCayleyHamilton`), *then* elements are annihilated by their characteristic polynomial. It does not assert that all matrices over a commutative ring satisfy this property (which is the content of the claim). The claim implies this theorem, but the Lean statement has an extra hypothesis.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.NumberTheory.BellaicheChenevier.matrix_fin_two_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Automorphic.BellaicheChenevier.CayleyHamiltonTrace",
+   "file": "PaperLib/NumberTheory/Automorphic/BellaicheChenevier/CayleyHamiltonTrace.lean:303",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Automorphic/BellaicheChenevier/CayleyHamiltonTrace.lean#L303",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem matrix_fin_two_cayley_hamilton {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R) : M * M - algebraMap R (Matrix (Fin 2) (Fin 2) R) (Matrix.trace M) * M + algebraMap R (Matrix (Fin 2) (Fin 2) R) (Matrix.det M) = 0",
+   "duplicates": [
+    "PaperLib:PaperLib.NumberTheory.Automorphic.CongruenceIdeal.matrix_fin_two_cayley_hamilton"
+   ],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim is for any square matrix of size $n \times n$ over a commutative ring. This candidate only covers the specific case of $2 \times 2$ matrices ($n=2$). Thus, it is a special case (weaker) than the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.GaloisDeformation.CayleyHamiltonTrace.peirce_finThree_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.GaloisDeformation.CayleyHamiltonTrace",
+   "file": "PaperLib/NumberTheory/GaloisDeformation/CayleyHamiltonTrace.lean:878",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/GaloisDeformation/CayleyHamiltonTrace.lean#L878",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem peirce_finThree_cayley_hamilton {P : PeirceSplitting A E (Fin 3)} (hP : IsScalarPeirceDecomposition P) (hT : IsCentralTraceForm (peirceSumTrace P)) (x : E) : x ^ 3 - algebraMap A E (peirceSumTrace P x) * x ^ 2 + algebraMap A E (peirceSecondInvThree P x) * x - algebraMap A E (peirceDetThree P x) = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem proves the Cayley-Hamilton identity only for degree 3 (Peirce splitting context), whereas the claim is for any size n. It is a special case.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.LinearMap.aeval_self_projectiveCharpoly",
+   "source": "PaperLib",
+   "module": "PaperLib.RingTheory.Norm.Charpoly",
+   "file": "PaperLib/RingTheory/Norm/Charpoly.lean:537",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/RingTheory/Norm/Charpoly.lean#L537",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem aeval_self_projectiveCharpoly {d : ℕ} (hd : ∀ p : PrimeSpectrum R, Module.rankAtStalk (R",
+   "duplicates": [
+    "PaperLib:PaperLib.Algebra.aeval_self_projectiveCharpoly"
+   ],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The Lean theorem imposes an extra hypothesis that the module has constant stalk rank (projective), whereas the claim applies to all square matrices over any commutative ring.",
+   "axioms": null
+  },
+  {
+   "name": "Polynomial.Chebyshev.matrix_fin_two_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.Analysis.OrthogonalPolynomials.SignedChebyshev",
+   "file": "PaperLib/Analysis/OrthogonalPolynomials/SignedChebyshev.lean:748",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/OrthogonalPolynomials/SignedChebyshev.lean#L748",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem matrix_fin_two_cayley_hamilton (M : Matrix (Fin 2) (Fin 2) R) : M ^ 2 - M.trace • M + M.det • 1 = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim is for any square matrix of size $n \times n$ over a commutative ring. This candidate only covers the specific case of $2 \times 2$ matrices (and implicitly assumes a ring where trace/det are defined, though `Matrix` usually implies a semiring/ring context). It is a special case of the general theorem.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let $R$ be a commutative ring and $n$ a natural number. For any square matrix $A$ of size $n \\times n$ with entries in $R$, the characteristic polynomial of $A$, denoted $\\chi_A(X) = \\det(XI - A)$, satisfies $\\chi_A(A) = 0$, where $0$ is the zero matrix.",
+  "queries": [
+   "Cayley-Hamilton theorem every square matrix over a commutative ring is annihilated by its characteristic polynomial",
+   "characteristic polynomial matrix annihilation commutative ring determinant trace",
+   "Matrix.charpoly Matrix.aeval CommRing",
+   "**Name**: Cayley-Hamilton: The evaluation of the characteristic polynomial of a square matrix at the matrix itself yields the zero matrix.",
+   "Cayley-Hamilton theorem"
+  ],
+  "lean_names": [
+   "matrix.charpoly_aeval_self",
+   "cayley_hamilton",
+   "Matrix.aeval_charpoly_eq_zero",
+   "charpoly_aeval_self",
+   "comm_ring_matrix_cayley_hamilton"
+  ],
+  "negation": "There exists a commutative ring $R$, a natural number $n$, and a square matrix $A$ of size $n \\times n$ over $R$ such that the evaluation of the characteristic polynomial of $A$ at $A$ is not the zero matrix.",
+  "negation_queries": [
+   "matrix charpoly evaluation non-zero counterexample",
+   "Matrix.aeval_charpoly_ne_zero"
+  ]
+ },
+ "n_candidates": 31,
+ "timing_s": {
+  "expand": 7.4,
+  "retrieve": 80.5,
+  "judge": 44.7,
+  "confirm": 35.6,
+  "axioms": 0.0,
+  "total": 356.2,
+  "formalize": 188.1
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 5245,
+  "secs": 87.6
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "M3",
+  "cls": "mathlib",
+  "expected": "PROVED",
+  "claim": "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial.",
+  "why": "Mathlib Matrix.aeval_self_charpoly."
+ },
+ "formal": {
+  "claim": "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial.",
+  "believed_true": "yes",
+  "formal_verdict": "PROVED",
+  "evidence": [
+   {
+    "goal": "statement",
+    "method": "exact?",
+    "proof": "exact fun R [CommRing R] m A => Matrix.aeval_self_charpoly A",
+    "axioms": {
+     "status": "standard",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "megatheorems": [],
+     "other": []
+    },
+    "candidate": 1
+   }
+  ],
+  "warnings": [],
+  "proofs": [
+   {
+    "goal": "statement",
+    "method": "exact?",
+    "proof": "exact fun R [CommRing R] m A => Matrix.aeval_self_charpoly A",
+    "axioms": {
+     "status": "standard",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "megatheorems": [],
+     "other": []
+    },
+    "candidate": 1
+   }
+  ],
+  "candidates": [
+   {
+    "lean": "∀ (R : Type) [CommRing R] (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n R), Polynomial.aeval A (Matrix.charpoly A) = 0",
+    "pp": "∀ (R : Type) [inst : CommRing R] (n : Type) [inst_1 : Fintype n] [inst_2 : DecidableEq n] (A : Matrix n n R), (Polynomial.aeval A) A.charpoly = 0",
+    "imports": [],
+    "encoding_note": "Uses general Fintype index type with DecidableEq class for matrix dimensions.",
+    "back": "For any type `R` equipped with a commutative ring structure, any type `n` that is finite and has decidable equality, and any square matrix `A` of size `n × n` with entries in `R`, the result of evaluating the characteristic polynomial of `A` at the matrix `A` itself (via the algebra evaluation map `Polynomial.aeval`) is equal to the zero matrix.",
+    "fidelity": "match",
+    "fidelity_reason": "The Lean statement correctly quantifies over a commutative ring and finite index types, using standard mathlib conventions (DecidableEq) that do not restrict mathematical generality. It exactly matches the claim.",
+    "consts": [
+     "CommRing",
+     "Fintype",
+     "DecidableEq",
+     "Matrix",
+     "Eq",
+     "DFunLike.coe",
+     "AlgHom",
+     "Polynomial",
+     "CommSemiring.toSemiring",
+     "CommRing.toCommSemiring",
+     "AddMonoidAlgebra.semiring",
+     "Nat",
+     "Nat.instAddMonoid",
+     "Matrix.semiring",
+     "AddMonoidAlgebra.algebra",
+     "Algebra.id",
+     "Matrix.instAlgebra",
+     "AlgHom.funLike",
+     "Polynomial.aeval",
+     "Matrix.charpoly",
+     "OfNat.ofNat",
+     "Zero.toOfNat0",
+     "Matrix.zero",
+     "MulZeroClass.toZero",
+     "instMulZeroClassOfSemiring"
+    ]
+   },
+   {
+    "lean": "∀ (R : Type) [CommRing R] (m : ℕ) (A : Matrix (Fin m) (Fin m) R), Polynomial.aeval A (Matrix.charpoly A) = 0",
+    "pp": "∀ (R : Type) [inst : CommRing R] (m : ℕ) (A : Matrix (Fin m) (Fin m) R), (Polynomial.aeval A) A.charpoly = 0",
+    "imports": [],
+    "encoding_note": "Uses Fin m for matrix indices, quantifying over natural number dimension.",
+    "back": "For any type `R` equipped with a commutative ring structure, any natural number `m`, and any square matrix `A` of size `m × m` (indexed by `Fin m`) with entries in `R`, the result of evaluating the characteristic polynomial of `A` at the matrix `A` itself (via the algebra evaluation map `Polynomial.aeval`) is equal to the zero matrix.",
+    "fidelity": "match",
+    "fidelity_reason": "Using Fin m to represent finite dimensions is mathematically equivalent to using an arbitrary finite type n, and correctly captures the theorem for all finite square matrices.",
+    "consts": [
+     "CommRing",
+     "Nat",
+     "Matrix",
+     "Fin",
+     "Eq",
+     "DFunLike.coe",
+     "AlgHom",
+     "Polynomial",
+     "CommSemiring.toSemiring",
+     "CommRing.toCommSemiring",
+     "AddMonoidAlgebra.semiring",
+     "Nat.instAddMonoid",
+     "Matrix.semiring",
+     "Fin.fintype",
+     "instDecidableEqFin",
+     "AddMonoidAlgebra.algebra",
+     "Algebra.id",
+     "Matrix.instAlgebra",
+     "AlgHom.funLike",
+     "Polynomial.aeval",
+     "Matrix.charpoly",
+     "OfNat.ofNat",
+     "Zero.toOfNat0",
+     "Matrix.zero",
+     "MulZeroClass.toZero",
+     "instMulZeroClassOfSemiring"
+    ]
+   },
+   {
+    "lean": "∀ (R : Type) [CommRing R] (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n R), Polynomial.aeval A (Matrix.charpoly A) = (0 : Matrix n n R)",
+    "pp": "∀ (R : Type) [inst : CommRing R] (n : Type) [inst_1 : Fintype n] [inst_2 : DecidableEq n] (A : Matrix n n R), (Polynomial.aeval A) A.charpoly = 0",
+    "imports": [],
+    "encoding_note": "Explicitly ascribes the zero matrix type for clarity, otherwise identical to candidate 1.",
+    "back": "For any type `R` equipped with a commutative ring structure, any type `n` that is finite and has decidable equality, and any square matrix `A` of size `n × n` with entries in `R`, the result of evaluating the characteristic polynomial of `A` at the matrix `A` itself (via the algebra evaluation map `Polynomial.aeval`) is equal to the zero matrix.",
+    "fidelity": "match",
+    "fidelity_reason": "Identical to candidate 1; accurately formalizes the Cayley-Hamilton theorem over commutative rings without altering its mathematical content.",
+    "consts": [
+     "CommRing",
+     "Fintype",
+     "DecidableEq",
+     "Matrix",
+     "Eq",
+     "DFunLike.coe",
+     "AlgHom",
+     "Polynomial",
+     "CommSemiring.toSemiring",
+     "CommRing.toCommSemiring",
+     "AddMonoidAlgebra.semiring",
+     "Nat",
+     "Nat.instAddMonoid",
+     "Matrix.semiring",
+     "AddMonoidAlgebra.algebra",
+     "Algebra.id",
+     "Matrix.instAlgebra",
+     "AlgHom.funLike",
+     "Polynomial.aeval",
+     "Matrix.charpoly",
+     "OfNat.ofNat",
+     "Zero.toOfNat0",
+     "Matrix.zero",
+     "MulZeroClass.toZero",
+     "instMulZeroClassOfSemiring"
+    ]
+   }
+  ],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∀ (R : Type) [CommRing R] (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n R), Polynomial.aeval A (Matrix.charpoly A) = 0",
+     "∀ (R : Type) [CommRing R] (m : ℕ) (A : Matrix (Fin m) (Fin m) R), Polynomial.aeval A (Matrix.charpoly A) = 0",
+     "∀ (R : Type) [CommRing R] (n : Type) [Fintype n] [DecidableEq n] (A : Matrix n n R), Polynomial.aeval A (Matrix.charpoly A) = (0 : Matrix n n R)"
+    ],
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "compile_secs": 16.7
+   }
+  ],
+  "type_steps": {
+   "1": {
+    "type_hits": [
+     {
+      "source": "Mathlib",
+      "name": "LinearMap.aeval_self_charpoly",
+      "module": "Mathlib.LinearAlgebra.Charpoly.Basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Charpoly/Basic.lean#L86",
+      "mega": false,
+      "stmt": "theorem LinearMap.aeval_self_charpoly : aeval f f.charpoly = 0"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_toLin'",
+      "module": "Mathlib.LinearAlgebra.Charpoly.ToMatrix",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Charpoly/ToMatrix.lean#L89",
+      "mega": false,
+      "stmt": "theorem Matrix.charpoly_toLin' (A : Matrix n n R) : A.toLin'.charpoly = A.charpoly"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_mulVecLin",
+      "module": "Mathlib.LinearAlgebra.Charpoly.ToMatrix",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Charpoly/ToMatrix.lean#L93",
+      "mega": false,
+      "stmt": "theorem Matrix.charpoly_mulVecLin (A : Matrix n n R) : A.mulVecLin.charpoly = A.charpoly"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_reindex",
+      "module": "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean#L176",
+      "mega": false,
+      "stmt": "theorem Matrix.charpoly_reindex (e : n ≃ m) (M : Matrix n n R) : (reindex e e M).charpoly = M.charpoly"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.reverse_charpoly",
+      "module": "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean#L291",
+      "mega": false,
+      "stmt": "lemma Matrix.reverse_charpoly (M : Matrix n n R) : M.charpoly.reverse = M.charpolyRev"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_fromBlocks_zero₁₂",
+      "module": "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean#L187",
+      "mega": false,
+      "stmt": "lemma Matrix.charpoly_fromBlocks_zero₁₂ : (fromBlocks M₁₁ 0 M₂₁ M₂₂).charpoly = (M₁₁.charpoly * M₂₂.charpoly)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_fromBlocks_zero₂₁",
+      "module": "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean#L193",
+      "mega": false,
+      "stmt": "lemma Matrix.charpoly_fromBlocks_zero₂₁ : (fromBlocks M₁₁ M₁₂ 0 M₂₂).charpoly = (M₁₁.charpoly * M₂₂.charpoly)"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_transpose",
+      "module": "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean#L173",
+      "mega": false,
+      "stmt": "theorem Matrix.charpoly_transpose (M : Matrix n n R) : (Mᵀ).charpoly = M.charpoly"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.charpoly_mul_comm",
+      "module": "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean#L279",
+      "mega": false,
+      "stmt": "theorem Matrix.charpoly_mul_comm (A B : Matrix n n R) : (A * B).charpoly = (B * A).charpoly"
+     },
+     {
+      "source": "Mathlib",
+      "name": "Matrix.IsHermitian.eigenvalues_eq_eigenvalues_iff",
+      "module": "Mathlib.Analysis.Matrix.Spectrum",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Matrix/Spectrum.lean#L182",
+      "mega": false,
+      "stmt": "lemma Matrix.IsHermitian.eigenvalues_eq_eigenvalues_iff : hA.eigenvalues = hB.eigenvalues ↔ A.charpoly = B.charpoly"
+     }
+    ],
+    "secs": 39.2,
+    "exact_secs": 23.8,
+    "closer_secs": 32.3
+   }
+  },
+  "goedel": [],
+  "timing_s": {
+   "translate": 109.1,
+   "fidelity": 39.8,
+   "type_search": 39.2,
+   "prove": 0.0,
+   "total": 188.1
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "UNKNOWN"
+}

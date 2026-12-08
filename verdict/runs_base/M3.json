@@ -1,0 +1,147 @@
+{
+ "claim": "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial.",
+ "verdict": "UNKNOWN",
+ "why": "no faithful match found among the candidates.",
+ "warnings": [],
+ "evidence": [],
+ "rejected_candidates": [
+  {
+   "name": "Matrix.two_by_two_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.Geometry.PseudoRiemannian.StressEnergy",
+   "file": "PaperLib/Geometry/PseudoRiemannian/StressEnergy.lean:357",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Geometry/PseudoRiemannian/StressEnergy.lean#L357",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem two_by_two_cayley_hamilton (M : Matrix (Fin 2) (Fin 2) R) : M ^ 2 - M.trace • M + M.det • (1 : Matrix (Fin 2) (Fin 2) R) = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This statement is restricted to $2 \times 2$ matrices (Fin 2), whereas the claim applies to square matrices of any size $n$.",
+   "axioms": null
+  },
+  {
+   "name": "PolynomialLaw.DeterminantLaw.IsCayleyHamilton.aeval_charpoly_eq_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.CayleyHamiltonPseudorepGMA.CayleyHamiltonQuotient",
+   "file": "PaperLib/NumberTheory/CayleyHamiltonPseudorepGMA/CayleyHamiltonQuotient.lean:592",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/CayleyHamiltonPseudorepGMA/CayleyHamiltonQuotient.lean#L592",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsCayleyHamilton.aeval_charpoly_eq_zero {D : DeterminantLaw A R d} (hCH : D.IsCayleyHamilton) (r : R) : aeval r (D.charpoly r) = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem states that *if* an algebra satisfies the Cayley-Hamilton property (`IsCayleyHamilton`), *then* elements are annihilated by their characteristic polynomial. It does not assert that all matrices over a commutative ring satisfy this property (which is the content of the claim). The claim implies this theorem, but the Lean statement has an extra hypothesis.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.NumberTheory.BellaicheChenevier.matrix_fin_two_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Automorphic.BellaicheChenevier.CayleyHamiltonTrace",
+   "file": "PaperLib/NumberTheory/Automorphic/BellaicheChenevier/CayleyHamiltonTrace.lean:303",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Automorphic/BellaicheChenevier/CayleyHamiltonTrace.lean#L303",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem matrix_fin_two_cayley_hamilton {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R) : M * M - algebraMap R (Matrix (Fin 2) (Fin 2) R) (Matrix.trace M) * M + algebraMap R (Matrix (Fin 2) (Fin 2) R) (Matrix.det M) = 0",
+   "duplicates": [
+    "PaperLib:PaperLib.NumberTheory.Automorphic.CongruenceIdeal.matrix_fin_two_cayley_hamilton"
+   ],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim is for any square matrix of size $n \times n$ over a commutative ring. This candidate only covers the specific case of $2 \times 2$ matrices ($n=2$). Thus, it is a special case (weaker) than the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.GaloisDeformation.CayleyHamiltonTrace.peirce_finThree_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.GaloisDeformation.CayleyHamiltonTrace",
+   "file": "PaperLib/NumberTheory/GaloisDeformation/CayleyHamiltonTrace.lean:878",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/GaloisDeformation/CayleyHamiltonTrace.lean#L878",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem peirce_finThree_cayley_hamilton {P : PeirceSplitting A E (Fin 3)} (hP : IsScalarPeirceDecomposition P) (hT : IsCentralTraceForm (peirceSumTrace P)) (x : E) : x ^ 3 - algebraMap A E (peirceSumTrace P x) * x ^ 2 + algebraMap A E (peirceSecondInvThree P x) * x - algebraMap A E (peirceDetThree P x) = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem proves the Cayley-Hamilton identity only for degree 3 (Peirce splitting context), whereas the claim is for any size n. It is a special case.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.LinearMap.aeval_self_projectiveCharpoly",
+   "source": "PaperLib",
+   "module": "PaperLib.RingTheory.Norm.Charpoly",
+   "file": "PaperLib/RingTheory/Norm/Charpoly.lean:537",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/RingTheory/Norm/Charpoly.lean#L537",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem aeval_self_projectiveCharpoly {d : ℕ} (hd : ∀ p : PrimeSpectrum R, Module.rankAtStalk (R",
+   "duplicates": [
+    "PaperLib:PaperLib.Algebra.aeval_self_projectiveCharpoly"
+   ],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The Lean theorem imposes an extra hypothesis that the module has constant stalk rank (projective), whereas the claim applies to all square matrices over any commutative ring.",
+   "axioms": null
+  },
+  {
+   "name": "Polynomial.Chebyshev.matrix_fin_two_cayley_hamilton",
+   "source": "PaperLib",
+   "module": "PaperLib.Analysis.OrthogonalPolynomials.SignedChebyshev",
+   "file": "PaperLib/Analysis/OrthogonalPolynomials/SignedChebyshev.lean:748",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/OrthogonalPolynomials/SignedChebyshev.lean#L748",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem matrix_fin_two_cayley_hamilton (M : Matrix (Fin 2) (Fin 2) R) : M ^ 2 - M.trace • M + M.det • 1 = 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim is for any square matrix of size $n \times n$ over a commutative ring. This candidate only covers the specific case of $2 \times 2$ matrices (and implicitly assumes a ring where trace/det are defined, though `Matrix` usually implies a semiring/ring context). It is a special case of the general theorem.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let $R$ be a commutative ring and $n$ a natural number. For any square matrix $A$ of size $n \\times n$ with entries in $R$, the characteristic polynomial of $A$, denoted $\\chi_A(X) = \\det(XI - A)$, satisfies $\\chi_A(A) = 0$, where $0$ is the zero matrix.",
+  "queries": [
+   "Cayley-Hamilton theorem every square matrix over a commutative ring is annihilated by its characteristic polynomial",
+   "characteristic polynomial matrix annihilation commutative ring determinant trace",
+   "Matrix.charpoly Matrix.aeval CommRing",
+   "**Name**: Cayley-Hamilton: The evaluation of the characteristic polynomial of a square matrix at the matrix itself yields the zero matrix.",
+   "Cayley-Hamilton theorem"
+  ],
+  "lean_names": [
+   "matrix.charpoly_aeval_self",
+   "cayley_hamilton",
+   "Matrix.aeval_charpoly_eq_zero",
+   "charpoly_aeval_self",
+   "comm_ring_matrix_cayley_hamilton"
+  ],
+  "negation": "There exists a commutative ring $R$, a natural number $n$, and a square matrix $A$ of size $n \\times n$ over $R$ such that the evaluation of the characteristic polynomial of $A$ at $A$ is not the zero matrix.",
+  "negation_queries": [
+   "matrix charpoly evaluation non-zero counterexample",
+   "Matrix.aeval_charpoly_ne_zero"
+  ]
+ },
+ "n_candidates": 31,
+ "timing_s": {
+  "expand": 7.4,
+  "retrieve": 80.5,
+  "judge": 44.7,
+  "confirm": 35.6,
+  "axioms": 0.0,
+  "total": 168.1
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 5245,
+  "secs": 87.6
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "M3",
+  "cls": "mathlib",
+  "expected": "PROVED",
+  "claim": "Cayley–Hamilton: every square matrix over a commutative ring is annihilated by its own characteristic polynomial.",
+  "why": "Mathlib Matrix.aeval_self_charpoly."
+ }
+}

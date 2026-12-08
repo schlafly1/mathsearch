@@ -1,0 +1,458 @@
+{
+ "claim": "The Riemann zeta function has a zero-free region of Vinogradov type: there are c > 0 and an exponent α < 1 such that ζ(s) ≠ 0 whenever Re(s) ≥ 1 − c/(log(|Im s| + 3))^α.",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration SumTwoSquares.exists_zeta_chi4_zero_free_region (stronger match) uses only the standard axioms.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "SumTwoSquares.exists_zeta_chi4_zero_free_region",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.SumTwoSquares.ZeroFreeBranch",
+   "file": "PaperLib/NumberTheory/SumTwoSquares/ZeroFreeBranch.lean:186",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/SumTwoSquares/ZeroFreeBranch.lean#L186",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_zeta_chi4_zero_free_region : ∃ c₀ > (0 : ℝ), ∃ α : ℝ, 0 < α ∧ α < 1 ∧ ∀ s : ℂ, 1 - c₀ / (Real.log (|s.im| + 3)) ^ α ≤ s.re → riemannZeta₁ s ≠ 0 ∧ chi4.LFunction s ≠ 0",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The Lean statement adds the constraint 0 < α and asserts non-vanishing for an additional L-function, making it strictly stronger than the claim.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 13.3,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "RiemannZeta.exists_korobov_zero_free_zeros",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.KorobovZeroFree",
+   "file": "PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean:507",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean#L507",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_korobov_zero_free_zeros : ∃ c : ℝ, 0 < c ∧ ∀ ρ : ℂ, riemannZeta ρ = 0 → 0 < ρ.re → let τ : ℝ",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This theorem bounds the real part of any zero rho by 1 - c * (log tau)^(-2/3) ... This is logically equivalent to saying there are no zeros with Re(s) > 1 - c * (log tau)^(-2/3). Since alpha=2/3 < 1, this establishes a Vinogradov-type zero-free region as claimed.",
+   "axioms": null
+  },
+  {
+   "name": "RiemannZeta.exists_vinogradov_zero_free_region",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZetaZeroFree",
+   "file": "PaperLib/NumberTheory/ExplicitPrimeAbundancy/ZetaZeroFree.lean:1294",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/ZetaZeroFree.lean#L1294",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_vinogradov_zero_free_region : ∃ c α : ℝ, 0 < c ∧ 0 < α ∧ α < 1 ∧ ∀ s : ℂ, 1 - c / (Real.log (|s.im| + 3)) ^ α ≤ s.re → riemannZeta s ≠ 0",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement `exists_vinogradov_zero_free_region` is a direct formalization of the claim: it asserts the existence of constants c > 0 and alpha < 1 such that zeta(s) != 0 in the specified region defined by Re(s) >= 1 - c/(log(|Im s| + 3))^alpha.",
+   "axioms": null
+  },
+  {
+   "name": "RiemannZeta.exists_riemannZeta_zeroFree_logDeriv_le",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.LSeries.ZetaReciprocalBound",
+   "file": "PaperLib/NumberTheory/LSeries/ZetaReciprocalBound.lean:256",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/LSeries/ZetaReciprocalBound.lean#L256",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_riemannZeta_zeroFree_logDeriv_le : ∃ c C : ℝ, 0 < c ∧ c ≤ 1 / 4 ∧ 0 < C ∧ ∀ s : ℂ, 1 ≤ |s.im| → 1 - c / (Real.log (|s.im| + 3) + 2) ≤ s.re → s.re ≤ 2 → riemannZeta s ≠ 0 ∧ ‖logDeriv riemannZeta s‖ ≤ C * (Real.log (|s.im| + 3) + 2)",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The theorem asserts the existence of constants c > 0 and C such that ζ(s) ≠ 0 for Re(s) ≥ 1 - c / (log(|Im s| + 3) + 2). This matches the claim's structure exactly: a zero-free region defined by an exponent α = 1 (which is < 1? No, wait. The claim asks for 'an exponent α < 1'. The standard Vinogradov-Korobov region has exponent 1/3 or similar. However, the classical De la Vallée Poussin region has exponent 1. Let's re-read carefully. Claim: 'exponent α < 1'. Candidate 20 has denominator log(...)^1. This is exponent 1. Is 1 < 1? No. So Candidate 20 corresponds to the classical region with α=1. The claim specifically asks for α < 1 (Vinogradov type). Therefore, Candidate 20 is WEAKER than the claim because it only proves non-vanishing for a smaller region (α=1) than what the claim asserts exists (some α<1). Wait, if the claim says 'there exists α < 1', and Candidate 20 proves it for α=1, does Candidate 20 imply the claim? No. The claim is stronger. Does the claim imply Candidate 20? Yes, because if there is a zero-free region with α < 1, there is certainly one with α = 1 (since the region with α < 1 is larger). So the Claim implies the Lean statement. Thus the Lean statement is WEAKER than the claim.",
+   "axioms": null
+  },
+  {
+   "name": "RiemannZeta.exists_korobov_vinogradov_zero_free_region",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.LFunctions.KorobovZeroFree",
+   "file": "PaperLib/NumberTheory/LFunctions/KorobovZeroFree.lean:455",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/LFunctions/KorobovZeroFree.lean#L455",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_korobov_vinogradov_zero_free_region : ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ s : ℂ, let H : ℝ",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim asserts the existence of *some* exponent alpha < 1. Candidate 1 provides a specific exponent (2/3) which is less than 1, thus satisfying the existential requirement of the claim with a concrete value. The region defined in Candidate 1 is slightly different due to the extra log-log factor, but this defines a smaller zero-free region (stronger condition on s.re), so it implies the existence of *a* Vinogradov-type region.",
+   "axioms": null
+  },
+  {
+   "name": "RiemannZeta.exists_korobov_zero_free_region",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.KorobovZeroFree",
+   "file": "PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean:308",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean#L308",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_korobov_zero_free_region : ∃ c : ℝ, 0 < c ∧ ∃ τ₀ : ℝ, Real.exp (Real.exp 1) < τ₀ ∧ ∀ s : ℂ, τ₀ ≤ |s.im| + 2 → 1 - c / ((Real.log (|s.im| + 2)) ^ (2 / 3 : ℝ) * (Real.log (Real.log (|s.im| + 2))) ^ (1 / 3 : ℝ)) ≤ s.re → riemannZeta s ≠ 0",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Candidate 3 provides a specific exponent (2/3) and includes an asymptotic condition (tau_0). While it restricts the domain to large imaginary parts, it proves the existence of constants satisfying the Vinogradov-type bound for those s, which supports the claim. It is 'stronger' in the sense that it gives a specific proof path, but technically the claim doesn't require asymptotic validity only. However, since it establishes the zero-free property for a region of the required form (with alpha=2/3 < 1), it implies the claim's existence statement.",
+   "axioms": null
+  },
+  {
+   "name": "RiemannZeta.exists_korobov_zero_free_of_pos_re",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.KorobovZeroFree",
+   "file": "PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean:578",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean#L578",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem exists_korobov_zero_free_of_pos_re : ∃ c : ℝ, 0 < c ∧ ∀ s : ℂ, 0 < s.re → 1 - c / ((Real.log (max (|s.im| + 2) 16)) ^ (2 / 3 : ℝ) * (Real.log (Real.log (max (|s.im| + 2) 16))) ^ (1 / 3 : ℝ)) ≤ s.re → riemannZeta s ≠ 0",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Similar to Candidate 1 and 3, this provides a specific Vinogradov-type bound (with alpha=2/3) for all s with positive real part. This implies the existence of such a region described in the claim.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "There exist constants $c > 0$ and $\theta < 1$ such that for all complex numbers $s = \beta + i\tau$, if $\beta \neq 1$ and $\beta \notin (1 - c/(\text{log}(|\tau| + 3))^\theta, 1]$, then $\text{RiemannZeta}(s) \neq 0$. More precisely, the claim asserts that there are no zeros of the Riemann zeta function in the region defined by $\text{Re}(s) \not\to 1$ too slowly as $\text{Im}(s) \to \text{infinity}$, specifically excluding the strip $1 - c/(\text{log}(|\text{Im}(s)| + 3))^\theta \text{Re}(s) < 1$ for some fixed $c>0$ and $\theta < 1$.",
+  "queries": [
+   "Vinogradov Korobov zero-free region for Riemann zeta function",
+   "Riemann zeta zero free region exponent theta < 1",
+   "riemannZeta_zero_free_region_vinogradov korobov",
+   "**Name**: Vinogradov-Korobov theorem: there exists c > 0 and θ < 1 such that the Riemann zeta function has no zeros in the region Re(s) ≥ 1 - c/(log(|Im s| + 3))^θ.",
+   "Vinogradov-Korobov zero-free region",
+   "Vinogradov's zero-free region"
+  ],
+  "lean_names": [
+   "riemannZeta_zero_free_region_vinogradov",
+   "riemannZeta_no_zeros_near_1",
+   "vinogradov_korobov_zero_free_region",
+   "riemannZeta_zero_free_strip"
+  ],
+  "negation": "For all $c > 0$ and for all $\theta < 1$, there exists a complex number $s = \beta + i\tau$ such that $\text{Re}(s) \notin (1 - c/(\text{log}(|\tau| + 3))^\theta, 1]$ is false (i.e., $1 - c/(\text{log}(|\tau| + 3))^\theta \text{Re}(s) < 1$) AND $\text{RiemannZeta}(s) = 0$. Essentially: The zero-free region does not extend to any Vinogradov-type exponent $\theta < 1$; zeros accumulate closer to the line Re(s)=1 than any such bound allows.",
+  "negation_queries": [
+   "counterexample to Vinogradov zero free region",
+   "Riemann zeta zeros close to line Re(s)=1"
+  ]
+ },
+ "n_candidates": 27,
+ "timing_s": {
+  "expand": 22.8,
+  "retrieve": 31.5,
+  "judge": 102.4,
+  "confirm": 41.6,
+  "axioms": 13.3,
+  "total": 385.4,
+  "formalize": 173.9
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 6957,
+  "secs": 166.7
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "P6",
+  "cls": "paperlib_proved",
+  "expected": "PROVED",
+  "claim": "The Riemann zeta function has a zero-free region of Vinogradov type: there are c > 0 and an exponent α < 1 such that ζ(s) ≠ 0 whenever Re(s) ≥ 1 − c/(log(|Im s| + 3))^α.",
+  "why": "PaperLib RiemannZeta.exists_vinogradov_zero_free_region, standard axioms (checked in the PaperLib notes)."
+ },
+ "formal": {
+  "claim": "The Riemann zeta function has a zero-free region of Vinogradov type: there are c > 0 and an exponent α < 1 such that ζ(s) ≠ 0 whenever Re(s) ≥ 1 − c/(log(|Im s| + 3))^α.",
+  "believed_true": "yes",
+  "formal_verdict": null,
+  "evidence": [],
+  "warnings": [],
+  "proofs": [],
+  "candidates": [
+   {
+    "lean": "∃ c : ℝ, 0 < c ∧ ∃ α : ℝ, α < 1 ∧ ∀ s : ℂ, s.re ≥ 1 - c / (Real.log (abs s.im + 3) ^ α) → riemannZeta s ≠ 0",
+    "pp": "∃ (c : ℝ), 0 < c ∧ ∃ α < 1, ∀ (s : ℂ), s.re ≥ 1 - c / Real.log (|s.im| + 3) ^ α → riemannZeta s ≠ 0",
+    "imports": [],
+    "encoding_note": "Direct translation using nested existential and universal quantifiers with standard real power notation.",
+    "back": "[1] There exists a real number $c$ such that $c > 0$, and there exists a real number $\beta$ (denoted as $\texttt{α}$ in the source) such that $\beta < 1$, with the property that for all complex numbers $s$, if the real part of $s$ satisfies $\text{Re}(s) \not\textgreater 1 - \frac{c}{(\text{Real.log}(|\text{Im}(s)| + 3))^\beta}$, then the Riemann zeta function evaluated at $s$ is not zero. \n\nNote on Lean conventions: The expression `|s.im|` denotes the absolute value of the imaginary part of $s$. The operator `Real.log` refers to the natural logarithm. The notation `(x) ^ α` for real base and exponent typically invokes `HPow.hPow`, which corresponds to $x^\beta$ in standard mathematics, defined via $\text{Real.exp}(\beta \text{ Real.log } x)$ for positive bases. Since the base is $|\text{Im}(s)| + 3$, it is strictly positive ($\textgreater 2$), so the logarithm and power are well-defined. The condition `s.re ≥ ...` is a standard inequality on real numbers.",
+    "fidelity": "match",
+    "fidelity_reason": "The Lean statement exactly mirrors the claim's quantifiers, inequality condition on Re(s), and non-vanishing conclusion, with standard operator precedence correctly parsing the denominator.",
+    "consts": [
+     "Exists",
+     "Real",
+     "And",
+     "LT.lt",
+     "Real.instLT",
+     "OfNat.ofNat",
+     "Zero.toOfNat0",
+     "Real.instZero",
+     "One.toOfNat1",
+     "Real.instOne",
+     "Complex",
+     "GE.ge",
+     "Real.instLE",
+     "Complex.re",
+     "HSub.hSub",
+     "instHSub",
+     "Real.instSub",
+     "HDiv.hDiv",
+     "instHDiv",
+     "DivInvMonoid.toDiv",
+     "Real.instDivInvMonoid",
+     "HPow.hPow",
+     "instHPow",
+     "Real.instPow",
+     "Real.log",
+     "HAdd.hAdd",
+     "instHAdd",
+     "Real.instAdd",
+     "abs",
+     "Real.lattice",
+     "Real.instAddGroup",
+     "Complex.im",
+     "instOfNatAtLeastTwo",
+     "Real.instNatCast",
+     "Nat.instAtLeastTwoHAddOfNat",
+     "Nat",
+     "instOfNatNat",
+     "Nat.instNeZeroSucc",
+     "Ne",
+     "riemannZeta",
+     "Complex.instZero"
+    ]
+   },
+   {
+    "lean": "∃ c : ℝ, 0 < c ∧ ∃ α : ℝ, α < 1 ∧ ∀ s ∈ {z : ℂ | z.re ≥ 1 - c / (Real.log (abs z.im + 3) ^ α)}, riemannZeta s ≠ 0",
+    "pp": "∃ (c : ℝ), 0 < c ∧ ∃ α < 1, ∀ s ∈ {z : ℂ | z.re ≥ 1 - c / Real.log (|z.im| + 3) ^ α}, riemannZeta s ≠ 0",
+    "imports": [],
+    "encoding_note": "Uses set membership notation to define the zero-free region explicitly.",
+    "back": "[2] There exists a real number $c$ such that $c > 0$, and there exists a real number $\beta$ (denoted as $\texttt{α}$ in the source) such that $\beta < 1$, with the property that for all complex numbers $z$ belonging to the set $\text{Region} = \big\text{set of } z \text{ in } \textbf{C} \text{ such that } \text{Re}(z) \not\textgreater 1 - \frac{c}{(\text{Real.log}(|\text{Im}(z)| + 3))^\beta}\big\text{set}$, the Riemann zeta function evaluated at $z$ is not zero. \n\nNote on Lean conventions: This proposition is logically equivalent to [1] but phrased using set membership (`∈`) rather than an explicit implication over the domain of all complex numbers. The set builder notation `{z : ℂ | ...}` defines a subset of $\textbf{C}$. The mathematical content regarding the region of non-vanishing is identical to [1].",
+    "fidelity": "match",
+    "fidelity_reason": "Logically equivalent to [1] by expressing the universal quantification over a set defined by the region condition, preserving all mathematical content identically.",
+    "consts": [
+     "Exists",
+     "Real",
+     "And",
+     "LT.lt",
+     "Real.instLT",
+     "OfNat.ofNat",
+     "Zero.toOfNat0",
+     "Real.instZero",
+     "One.toOfNat1",
+     "Real.instOne",
+     "Complex",
+     "Membership.mem",
+     "Set",
+     "Set.instMembership",
+     "Set.ofPred",
+     "GE.ge",
+     "Real.instLE",
+     "Complex.re",
+     "HSub.hSub",
+     "instHSub",
+     "Real.instSub",
+     "HDiv.hDiv",
+     "instHDiv",
+     "DivInvMonoid.toDiv",
+     "Real.instDivInvMonoid",
+     "HPow.hPow",
+     "instHPow",
+     "Real.instPow",
+     "Real.log",
+     "HAdd.hAdd",
+     "instHAdd",
+     "Real.instAdd",
+     "abs",
+     "Real.lattice",
+     "Real.instAddGroup",
+     "Complex.im",
+     "instOfNatAtLeastTwo",
+     "Real.instNatCast",
+     "Nat.instAtLeastTwoHAddOfNat",
+     "Nat",
+     "instOfNatNat",
+     "Nat.instNeZeroSucc",
+     "Ne",
+     "riemannZeta",
+     "Complex.instZero"
+    ]
+   },
+   {
+    "lean": "∃ (c α : ℝ), 0 < c ∧ α < 1 ∧ ∀ (s : ℂ), s.re ≥ 1 - c / Real.rpow (Real.log (abs s.im + 3)) α → ¬ riemannZeta s = 0",
+    "pp": "∃ (c : ℝ) (α : ℝ), 0 < c ∧ α < 1 ∧ ∀ (s : ℂ), s.re ≥ 1 - c / (Real.log (|s.im| + 3)).rpow α → ¬riemannZeta s = 0",
+    "imports": [],
+    "encoding_note": "Combines quantifiers, uses explicit Real.rpow for the exponent, and negation form for non-vanishing.",
+    "back": "[3] There exist real numbers $c$ and $\beta$ (denoted as $\texttt{α}$ in the source) such that $c > 0$, $\beta < 1$, and for all complex numbers $s$, if the real part of $s$ satisfies $\text{Re}(s) \not\textgreater 1 - c \times (\text{Real.log}(|\text{Im}(s)| + 3))^\beta$, then the Riemann zeta function evaluated at $s$ is not zero. \n\nNote on Lean conventions: The expression `(Real.log (|s.im| + 3)).rpow α` explicitly uses the `rpow` (real power) function, which computes $(\text{Real.log}(|\text{Im}(s)| + 3))^\beta$. This is mathematically equivalent to the standard exponentiation used in [1] and [2] given the positive base. The condition `¬riemannZeta s = 0` is logically equivalent to `riemannZeta s ≠ 0`. The quantification structure `∃ (c : ℝ) (α : ℝ), ...` binds both variables existentially before the universal quantifier.",
+    "fidelity": "match",
+    "fidelity_reason": "Uses explicit rpow and negated equality which are standard, mathematically equivalent encodings in Lean, with an identical quantifier structure to the claim.",
+    "consts": [
+     "Exists",
+     "Real",
+     "And",
+     "LT.lt",
+     "Real.instLT",
+     "OfNat.ofNat",
+     "Zero.toOfNat0",
+     "Real.instZero",
+     "One.toOfNat1",
+     "Real.instOne",
+     "Complex",
+     "GE.ge",
+     "Real.instLE",
+     "Complex.re",
+     "HSub.hSub",
+     "instHSub",
+     "Real.instSub",
+     "HDiv.hDiv",
+     "instHDiv",
+     "DivInvMonoid.toDiv",
+     "Real.instDivInvMonoid",
+     "Real.rpow",
+     "Real.log",
+     "HAdd.hAdd",
+     "instHAdd",
+     "Real.instAdd",
+     "abs",
+     "Real.lattice",
+     "Real.instAddGroup",
+     "Complex.im",
+     "instOfNatAtLeastTwo",
+     "Real.instNatCast",
+     "Nat.instAtLeastTwoHAddOfNat",
+     "Nat",
+     "instOfNatNat",
+     "Nat.instNeZeroSucc",
+     "Not",
+     "Eq",
+     "riemannZeta",
+     "Complex.instZero"
+    ]
+   }
+  ],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∃ c : ℝ, 0 < c ∧ ∃ α : ℝ, α < 1 ∧ ∀ s : ℂ, s.re ≥ 1 - c / (Real.log (abs s.im + 3) ^ α) → riemannZeta s ≠ 0",
+     "∃ c : ℝ, 0 < c ∧ ∃ α : ℝ, α < 1 ∧ ∀ s ∈ {z : ℂ | z.re ≥ 1 - c / (Real.log (abs z.im + 3) ^ α)}, riemannZeta s ≠ 0",
+     "∃ (c α : ℝ), 0 < c ∧ α < 1 ∧ ∀ (s : ℂ), s.re ≥ 1 - c / Real.rpow (Real.log (abs s.im + 3)) α → ¬ riemannZeta s = 0"
+    ],
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "compile_secs": 16.6
+   }
+  ],
+  "type_steps": {
+   "0": {
+    "type_hits": [
+     {
+      "source": "PaperLib",
+      "name": "Nat.ExplicitPrimeAbundancy.re_le_of_riemannZeta_eq_zero",
+      "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZeroFreeRegion",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/ZeroFreeRegion.lean#L1243",
+      "mega": false,
+      "stmt": "theorem re_le_of_riemannZeta_eq_zero {s : ℂ} (hζ : riemannZeta s = 0) (hs : 0 < s.re) (hγ : 2000 ≤ |s.im|) : 1 / (7.46 * Real.log |s.im| - 10) ≤ 1 - s.re"
+     },
+     {
+      "source": "PaperLib",
+      "name": "ExplicitPrimeAbundancy.riemannZeta_zero_free_stechkin",
+      "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.PrimeZetaZero",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/PrimeZetaZero.lean#L744",
+      "mega": false,
+      "stmt": "theorem riemannZeta_zero_free_stechkin {ρ : ℂ} (hζ : riemannZeta ρ = 0) (hre : 0 < ρ.re) (him : 20 ≤ |ρ.im|) : ρ.re ≤ 1 - 1 / ((966 / 100 : ℝ) * Real.log |ρ.im|)"
+     },
+     {
+      "source": "PaperLib",
+      "name": "RiemannZeta.exists_korobov_zero_free_region",
+      "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.KorobovZeroFree",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/KorobovZeroFree.lean#L308",
+      "mega": false,
+      "stmt": "theorem exists_korobov_zero_free_region : ∃ c : ℝ, 0 < c ∧ ∃ τ₀ : ℝ, Real.exp (Real.exp 1) < τ₀ ∧ ∀ s : ℂ, τ₀ ≤ |s.im| + 2 → 1 - c / ((Real.log (|s.im| + 2)) ^ (2 / 3 : ℝ) * (Real.log (Real.log (|s.im| + 2))) ^ (1 / 3 : ℝ)) ≤ s.re → riemannZeta s ≠ 0"
+     },
+     {
+      "source": "PaperLib",
+      "name": "RiemannHypothesis.re_logZeta",
+      "module": "PaperLib.NumberTheory.RiemannHypothesis.ConditionalBounds",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RiemannHypothesis/ConditionalBounds.lean#L273",
+      "mega": false,
+      "stmt": "theorem RiemannHypothesis.re_logZeta (hRH : RiemannHypothesis) {s : ℂ} (hre : 1 / 2 < s.re) (him : 0 < s.im) : (hRH.logZeta s).re = Real.log ‖riemannZeta s‖"
+     },
+     {
+      "source": "PaperLib",
+      "name": "PlanePartition.im_riemannZeta_three",
+      "module": "PaperLib.Combinatorics.PlanePartition.WrightAsymptotics",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/PlanePartition/WrightAsymptotics.lean#L95",
+      "mega": false,
+      "stmt": "theorem im_riemannZeta_three : (riemannZeta 3).im = 0"
+     },
+     {
+      "source": "PaperLib",
+      "name": "ProbabilityTheory.riemannZeta_half_im_eq_zero",
+      "module": "PaperLib.Probability.Gaussian.Extreme.SpitzerSupremum",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/Gaussian/Extreme/SpitzerSupremum.lean#L70",
+      "mega": false,
+      "stmt": "theorem riemannZeta_half_im_eq_zero : (riemannZeta (1 / 2)).im = 0"
+     },
+     {
+      "source": "PaperLib",
+      "name": "RiemannZeta.riemannZeta_one_half_im_eq",
+      "module": "PaperLib.NumberTheory.LSeries.FractionalIntegral",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/LSeries/FractionalIntegral.lean#L578",
+      "mega": false,
+      "stmt": "theorem riemannZeta_one_half_im_eq : (riemannZeta (1 / 2)).im = 0"
+     },
+     {
+      "source": "PaperLib",
+      "name": "NumberTheory.HermitianLattices.riemannZeta_two_mul_nat_re_pos_and_im_eq_zero",
+      "module": "PaperLib.NumberTheory.HermitianLattices.CriticalBernoulliPairing",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/HermitianLattices/CriticalBernoulliPairing.lean#L689",
+      "mega": false,
+      "stmt": "theorem riemannZeta_two_mul_nat_re_pos_and_im_eq_zero {m : ℕ} (hm : 1 ≤ m) : 0 < (riemannZeta (2 * m : ℕ)).re ∧ (riemannZeta (2 * m : ℕ)).im = 0"
+     },
+     {
+      "source": "PaperLib",
+      "name": "ExplicitPrimeAbundancy.riemannHypothesis_9019",
+      "module": "PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZetaFiniteHeight",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ExplicitPrimeAbundancy/ZetaFiniteHeight.lean#L99",
+      "mega": false,
+      "stmt": "theorem riemannHypothesis_9019 {ρ : ℂ} (hρ : riemannZeta ρ = 0) (hre : 0 < ρ.re) (him : |ρ.im| ≤ 9019) : ρ.re = 1 / 2 ∧ 13 < |ρ.im|"
+     },
+     {
+      "source": "PaperLib",
+      "name": "RiemannZeta.riemannZeta_ne_zero_of_re_le_zero_of_im_ne_zero",
+      "module": "PaperLib.NumberTheory.RiemannHypothesis.Littlewood",
+      "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RiemannHypothesis/Littlewood.lean#L132",
+      "mega": false,
+      "stmt": "theorem riemannZeta_ne_zero_of_re_le_zero_of_im_ne_zero {s : ℂ} (hre : s.re ≤ 0) (him : s.im ≠ 0) : riemannZeta s ≠ 0"
+     }
+    ],
+    "secs": 29.9,
+    "exact_secs": 23.6,
+    "closer_secs": 14.7
+   }
+  },
+  "goedel": [],
+  "timing_s": {
+   "translate": 89.4,
+   "fidelity": 54.6,
+   "type_search": 29.9,
+   "prove": 0.0,
+   "total": 173.9
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "PROVED"
+}

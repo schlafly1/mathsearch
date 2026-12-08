@@ -1,0 +1,300 @@
+{
+ "claim": "There exist positive integers x, y, z with x^4 + y^4 = z^4.",
+ "verdict": "FALSE",
+ "why": "PaperLib declaration fermatLastTheorem_int_four proves the negation with standard axioms only.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "fermatLastTheorem_int_four",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ModularityLifting.FermatLastTheorem",
+   "file": "PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean:716",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean#L716",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fermatLastTheorem_int_four {x y z : ℤ} (h : x ^ 4 + y ^ 4 = z ^ 4) : x * y * z = 0",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The candidate theorem asserts that any integer solution to x^4+y^4=z^4 must have at least one zero component (xyz=0), which directly contradicts the claim's assertion that positive (non-zero) integers satisfying the equation exist.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 35.4,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "fermatLastTheorem_for",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ModularityLifting.FermatLastTheorem",
+   "file": "PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean:629",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean#L629",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fermatLastTheorem_for {n : ℕ} (hn : 3 ≤ n) : FermatLastTheoremFor n",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Fermat's Last Theorem states that there are no positive integer solutions for $x^n + y^n = z^n$ for any $n \not\text{equal} 1, 2$. Since $4 \not\text{equal} 1, 2$, this theorem implies that no such $x, y, z$ exist for $n=4$, which directly contradicts the claim's assertion of existence. Thus, the Lean statement proves the negation of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "fermatLastTheorem_with_int",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ModularityLifting.FermatLastTheorem",
+   "file": "PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean:634",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean#L634",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fermatLastTheorem_with_int {n : ℕ} (hn : 3 ≤ n) : FermatLastTheoremWith ℤ n",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Fermat's Last Theorem over $\text{Int}$ for $n \not\text{equal} 3$ implies there are no non-trivial integer solutions. For $n=4$, this means $x^4 + y^4 = z^4$ has no non-zero integer solutions. This contradicts the claim that positive (non-zero) integers exist. Therefore, the Lean statement proves the negation of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "fermatLastTheorem_with_rat",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ModularityLifting.FermatLastTheorem",
+   "file": "PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean:639",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean#L639",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fermatLastTheorem_with_rat {n : ℕ} (hn : 3 ≤ n) : FermatLastTheoremWith ℚ n",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Fermat's Last Theorem over $\text{Rat}$ for $n \not\text{equal} 3$ implies there are no non-trivial rational solutions. Since positive integers are rationals, this also contradicts the claim. It proves the negation of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Int.pow_four_add_pow_four_eq_pow_iff",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Diophantine.GeneralizedFermat",
+   "file": "PaperLib/NumberTheory/Diophantine/GeneralizedFermat.lean:398",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Diophantine/GeneralizedFermat.lean#L398",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem pow_four_add_pow_four_eq_pow_iff {n : ℕ} (hn : 2 ≤ n) {A B C : ℤ} (hcop : IsCoprime A B) : A ^ 4 + B ^ 4 = C ^ n ↔ (A = 0 ∧ (B = 1 ∨ B = -1) ∨ B = 0 ∧ (A = 1 ∨ A = -1)) ∧ (C = 1 ∨ Even n ∧ C = -1)",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem provides a complete classification of solutions to $A^4 + B^4 = C^n$. By specializing to $n=4$ and positive integers (where $C$ must be 1, implying trivial solutions with zeros), it implies that no non-trivial positive integer solutions exist. Since the claim asserts existence, this theorem proves the negation of the claim. However, in the context of logical relation, a theorem that proves the negation is technically 'stronger' in terms of information content but logically contradictory. The prompt asks for 'negation' if it proves the claim is FALSE. Let's re-read carefully: 'negation': the Lean statement implies that the claim is FALSE. This candidate proves there are no non-zero solutions, hence no positive integer solutions. Thus it implies the claim is false.",
+   "axioms": null
+  },
+  {
+   "name": "fermatLastTheorem",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.ModularityLifting.FermatLastTheorem",
+   "file": "PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean:618",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/ModularityLifting/FermatLastTheorem.lean#L618",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem fermatLastTheorem : FermatLastTheorem",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The claim asserts the existence of positive integer solutions to x^4 + y^4 = z^4. Fermat's Last Theorem states that for n >= 3 (which includes n=4), there are NO nonzero integer solutions. Thus, this theorem proves the negation of the claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Int.eq_zero_pm_one_of_pow_four_add_pow_four_eq_pow",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Diophantine.GeneralizedFermat",
+   "file": "PaperLib/NumberTheory/Diophantine/GeneralizedFermat.lean:379",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Diophantine/GeneralizedFermat.lean#L379",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem eq_zero_pm_one_of_pow_four_add_pow_four_eq_pow {n : ℕ} (hn : 2 ≤ n) {A B C : ℤ} (hcop : IsCoprime A B) (h : A ^ 4 + B ^ 4 = C ^ n) : A = 0 ∧ (B = 1 ∨ B = -1) ∨ B = 0 ∧ (A = 1 ∨ A = -1)",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The claim asserts the existence of positive integers x, y, z such that x^4 + y^4 = z^4. This theorem states that any integer solution to A^4 + B^4 = C^n (with n>=2) must have A=0 or B=0 (and the other being ±1). Since the claim requires positive integers (non-zero), this theorem implies no such positive solutions exist, thereby negating the claim.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "There exist positive integers x, y, and z such that x^4 + y^4 = z^4.",
+  "queries": [
+   "Fermat's Last Theorem case n=4 positive integer solution",
+   "x^4 + y^4 = z^4 integer solution",
+   "Nat.pow four sum equality counterexample Fermat",
+   "**Name**: no positive integers satisfy x^4 + y^4 = z^4",
+   "Fermat's Last Theorem (case n=4)",
+   "Euler's case for n=4"
+  ],
+  "lean_names": [
+   "fermat_last_theorem_two",
+   "no_fourth_power_sum_eq_fourth_power",
+   "euler_case_n4_no_solution",
+   "nat.pow_four_add_pow_four_ne_pow_four",
+   "fermat_4_no_solution",
+   "eq_pow_four_add_pow_four_false"
+  ],
+  "negation": "For all positive integers x, y, and z, x^4 + y^4 ≠ z^4.",
+  "negation_queries": [
+   "Fermat's Last Theorem case n=4 proof no solution",
+   "Nat.pow_four_add_pow_four_ne_pow_four"
+  ]
+ },
+ "n_candidates": 27,
+ "timing_s": {
+  "expand": 5.1,
+  "retrieve": 35.0,
+  "judge": 52.5,
+  "confirm": 16.7,
+  "axioms": 35.4,
+  "total": 384.0,
+  "formalize": 239.2
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 4800,
+  "secs": 74.3
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "F3",
+  "cls": "false",
+  "expected": "FALSE",
+  "claim": "There exist positive integers x, y, z with x^4 + y^4 = z^4.",
+  "why": "Negation is Mathlib fermatLastTheoremFour / not_fermat_42."
+ },
+ "formal": {
+  "claim": "There exist positive integers x, y, z with x^4 + y^4 = z^4.",
+  "believed_true": "no",
+  "formal_verdict": null,
+  "evidence": [],
+  "warnings": [],
+  "proofs": [],
+  "candidates": [
+   {
+    "lean": "∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 4 + y ^ 4 = z ^ 4",
+    "pp": "∃ (x : ℕ) (y : ℕ) (z : ℕ), 0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 4 + y ^ 4 = z ^ 4",
+    "imports": [],
+    "encoding_note": "Direct existential over natural numbers with explicit positivity constraints.",
+    "back": "There exist natural numbers x, y, and z such that x is strictly positive, y is strictly positive, z is strictly positive, and the sum of the fourth power of x and the fourth power of y equals the fourth power of z.",
+    "fidelity": "match",
+    "fidelity_reason": "The Lean statement restricts natural numbers to be strictly positive (0 < x), which corresponds exactly to the set of positive integers required by the claim.",
+    "consts": [
+     "Exists",
+     "Nat",
+     "And",
+     "LT.lt",
+     "instLTNat",
+     "OfNat.ofNat",
+     "instOfNatNat",
+     "Eq",
+     "HAdd.hAdd",
+     "instHAdd",
+     "instAddNat",
+     "HPow.hPow",
+     "instHPow",
+     "NPow.toPow",
+     "Monoid.toNPow",
+     "Nat.instMonoid"
+    ]
+   },
+   {
+    "lean": "∃ x y z : ℤ, 0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 4 + y ^ 4 = z ^ 4",
+    "pp": "∃ (x : ℤ) (y : ℤ) (z : ℤ), 0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 4 + y ^ 4 = z ^ 4",
+    "imports": [],
+    "encoding_note": "Existential over integers with positivity constraints.",
+    "back": "There exist integers x, y, and z such that x is strictly positive, y is strictly positive, z is strictly positive, and the sum of the fourth power of x and the fourth power of y equals the fourth power of z.",
+    "fidelity": "match",
+    "fidelity_reason": "The Lean statement uses integers restricted to be strictly positive, which is mathematically equivalent to the set of positive integers in the claim.",
+    "consts": [
+     "Exists",
+     "Int",
+     "And",
+     "LT.lt",
+     "Int.instLTInt",
+     "OfNat.ofNat",
+     "instOfNat",
+     "Eq",
+     "HAdd.hAdd",
+     "instHAdd",
+     "Int.instAdd",
+     "HPow.hPow",
+     "Nat",
+     "instHPow",
+     "NPow.toPow",
+     "Monoid.toNPow",
+     "Int.instMonoid",
+     "instOfNatNat"
+    ]
+   },
+   {
+    "lean": "∃ a b c : ℕ, (a + 1) ^ 4 + (b + 1) ^ 4 = (c + 1) ^ 4",
+    "pp": "∃ (a : ℕ) (b : ℕ) (c : ℕ), (a + 1) ^ 4 + (b + 1) ^ 4 = (c + 1) ^ 4",
+    "imports": [],
+    "encoding_note": "Existential over natural numbers using successor to enforce positivity.",
+    "back": "There exist natural numbers a, b, and c such that the sum of the fourth power of (a plus 1) and the fourth power of (b plus 1) equals the fourth power of (c plus 1).",
+    "fidelity": "match",
+    "fidelity_reason": "By quantifying over natural numbers a, b, c and using terms (a+1), the variables range over all positive integers, preserving the mathematical content of the claim.",
+    "consts": [
+     "Exists",
+     "Nat",
+     "Eq",
+     "HAdd.hAdd",
+     "instHAdd",
+     "instAddNat",
+     "HPow.hPow",
+     "instHPow",
+     "NPow.toPow",
+     "Monoid.toNPow",
+     "Nat.instMonoid",
+     "OfNat.ofNat",
+     "instOfNatNat"
+    ]
+   }
+  ],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 4 + y ^ 4 = z ^ 4",
+     "∃ x y z : ℤ, 0 < x ∧ 0 < y ∧ 0 < z ∧ x ^ 4 + y ^ 4 = z ^ 4",
+     "∃ a b c : ℕ, (a + 1) ^ 4 + (b + 1) ^ 4 = (c + 1) ^ 4"
+    ],
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "compile_secs": 18.4
+   }
+  ],
+  "type_steps": {
+   "2": {
+    "type_hits": [],
+    "secs": 61.3,
+    "exact_secs": 51.4,
+    "closer_secs": 15.3
+   }
+  },
+  "goedel": [],
+  "timing_s": {
+   "translate": 71.0,
+   "fidelity": 106.9,
+   "type_search": 61.3,
+   "prove": 0.0,
+   "total": 239.2
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "FALSE"
+}

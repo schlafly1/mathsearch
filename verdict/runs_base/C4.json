@@ -1,0 +1,260 @@
+{
+ "claim": "Every 4-connected planar graph has a Hamiltonian cycle.",
+ "verdict": "CONDITIONAL",
+ "why": "matched by PaperLib.SimpleGraph.IsKuratowskiPlanar.tutte_isHamiltonian_of_isVertexConnected_four, which depends on unproved megatheorem(s): PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "PaperLib.SimpleGraph.IsKuratowskiPlanar.tutte_isHamiltonian_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:68",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L68",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsKuratowskiPlanar.tutte_isHamiltonian_of_isVertexConnected_four {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsKuratowskiPlanar) (h4 : G.IsVertexConnected 4) : G.IsHamiltonian",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean theorem precisely formalizes Tutte's theorem with matching hypotheses (finite simple graph, Kuratowski planar, 4-vertex-connected) and conclusion (Hamiltonian).",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four"
+    ],
+    "other": [],
+    "secs": 5.8,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "PaperLib.SimpleGraph.IsTopologicallyPlanar.tutte_isHamiltonian_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:77",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L77",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsTopologicallyPlanar.tutte_isHamiltonian_of_isVertexConnected_four {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsTopologicallyPlanar) (h4 : G.IsVertexConnected 4) : G.IsHamiltonian",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement precisely formalizes Tutte's theorem, matching the claim's hypotheses (finite simple graph, 4-vertex-connected, planar/topologically planar) and conclusion (Hamiltonian).",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four"
+    ],
+    "other": [],
+    "secs": 5.1,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "PaperLib.SimpleGraph.IsStraightLinePlanar.tutte_isHamiltonian_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:86",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L86",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsStraightLinePlanar.tutte_isHamiltonian_of_isVertexConnected_four {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsStraightLinePlanar) (h4 : G.IsVertexConnected 4) : G.IsHamiltonian",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "Straight-line planarity is mathematically equivalent to planarity for finite graphs (by Fáry's theorem), and the hypotheses and conclusion align perfectly with the claim.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four"
+    ],
+    "other": [],
+    "secs": 10.7,
+    "checked": "kernel (#print axioms)"
+   }
+  },
+  {
+   "name": "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:60",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L60",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsWagnerPlanar) (h4 : G.IsVertexConnected 4) : G.IsHamiltonian",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement exactly formalizes Tutte's theorem, matching the hypotheses (finite, 4-vertex-connected, planar/Wagner-planar) and conclusion (Hamiltonian), with standard finiteness assumptions being harmless.",
+   "axioms": {
+    "status": "megatheorem",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four.megatheoremAx"
+    ],
+    "megatheorems": [
+     "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four"
+    ],
+    "other": [],
+    "secs": 7.2,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "PaperLib.SimpleGraph.IsTopologicallyPlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:115",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L115",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsTopologicallyPlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four {V : Type*} [Finite V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsTopologicallyPlanar) (h4 : G.IsVertexConnected 4) : ∃ (u v : V) (p : G.Walk u v), p.IsHamiltonian",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The theorem asserts the existence of a Hamiltonian walk (a spanning path), which is a weaker condition than the existence of a Hamiltonian cycle asserted in the claim. A graph can have a Hamiltonian walk without having a Hamiltonian cycle.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.SimpleGraph.IsStraightLinePlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:125",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L125",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsStraightLinePlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four {V : Type*} [Finite V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsStraightLinePlanar) (h4 : G.IsVertexConnected 4) : ∃ (u v : V) (p : G.Walk u v), p.IsHamiltonian",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to candidate 5, this theorem asserts the existence of a Hamiltonian walk rather than a Hamiltonian cycle. This is a strictly weaker conclusion.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.SimpleGraph.IsKuratowskiPlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:106",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L106",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsKuratowskiPlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four {V : Type*} [Finite V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsKuratowskiPlanar) (h4 : G.IsVertexConnected 4) : ∃ (u v : V) (p : G.Walk u v), p.IsHamiltonian",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to candidate 5, this theorem asserts the existence of a Hamiltonian walk rather than a Hamiltonian cycle. This is a strictly weaker conclusion.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.SimpleGraph.IsWagnerPlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.PlanarHamiltonian.Tutte",
+   "file": "PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean:95",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/PlanarHamiltonian/Tutte.lean#L95",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsWagnerPlanar.tutte_exists_isHamiltonian_walk_of_isVertexConnected_four {V : Type*} [Finite V] [DecidableEq V] {G : SimpleGraph V} (hpl : G.IsWagnerPlanar) (h4 : G.IsVertexConnected 4) : ∃ (u v : V) (p : G.Walk u v), p.IsHamiltonian",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The Lean statement concludes the existence of a Hamiltonian path (spanning walk), which is strictly weaker than the claim's assertion of a Hamiltonian cycle.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.SimpleGraph.Walk.IsHamiltonianCycle.card_connectedComponent_induce_compl_le_ncard",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.Toughness",
+   "file": "PaperLib/Combinatorics/SimpleGraph/Toughness.lean:200",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/Toughness.lean#L200",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Walk.IsHamiltonianCycle.card_connectedComponent_induce_compl_le_ncard {V : Type*} [DecidableEq V] {G : SimpleGraph V} {a : V} {p : G.Walk a a} (hp : p.IsHamiltonianCycle) {S : Set V} (hS : S.Nonempty) (hSc : Sᶜ.Nonempty) : Nat.card (G.induce Sᶜ).ConnectedComponent ≤ S.ncard",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "This theorem provides a property (vertex-cut component bound) that holds for any graph *admitting* a Hamiltonian cycle. It does not assert that every 4-connected planar graph *has* a Hamiltonian cycle. The claim is an existence theorem; this candidate is a conditional property theorem. While the claim implies this statement (if all such graphs have cycles, they satisfy the bound), the Lean statement itself is strictly weaker as it doesn't establish the existence.",
+   "axioms": null
+  },
+  {
+   "name": "Digraph.IsTournament.isStronglyConnected_iff_exists_hamiltonian_cycle",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.Digraph.Tournament",
+   "file": "PaperLib/Combinatorics/Digraph/Tournament.lean:754",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/Digraph/Tournament.lean#L754",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem IsTournament.isStronglyConnected_iff_exists_hamiltonian_cycle [Fintype V] {D : Digraph V} (hD : D.IsTournament) (hcard : 3 ≤ Fintype.card V) : @Quiver.IsStronglyConnected V ⟨D.AdjHom⟩ ↔ ∃ (v : V) (c : TauCeti.ArrowWalk D.AdjHom v v), c.IsCycle ∧ c.length = Fintype.card V",
+   "duplicates": [],
+   "relation": "different",
+   "confidence": "high",
+   "reason": "This theorem concerns tournaments (directed graphs), whereas the claim is about undirected planar graphs. The domains are disjoint in terms of the primary object of study.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "For every graph G that is planar and 4-connected, there exists a cycle in G that visits every vertex exactly once.",
+  "queries": [
+   "Tutte's theorem every 4-connected planar graph is Hamiltonian",
+   "4-connected planar graph Hamiltonian cycle existence",
+   "IsPlanar Is4Connected hasHamiltonianCycle Graph",
+   "**Name**: Tutte's Theorem: Every finite 4-connected planar graph contains a Hamiltonian cycle.",
+   "Tutte's Theorem",
+   "Tutte's Hamiltonian Cycle Theorem"
+  ],
+  "lean_names": [
+   "tutte_hamiltonian_cycle",
+   "four_connected_planar_is_hamiltonian",
+   "planar_graph.hamiltonian_of_four_connected",
+   "is4Connected_planar_implies_hasHamiltonianCycle"
+  ],
+  "negation": "There exists a graph G such that G is planar, G is 4-connected, and G does not have a Hamiltonian cycle.",
+  "negation_queries": [
+   "counterexample to Tutte's theorem 4-connected planar non-Hamiltonian",
+   "exists planar graph is4Connected not hasHamiltonianCycle"
+  ]
+ },
+ "n_candidates": 24,
+ "timing_s": {
+  "expand": 5.0,
+  "retrieve": 53.4,
+  "judge": 105.1,
+  "confirm": 272.5,
+  "axioms": 18.0,
+  "total": 453.9
+ },
+ "llm": {
+  "calls": 11,
+  "tokens": 10264,
+  "secs": 382.5
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "C4",
+  "cls": "conditional",
+  "expected": "CONDITIONAL",
+  "claim": "Every 4-connected planar graph has a Hamiltonian cycle.",
+  "why": "PaperLib megatheorem IsWagnerPlanar.tutte_isHamiltonian_of_isVertexConnected_four (Tutte 1956)."
+ }
+}

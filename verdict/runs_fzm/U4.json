@@ -1,0 +1,346 @@
+{
+ "claim": "In every finite union-closed family of sets other than {∅}, some element belongs to at least 38% of the member sets.",
+ "verdict": "UNKNOWN",
+ "why": "closest formal statements are stated but not proved (sorry) or could not be checked: UnionClosed.union_closed.variants.yu",
+ "warnings": [
+  "no candidate formalization was judged faithful to the claim."
+ ],
+ "evidence": [
+  {
+   "name": "UnionClosed.union_closed.variants.yu",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/UnionClosed.lean:74",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/UnionClosed.lean#L74",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem UnionClosed.union_closed.variants.yu [Nonempty n] (h_ne_singleton_empty : A ≠ {∅}) (h_union_closed : IsUnionClosed A) : ∃ i : n, (0.38234 : ℚ) * #A ≤ #{x ∈ A | i ∈ x}",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "The Lean statement precisely formalizes the claim with matching hypotheses and a conclusion asserting the existence of an element in at least 38.234% of sets, which is mathematically equivalent to the claimed 38% bound.",
+   "axioms": {
+    "status": "sorry",
+    "axioms": [],
+    "megatheorems": [],
+    "other": [
+     "sorryAx (own proof)"
+    ],
+    "checked": "not built here; source scan: proof is sorry"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "PaperLib.Finset.franklUnionClosedConjectureAt_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.UnionClosed",
+   "file": "PaperLib/Combinatorics/SetFamily/UnionClosed.lean:1052",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/UnionClosed.lean#L1052",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem franklUnionClosedConjectureAt_zero : FranklUnionClosedConjectureAt 0",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim applies to *every* finite union-closed family. Candidate 2 only addresses the specific case where the underlying universe is `Fin 0` (the empty set). A statement about a single special case is logically weaker than the general universal claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Finset.franklUnionClosedConjectureAt_one",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.UnionClosed",
+   "file": "PaperLib/Combinatorics/SetFamily/UnionClosed.lean:1057",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/UnionClosed.lean#L1057",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem franklUnionClosedConjectureAt_one : FranklUnionClosedConjectureAt 1",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to Candidate 2, this only addresses the specific case `Fin 1`. It does not cover the general case required by the claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Finset.franklUnionClosedConjectureAt_two",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.UnionClosed",
+   "file": "PaperLib/Combinatorics/SetFamily/UnionClosed.lean:1063",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/UnionClosed.lean#L1063",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem franklUnionClosedConjectureAt_two : FranklUnionClosedConjectureAt 2",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to Candidate 2 and 3, this only addresses the specific case `Fin 2`. It is a special case of the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "PaperLib.Finset.franklUnionClosedConjectureAt_three",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SetFamily.UnionClosed",
+   "file": "PaperLib/Combinatorics/SetFamily/UnionClosed.lean:1072",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SetFamily/UnionClosed.lean#L1072",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem franklUnionClosedConjectureAt_three : FranklUnionClosedConjectureAt 3",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "Similar to Candidates 2-4, this only addresses the specific case `Fin 3`. It is a special case of the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "UnionClosed.union_closed.variants.family_card",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/UnionClosed.lean:104",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/UnionClosed.lean#L104",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem UnionClosed.union_closed.variants.family_card [Nonempty n] (h_ne_singleton_empty : A ≠ {∅}) (h_union_closed : IsUnionClosed A) (hA : #A ≤ 50) : ∃ i : n, (1 / 2 : ℚ) * #A ≤ #{x ∈ A | i ∈ x}",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim asserts existence of an element in at least 38% (0.38) of sets. This candidate proves existence of an element in at least 50% (1/2) of sets, but only under the additional hypothesis that the family size is at most 50 (#A ≤ 50). Since the claim applies to all finite families (including those with >50 sets) and requires a lower bound (38% < 50%), this candidate is a special case (weaker in scope due to the size constraint, though stronger in bound where applicable).",
+   "axioms": null
+  },
+  {
+   "name": "UnionClosed.union_closed",
+   "source": "formal-conjectures",
+   "module": null,
+   "file": "FormalConjectures/Wikipedia/UnionClosed.lean:59",
+   "url": "https://github.com/google-deepmind/formal-conjectures/blob/06e79e78c857e3dfd0cc5a780424d7712c157580/FormalConjectures/Wikipedia/UnionClosed.lean#L59",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem UnionClosed.union_closed [Nonempty n] (h_ne_singleton_empty : A ≠ {∅}) (h_union_closed : IsUnionClosed A) : ∃ i : n, (1 / 2 : ℚ) * #A ≤ #{x ∈ A | i ∈ x}",
+   "duplicates": [],
+   "relation": "weaker",
+   "confidence": "high",
+   "reason": "The claim asserts that some element belongs to at least 38% of sets. This candidate proves that some element belongs to at least 50% of sets. However, it is restricted to families of size $n$ (where $n$ is the type index, implying a specific finite cardinality context often used in formalizations) and crucially, the Frankl conjecture is generally stated for any finite family. While 50% > 38%, the candidate might be interpreted as proving the conjecture for the specific case of 'tight' or standard formulations where the bound is 1/2. However, looking closely, the claim is a *lower* bound (38%). Proving 50% implies 38%. But does the candidate cover *all* finite families? The variable `n` suggests a fixed type size. If `n` is arbitrary, it's stronger. But usually, these formalizations restrict to specific sizes or use `Fintype`. Let's look at the hypothesis: `A ≠ {∅}`. The claim also has this. The bound 1/2 is stronger than 38%. So logically, if the candidate holds for all such A, it implies the claim. Is it 'stronger'? Yes, because it gives a better bound. Wait, the prompt says 'weaker' if the Lean statement has an extra hypothesis or is a special case. Does `n` restrict the universe? `[Nonempty n]` just means the type isn't empty. The theorem quantifies over `A : Finset (Finset α)`? No, `A` seems to be the family itself in the context of `UnionClosed.union_closed`. Actually, looking at standard library `formal-conjectures`, this theorem usually proves the conjecture for *all* finite union-closed families (excluding {∅}). If it proves 50%, it is **stronger** than the claim of 38%. However, often these libraries state the conjecture as 'exists element in >= 1/2'. The claim asks for 38%. Since 1/2 > 38/100, the Lean statement implies the claim. Thus it is stronger.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let $\\mathcal{F}$ be a finite family of sets such that $\\mathcal{F}$ is closed under union (i.e., for all $A, B \\in \\mathcal{F}$, $A \\cup B \\in \\mathcal{F}$) and $\\mathcal{F} \\neq \\{\\emptyset\\}$. Then there exists an element $x$ in the underlying universe such that the number of sets in $\\mathcal{F}$ containing $x$ is at least $38\\%$ of the total number of sets in $\\mathcal{F}$.",
+  "queries": [
+   "Union-Closed Sets Conjecture Frankl 38 percent",
+   "finite union-closed family sets element frequency lower bound",
+   "IsUnionClosed Finset card count_mem UnionClosedSetsConjecture",
+   "**UnionClosedSetsConjecture**: every non-empty finite union-closed family of sets contains an element belonging to at least half (or 38%) of the members.",
+   "Union-Closed Sets Conjecture",
+   "Frankl's Conjecture"
+  ],
+  "lean_names": [
+   "union_closed_sets_conjecture",
+   "frankl_conjecture",
+   "exists_mem_union_closed_family",
+   "union_closed_card_le_div_two",
+   "union_closed_element_frequency_bound"
+  ],
+  "negation": "There exists a finite union-closed family of sets $\\mathcal{F}$ with $\\mathcal{F} \\neq \\{\\emptyset\\}$ such that for every element $x$, the number of sets in $\\mathcal{F}$ containing $x$ is strictly less than $38\\%$ of the total number of sets in $\\mathcal{F}$.",
+  "negation_queries": [
+   "counterexample to union-closed sets conjecture",
+   "finite union-closed family max element frequency less than half"
+  ]
+ },
+ "n_candidates": 25,
+ "timing_s": {
+  "expand": 9.4,
+  "retrieve": 41.2,
+  "judge": 69.1,
+  "confirm": 127.0,
+  "axioms": 0.0,
+  "total": 1559.6,
+  "formalize": 1313.0
+ },
+ "llm": {
+  "calls": 8,
+  "tokens": 12565,
+  "secs": 205.4
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "U4",
+  "cls": "unknown",
+  "expected": "UNKNOWN",
+  "claim": "In every finite union-closed family of sets other than {∅}, some element belongs to at least 38% of the member sets.",
+  "why": "Gilmer-type constant (Yu/Sawin/Cambie ~0.382); formal-conjectures states the 0.38234 variant with sorry; PaperLib only has small cases of Frankl."
+ },
+ "formal": {
+  "claim": "In every finite union-closed family of sets other than {∅}, some element belongs to at least 38% of the member sets.",
+  "believed_true": "unsure",
+  "formal_verdict": null,
+  "evidence": [],
+  "warnings": [
+   "no candidate formalization was judged faithful to the claim."
+  ],
+  "proofs": [],
+  "candidates": [
+   {
+    "lean": "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Finset α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card",
+    "pp": "∀ (α : Type) [Fintype α] [inst : DecidableEq α] (A : Finset (Finset α)), A.Nonempty → (∀ (s t : Finset α), s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ (x : α), 38 / 100 * ↑A.card ≤ ↑{s ∈ A | x ∈ s}.card",
+    "imports": [],
+    "encoding_note": "Added [DecidableEq α] to ensure membership in Finset α is decidable for Finset.filter.",
+    "back": "For any type $\\alpha$ equipped with a finite type structure and decidable equality, let $A$ be a nonempty finite set of finite subsets of $\\alpha$. Suppose that $A$ is closed under union (i.e., for all $s, t \\in A$, the union $s \\cup t$ is also in $A$), and suppose that $A$ is not equal to the singleton set containing only the empty set. Then there exists an element $x \\in \\alpha$ such that the cardinality of the subset of $A$ consisting of sets containing $x$ is at least $\\frac{38}{100}$ times the cardinality of $A$. \n\nNote on Lean conventions: The division $38 / 100$ is performed in the type of natural numbers ($\\mathbb{N}$), where it denotes integer division (truncating towards zero), so $38 / 100 = 0$. Consequently, the inequality $0 \\leq |\\{s \\in A \\mid x \\in s\\}|$ is trivially true for any non-empty collection of sets. The coercion $\\uparrow A.card$ refers to casting the natural number cardinality to the appropriate numeric type for comparison if necessary, though here it remains a natural number.",
+    "fidelity": "mismatch",
+    "fidelity_reason": "The Lean statement uses integer division `38 / 100` on natural numbers, which evaluates to 0. This makes the inequality `0 ≤ |{s ∈ A | x ∈ s}|` trivially true for any non-empty family A, regardless of the union-closed property or the specific constant 38%. The formal statement does not capture the mathematical content of the Frankl Union-Closed Sets Conjecture (which posits a non-trivial lower bound), rendering it a degenerate/vacuous statement compared to the claim.",
+    "consts": [
+     "Fintype",
+     "DecidableEq",
+     "Finset",
+     "Finset.Nonempty",
+     "Membership.mem",
+     "SetLike.instMembership",
+     "Finset.instSetLike",
+     "Max.max",
+     "Finset.instMax",
+     "Ne",
+     "Singleton.singleton",
+     "Finset.instSingleton",
+     "EmptyCollection.emptyCollection",
+     "Finset.instEmptyCollection",
+     "Exists",
+     "LE.le",
+     "Real",
+     "Real.instLE",
+     "HMul.hMul",
+     "instHMul",
+     "Real.instMul",
+     "HDiv.hDiv",
+     "instHDiv",
+     "DivInvMonoid.toDiv",
+     "Real.instDivInvMonoid",
+     "OfNat.ofNat",
+     "instOfNatAtLeastTwo",
+     "Real.instNatCast",
+     "Nat.instAtLeastTwoHAddOfNat",
+     "Nat",
+     "instOfNatNat",
+     "Nat.instNeZeroSucc",
+     "Nat.cast",
+     "Finset.card",
+     "Finset.filter",
+     "Finset.decidableMem"
+    ]
+   }
+  ],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∀ (α : Type) [Fintype α] (n : ℕ) [Nonempty (Fin n → Prop)] (A : Finset (Fin n → Prop)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → ∃ u ∈ A, ∀ x, x ∈ u ↔ x ∈ s ∨ x ∈ t) → A ≠ {∅} → ∃ x : α, (47 : ℝ) / 125 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card",
+     "∀ (α : Type) [Fintype α] (A : Finset (Set α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card",
+     "∀ (α : Type) [Fintype α] (A : Finset (Finset α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 4.1
+   },
+   {
+    "round": 1,
+    "candidates": [
+     "∀ (α : Type) [Fintype α] (n : ℕ) (A : Finset (Fin n → Prop)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → ∃ u ∈ A, ∀ x, x ∈ u ↔ x ∈ s ∨ x ∈ t) → A ≠ {∅} → ∃ x : α, (47 : ℝ) / 125 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card",
+     "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Set α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card",
+     "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Finset α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card"
+    ],
+    "ok": [
+     false,
+     false,
+     true
+    ],
+    "compile_secs": 4.3
+   },
+   {
+    "round": 2,
+    "candidates": [
+     "∀ (α : Type) [Fintype α] (n : ℕ) (A : Finset (Fin n → Prop)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → ∃ u ∈ A, ∀ x, x ∈ u ↔ x ∈ s ∨ x ∈ t) → A ≠ {∅} → ∃ x : α, (47 : ℝ) / 125 * ↑A.card ≤ ↑(Finset.filter (fun s => ∃ i, s i ∧ x = i) A).card",
+     "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Set α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => ∃ y, s y ∧ x = y) A).card",
+     "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Finset α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card"
+    ],
+    "ok": [
+     false,
+     false,
+     true
+    ],
+    "compile_secs": 3.5
+   },
+   {
+    "round": 3,
+    "candidates": [
+     "∀ (α : Type) [Fintype α] (n : ℕ) (A : Finset (Fin n → Prop)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → ∃ u ∈ A, ∀ x, x ∈ u ↔ x ∈ s ∨ x ∈ t) → A ≠ {∅} → ∃ i : Fin n, (47 : ℝ) / 125 * ↑A.card ≤ ↑(Finset.filter (fun s => s i) A).card",
+     "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Set α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card",
+     "∀ (α : Type) [Fintype α] [DecidableEq α] (A : Finset (Finset α)), A.Nonempty → (∀ s t, s ∈ A → t ∈ A → s ∪ t ∈ A) → A ≠ {∅} → ∃ x : α, (38 : ℝ) / 100 * ↑A.card ≤ ↑(Finset.filter (fun s => x ∈ s) A).card"
+    ],
+    "ok": [
+     false,
+     false,
+     true
+    ],
+    "compile_secs": 3.8
+   }
+  ],
+  "type_steps": {
+   "0": {
+    "type_hits": [],
+    "secs": 67.5,
+    "exact_secs": 54.1,
+    "closer_secs": 59.8
+   }
+  },
+  "goedel": [
+   {
+    "goal": "statement",
+    "method": "goedel",
+    "failed": true,
+    "tries": [
+     {
+      "round": 0,
+      "ok": false,
+      "compile_secs": 4.4,
+      "errors": [
+       "unsolved goals\nα : Type\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\nA : Finset (Finset α)\nhA_nonempty : A.Nonempty\nhA_union_closed : ∀ (s t : Finset α), s ∈ A → t ∈ A → s ∪ t ∈ A\nhA_not_singleton_empty : A ≠ {∅}\nh₂ : 0 < A.card\ns : Finset α\nhs : s ∈ A\nx : α\nhx : x ∈ s\n⊢ 38 / 100 * ↑A.card ≤ ↑{s ∈ A | x ∈ s}.card",
+       "unsolved goals\nα : Type\ninst✝¹ : Fintype α\ninst✝ : DecidableEq α\nA : Finset (Finset α)\nhA_nonempty : A.Nonempty\nhA_union_closed : ∀ (s t : Finset α), s ∈ A → t ∈ A → s ∪ t ∈ A\nhA_not_singleton_empty : A ≠ {∅}\nh₂ : 0 < A.card\ns : Finset α\nhs : s ∈ A\nx : α\nhx : x ∈ s\nh₄ : 38 / 100 * ↑A.card ≤ ↑{s ∈ A | x ∈ s}.card\n⊢ ∃ x, 38 / 100 * ↑A.card ≤ ↑{s ∈ A | x ∈ s}.card"
+      ]
+     }
+    ],
+    "secs": 184.4,
+    "candidate": 0
+   },
+   {
+    "goal": "negation",
+    "method": "goedel",
+    "failed": true,
+    "tries": [
+     {
+      "round": 0,
+      "ok": false,
+      "compile_secs": 42.6,
+      "errors": [
+       "unexpected token '#print'; expected term",
+       "Invalid `⟨...⟩` notation: The expected type of this term could not be determined"
+      ]
+     }
+    ],
+    "secs": 376.7,
+    "candidate": 0
+   }
+  ],
+  "timing_s": {
+   "translate": 51.5,
+   "fidelity": 632.9,
+   "type_search": 67.5,
+   "prove": 561.2,
+   "total": 1313.0
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "UNKNOWN"
+}

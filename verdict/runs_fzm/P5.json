@@ -1,0 +1,257 @@
+{
+ "claim": "Brooks' theorem: if G is a finite connected graph with maximum degree Δ ≥ 3 and G is not a complete graph, then G can be properly coloured with Δ colours.",
+ "verdict": "PROVED",
+ "why": "PaperLib declaration SimpleGraph.colorable_of_forall_degree_le_of_cliqueFree (stronger match) uses only the standard axioms.",
+ "warnings": [
+  "no candidate formalization elaborated in Lean."
+ ],
+ "evidence": [
+  {
+   "name": "SimpleGraph.colorable_of_forall_degree_le_of_cliqueFree",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.Brooks",
+   "file": "PaperLib/Combinatorics/SimpleGraph/Brooks.lean:812",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/Brooks.lean#L812",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem colorable_of_forall_degree_le_of_cliqueFree [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ} (hk : 3 ≤ k) (hdeg : ∀ v, G.degree v ≤ k) (hclique : G.CliqueFree (k + 1)) : G.Colorable k",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The Lean statement drops the connectivity hypothesis of the claim and allows the degree bound k to be strictly larger than the actual maximum degree, making it strictly stronger.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 3.6,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "SimpleGraph.colorable_of_maxDegree_le_of_cliqueFree",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.Brooks",
+   "file": "PaperLib/Combinatorics/SimpleGraph/Brooks.lean:819",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/Brooks.lean#L819",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem colorable_of_maxDegree_le_of_cliqueFree [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ} (hk : 3 ≤ k) (hdeg : G.maxDegree ≤ k) (hclique : G.CliqueFree (k + 1)) : G.Colorable k",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "Similar to [9], this theorem uses `maxDegree ≤ k` and `CliqueFree (k + 1)` to conclude `Colorable k`. This is the standard formulation of Brooks' Theorem. The claim's 'not a complete graph' condition for max degree Δ implies no clique of size Δ+1, satisfying the hypothesis. The conclusion matches.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.chromaticNumber_eq_maxDegree_add_one_iff",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.GrassmannGraph",
+   "file": "PaperLib/Combinatorics/SimpleGraph/GrassmannGraph.lean:589",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/GrassmannGraph.lean#L589",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem chromaticNumber_eq_maxDegree_add_one_iff [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] (hconn : G.Connected) : G.chromaticNumber = (G.maxDegree + 1 : ℕ) ↔ G = ⊤ ∨ ∃ m, 1 ≤ m ∧ Nonempty (G ≃g cycleGraph (2 * m + 1))",
+   "duplicates": [],
+   "relation": "exact",
+   "confidence": "high",
+   "reason": "This theorem characterizes exactly when χ(G) = Δ + 1 (i.e., when Brooks' bound is tight). It states this happens iff G is complete or an odd cycle. The claim 'χ(G) ≤ Δ if not complete and connected (and Δ≥3)' is the contrapositive/corollary of this characterization (excluding the odd cycle case which has Δ=2, so for Δ≥3, only complete graphs achieve χ=Δ+1). Thus, it contains the exact mathematical content.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.Connected.hasListColoring_of_maxDegree",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.Kempe.BrooksChoosability",
+   "file": "PaperLib/Combinatorics/SimpleGraph/Kempe/BrooksChoosability.lean:222",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/Kempe/BrooksChoosability.lean#L222",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Connected.hasListColoring_of_maxDegree [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {L : V → Finset α} (hconn : G.Connected) (hntop : G ≠ ⊤) (hnodd : ¬ G.IsOddCycle) (hmax : ∀ v : V, G.maxDegree ≤ (L v).card) : G.HasListColoring L",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The theorem states Brooks' List Coloring Theorem (for list assignments L where |L(v)| >= maxDegree), which implies the standard coloring version (where L(v) is a set of size maxDegree). It also includes the odd cycle exception, making it more general/precise than the claim which only specifies Δ≥3 and non-complete.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.Connected.hasListColoring_of_forall_degree_le",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.Kempe.BrooksChoosability",
+   "file": "PaperLib/Combinatorics/SimpleGraph/Kempe/BrooksChoosability.lean:201",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/Kempe/BrooksChoosability.lean#L201",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Connected.hasListColoring_of_forall_degree_le [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {L : V → Finset α} {k : ℕ} (hconn : G.Connected) (hntop : G ≠ ⊤) (hnodd : ¬ G.IsOddCycle) (hdeg : ∀ v : V, G.degree v ≤ k) (hL : ∀ v : V, k ≤ (L v).card) : G.HasListColoring L",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Similar to candidate 1, this is Brooks' List Coloring Theorem with a degree bound k. It implies the claim (by setting k = Δ and L(v) to be a set of size k) but is stronger because it handles list coloring and explicitly excludes odd cycles.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.colorable_maxDegree_of_connected_of_not_complete_of_not_oddCycle",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.GrassmannGraph",
+   "file": "PaperLib/Combinatorics/SimpleGraph/GrassmannGraph.lean:559",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/GrassmannGraph.lean#L559",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem colorable_maxDegree_of_connected_of_not_complete_of_not_oddCycle [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] (hconn : G.Connected) (hnot_top : G ≠ ⊤) (hnot_odd : ¬ ∃ m, 1 ≤ m ∧ Nonempty (G ≃g cycleGraph (2 * m + 1))) : G.Colorable G.maxDegree",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem states Brooks' Theorem for colorability (G.Colorable G.maxDegree) but adds the condition that G is not an odd cycle. The claim only requires G to be non-complete and Δ≥3. Since an odd cycle with Δ=2 is excluded by Δ≥3, the claim doesn't cover it, but for Δ≥3, odd cycles are not maximal degree graphs in a way that conflicts? Actually, an odd cycle has max degree 2. The claim requires Δ≥3. So the claim does not apply to odd cycles. However, the Lean theorem covers ALL connected non-complete non-odd-cycle graphs regardless of Δ (even Δ=1,2). Thus it is stronger/more general.",
+   "axioms": null
+  },
+  {
+   "name": "SimpleGraph.hasListColoring_of_connected_of_ne_top_of_three_le_maxDegree",
+   "source": "PaperLib",
+   "module": "PaperLib.Combinatorics.SimpleGraph.Kempe.BlockList",
+   "file": "PaperLib/Combinatorics/SimpleGraph/Kempe/BlockList.lean:1252",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Combinatorics/SimpleGraph/Kempe/BlockList.lean#L1252",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem hasListColoring_of_connected_of_ne_top_of_three_le_maxDegree [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {L : V → Finset α} (hconn : G.Connected) (hntop : G ≠ ⊤) (hmax : 3 ≤ G.maxDegree) (hL : ∀ v, G.maxDegree ≤ (L v).card) : G.HasListColoring L",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This theorem proves Brooks' List Coloring Theorem for the case Δ≥3. It implies the claim (by restricting to standard coloring) and is stronger because it provides list coloring and handles the Δ≥3 case specifically as stated in the claim, while being a more powerful result.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "Let G be a finite connected graph with maximum degree Δ. If Δ ≥ 3 and G is not a complete graph (i.e., G is not isomorphic to K_{Δ+1}), then the chromatic number of G is at most Δ.",
+  "queries": [
+   "Brooks' theorem graph coloring maximum degree complete graph exception",
+   "chromatic number upper bound max degree non-complete graph",
+   "Graph.chromaticNumber Graph.maxDegree isComplete not_isComplete le_of_not_complete",
+   "**Brooks' Theorem**: A finite connected graph G with maximum degree Δ ≥ 3 has chromatic number at most Δ, unless G is a complete graph.",
+   "Brooks' theorem",
+   "Brooks's theorem"
+  ],
+  "lean_names": [
+   "brooks_theorem",
+   "graph.chromatic_number_le_max_degree_of_not_complete",
+   "chromatic_number_bound_brooks",
+   "Graph.chromaticNumber_le_of_not_complete_and_connected",
+   "max_degree_chromatic_bound_exception_complete"
+  ],
+  "negation": "There exists a finite connected graph G with maximum degree Δ ≥ 3 such that G is not a complete graph and the chromatic number of G is strictly greater than Δ.",
+  "negation_queries": [
+   "counterexample to Brooks theorem graph coloring",
+   "Graph.chromaticNumber_gt_max_degree_not_complete"
+  ]
+ },
+ "n_candidates": 26,
+ "timing_s": {
+  "expand": 5.2,
+  "retrieve": 60.5,
+  "judge": 91.5,
+  "confirm": 56.4,
+  "axioms": 3.6,
+  "total": 320.0,
+  "formalize": 102.9
+ },
+ "llm": {
+  "calls": 6,
+  "tokens": 6370,
+  "secs": 153.1
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "P5",
+  "cls": "paperlib_proved",
+  "expected": "PROVED",
+  "claim": "Brooks' theorem: if G is a finite connected graph with maximum degree Δ ≥ 3 and G is not a complete graph, then G can be properly coloured with Δ colours.",
+  "why": "PaperLib SimpleGraph.chromaticNumber_le_max_cliqueNum_maxDegree (χ ≤ max(ω,Δ) for Δ≥3, which implies it) and chromaticNumber_eq_maxDegree_add_one_iff; needs a 'stronger' judgement."
+ },
+ "formal": {
+  "claim": "Brooks' theorem: if G is a finite connected graph with maximum degree Δ ≥ 3 and G is not a complete graph, then G can be properly coloured with Δ colours.",
+  "believed_true": "unsure",
+  "formal_verdict": null,
+  "evidence": [],
+  "warnings": [
+   "no candidate formalization elaborated in Lean."
+  ],
+  "proofs": [],
+  "candidates": [],
+  "translation_rounds": [
+   {
+    "round": 0,
+    "candidates": [
+     "∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree",
+     "∀ (V : Type) [Fintype V] (G : SimpleGraph V) (Δ : ℕ), G.Connected → (∀ v, G.degree v ≤ Δ) → (∃ v, G.degree v = Δ) → 3 ≤ Δ → G ≠ ⊤ → G.Colorable Δ",
+     "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 12.2
+   },
+   {
+    "round": 1,
+    "candidates": [
+     "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree",
+     "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (Δ : ℕ), G.Connected → (∀ v, G.degree v ≤ Δ) → (∃ v, G.degree v = Δ) → 3 ≤ Δ → G ≠ ⊤ → G.Colorable Δ",
+     "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 4.0
+   },
+   {
+    "round": 2,
+    "candidates": [
+     "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree",
+     "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (Δ : ℕ), G.Connected → (∀ v, G.degree v ≤ Δ) → (∃ v, G.degree v = Δ) → 3 ≤ Δ → G ≠ ⊤ → G.Colorable Δ",
+     "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 3.3
+   },
+   {
+    "round": 3,
+    "candidates": [
+     "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree",
+     "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (Δ : ℕ), G.Connected → (∀ v, G.degree v ≤ Δ) → (∃ v, G.degree v = Δ) → 3 ≤ Δ → G ≠ ⊤ → G.Colorable Δ",
+     "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → 3 ≤ G.maxDegree → G ≠ ⊤ → G.Colorable G.maxDegree"
+    ],
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "compile_secs": 3.5
+   }
+  ],
+  "type_steps": {},
+  "goedel": [],
+  "timing_s": {
+   "translate": 102.9,
+   "fidelity": 0.0,
+   "type_search": 0.0,
+   "prove": 0.0,
+   "total": 102.9
+  },
+  "models": {
+   "translator": "qwen3.6:35b",
+   "prover": "hf.co/mradermacher/Goedel-Prover-V2-32B-GGUF:Q4_K_M"
+  }
+ },
+ "verdict_judge": "PROVED"
+}

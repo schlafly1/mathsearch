@@ -1,0 +1,170 @@
+{
+ "claim": "There are only finitely many prime numbers.",
+ "verdict": "FALSE",
+ "why": "Mathlib declaration Nat.exists_infinite_primes proves the negation with standard axioms only.",
+ "warnings": [],
+ "evidence": [
+  {
+   "name": "Nat.exists_infinite_primes",
+   "source": "Mathlib",
+   "module": "Mathlib.Data.Nat.Prime.Infinite",
+   "file": "Data/Nat/Prime/Infinite.lean:35",
+   "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Infinite.lean#L35",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p",
+   "duplicates": [],
+   "relation": "negation",
+   "confidence": "high",
+   "reason": "The claim asserts finiteness of primes, while the Lean theorem proves unboundedness (infinitude) of primes, directly contradicting the claim.",
+   "axioms": {
+    "status": "standard",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "megatheorems": [],
+    "other": [],
+    "secs": 3.3,
+    "checked": "kernel (#print axioms)"
+   }
+  }
+ ],
+ "rejected_candidates": [
+  {
+   "name": "Nat.HasPosPrimeDensity.infinite",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.Cyclotomic.ArtinPrimitiveRoot",
+   "file": "PaperLib/NumberTheory/Cyclotomic/ArtinPrimitiveRoot.lean:770",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Cyclotomic/ArtinPrimitiveRoot.lean#L770",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem HasPosPrimeDensity.infinite {S : Set ℕ} (h : HasPosPrimeDensity S) : {p : ℕ | p.Prime ∧ p ∈ S}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim is that the set of all primes is infinite. Candidate 1 proves that any set with positive prime density contains infinitely many primes. Since the set of all primes has positive density (density 1), this theorem implies the infinitude of primes, but it is a more general statement about subsets S.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_seven",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:106",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L106",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_seven : {p : ℕ | p.Prime ∧ 7 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "The claim is that the set of all primes is infinite. Candidate 2 proves that a specific subset of primes (those omitting digit 7) is infinite. Since any subset being infinite implies the superset is infinite, this logically implies the claim, but it is a stronger/more specific result.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_omitsDigit_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:60",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L60",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_omitsDigit_ten (d : ℕ) : {p : ℕ | p.Prime ∧ OmitsDigit 10 d p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Similar to Candidate 2, this proves that for any digit d, there are infinitely many primes omitting d. This implies the set of all primes is infinite (as it contains these infinite subsets), making it a stronger statement than the simple infinitude of primes.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:69",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L69",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten (d : ℕ) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "This states that for any natural number d (interpreted as a digit pattern or value), there are infinitely many primes omitting it. This implies the infinitude of primes, but is a much stronger and more specific theorem.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.infinite_primes_notMem_digits_ten_zero",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:113",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L113",
+   "kind": "theorem",
+   "megatheorem": false,
+   "statement": "theorem infinite_primes_notMem_digits_ten_zero : {p : ℕ | p.Prime ∧ 0 ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Proves that primes omitting digit 0 are infinite. This implies the set of all primes is infinite, but is a specific case (subset) rather than the general claim.",
+   "axioms": null
+  },
+  {
+   "name": "Nat.maynard_infinite_primes_omitting_decimal_digit",
+   "source": "PaperLib",
+   "module": "PaperLib.NumberTheory.RestrictedDigits.Maynard",
+   "file": "PaperLib/NumberTheory/RestrictedDigits/Maynard.lean:54",
+   "url": "https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/RestrictedDigits/Maynard.lean#L54",
+   "kind": "megatheorem",
+   "megatheorem": true,
+   "statement": "megatheorem maynard_infinite_primes_omitting_decimal_digit {d : ℕ} (hd : d < 10) : {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite",
+   "duplicates": [],
+   "relation": "stronger",
+   "confidence": "high",
+   "reason": "Proves Maynard's theorem for restricted digits. Like candidates 2-5, proving a subset of primes is infinite implies the whole set is infinite. It is a stronger mathematical statement.",
+   "axioms": null
+  }
+ ],
+ "expansion": {
+  "restatement": "The set of prime numbers is finite.",
+  "queries": [
+   "Euclid's theorem proof that there are infinitely many primes",
+   "infinitude of primes set finite infinite",
+   "Nat.Prime Set.Infinite exists_infinite_primes",
+   "**Name**: The set of prime numbers is infinite.",
+   "Euclid's theorem on the infinitude of primes"
+  ],
+  "lean_names": [
+   "exists_infinite_primes",
+   "Set.infinite_range_prime",
+   "prime.infinite",
+   "nat.prime.exists_gt",
+   "infinite_primes"
+  ],
+  "negation": "The set of prime numbers is finite.",
+  "negation_queries": [
+   "proof that there are only finitely many primes",
+   "Set.finite_prime counterexample"
+  ]
+ },
+ "n_candidates": 29,
+ "timing_s": {
+  "expand": 4.8,
+  "retrieve": 112.3,
+  "judge": 54.6,
+  "confirm": 27.6,
+  "axioms": 3.3,
+  "total": 202.6
+ },
+ "llm": {
+  "calls": 7,
+  "tokens": 4330,
+  "secs": 87.0
+ },
+ "model": "qwen3.6:35b",
+ "test": {
+  "id": "F1",
+  "cls": "false",
+  "expected": "FALSE",
+  "claim": "There are only finitely many prime numbers.",
+  "why": "Negation is Mathlib Nat.exists_infinite_primes / Nat.infinite_setOf_prime."
+ }
+}
