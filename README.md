@@ -20,7 +20,7 @@ Four modes:
 | `verdict.py --paper <arXiv id or title>` | has this paper been formalized, its main theorems, their megatheorem dependencies | paper catalog |
 | `verdict.py --formalize "claim"` | also translate the claim into Lean and try to prove it or its negation | Lean, judge model, optional Goedel prover |
 
-This is a prototype. Read [Known limits](#known-limits) and [Evaluation](#evaluation) before relying on it.
+This is a prototype. Read [Known limits](#known-limits) and [Evaluation](#evaluation) before relying on it. Feedback is welcome on the [Lean Zulip thread](https://leanprover.zulipchat.com/#narrow/channel/219941-Machine-Learning-for-Theorem-Proving/topic/verdict.3A.20is.20this.20theorem.20already.20proved.20in.20Lean.3F/with/648322093) or in [GitHub issues](https://github.com/schlafly1/mathsearch/issues).
 
 
 ## Requirements
@@ -458,6 +458,10 @@ With embeddings the paper theorem is the top result for two of the eight (E5: to
 | `env.example` | example environment file |
 
 Large indexes, caches and per-run outputs are not in git (see `.gitignore`).
+
+## Feedback
+
+Comments, questions and claims that verdict gets wrong are welcome in the [Lean Zulip thread "verdict: is this theorem already proved in Lean?"](https://leanprover.zulipchat.com/#narrow/channel/219941-Machine-Learning-for-Theorem-Proving/topic/verdict.3A.20is.20this.20theorem.20already.20proved.20in.20Lean.3F/with/648322093) (channel *Machine Learning for Theorem Proving*), or as [GitHub issues](https://github.com/schlafly1/mathsearch/issues).
 
 ## License and third-party data
 
